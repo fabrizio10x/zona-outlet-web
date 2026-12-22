@@ -2444,3 +2444,3491 @@
       };
     })();
   </script>
+<style>
+    /* Control de flujo y prevención de scroll horizontal (320px a 2560px) */
+    body.is-overlay-open {
+      overflow: hidden;
+    }
+
+    main,
+    .zo-section,
+    .zo-footer {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .zo-section {
+      scroll-margin-top: 68px;
+    }
+
+    /* Integración del cursor personalizado de zapatilla con los nuevos nodos interactivos */
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      html.has-sneaker-cursor .zo-card__stage,
+      html.has-sneaker-cursor .zo-card__meta,
+      html.has-sneaker-cursor .zo-explode-stage,
+      html.has-sneaker-cursor .zo-brand-col,
+      html.has-sneaker-cursor .zo-spec-card,
+      html.has-sneaker-cursor .zo-rel-card {
+        cursor: none !important;
+      }
+    }
+
+    .zo-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .zo-kicker::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .zo-display-lg {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.1rem, 4.3vw, 3.65rem);
+      line-height: 0.93;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+
+    .zo-display-lg span {
+      color: var(--accent);
+    }
+
+    /* 1. BANDA EDITORIAL DARK SPORT: CURADURÍA DE 6 MARCAS GLOBALES */
+    .zo-editorial-band {
+      background: var(--surface);
+      padding-block: clamp(56px, 7vw, 96px);
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-editorial-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(24px, 4vw, 64px);
+      align-items: end;
+      padding-bottom: clamp(32px, 4.5vw, 52px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .zo-editorial-lead {
+      font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .zo-editorial-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .zo-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-bright);
+    }
+
+    .zo-stat-pill--white {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-on-white);
+      font-weight: 700;
+    }
+
+    .zo-brand-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .zo-brand-col {
+      --mx: 50%;
+      --my: 50%;
+      --brand-sheen: rgba(255, 255, 255, 0.08);
+      position: relative;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: clamp(22px, 2.8vw, 36px) clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      transition: background-color 220ms ease;
+    }
+
+    .zo-brand-col::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(180px circle at var(--mx) var(--my), var(--brand-sheen), transparent 72%);
+      opacity: 0;
+      transition: opacity 240ms ease;
+      pointer-events: none;
+    }
+
+    .zo-brand-col:hover::before,
+    .zo-brand-col:focus-visible::before {
+      opacity: 1;
+    }
+
+    .zo-brand-col:first-child {
+      padding-left: 4px;
+    }
+
+    .zo-brand-col:last-child {
+      border-right: none;
+      padding-right: 4px;
+    }
+
+    .zo-brand-col:focus-visible {
+      outline: 1px solid var(--surface-white);
+      outline-offset: -2px;
+    }
+
+    .zo-brand-col__meta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .zo-brand-col__arrow {
+      color: var(--ink-bright);
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .zo-brand-col:hover .zo-brand-col__arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    .zo-brand-col__title {
+      position: relative;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.38rem, 1.85vw, 1.78rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+      transition: color 180ms ease;
+    }
+
+    .zo-brand-col__copy {
+      position: relative;
+      font-size: 0.8rem;
+      line-height: 1.46;
+      color: var(--ink-muted);
+    }
+
+    .zo-brand-col__price {
+      position: relative;
+      margin-top: auto;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+    }
+
+    /* 2. CATÁLOGO DE 20 PARES — DARK MODE CON DETALLES BLANCOS LIMPIOS */
+    .zo-catalog-section {
+      background: var(--bg);
+      padding-block: clamp(56px, 7vw, 104px);
+    }
+
+    .zo-catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .zo-catalog-header__right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .zo-catalog-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .zo-text-link {
+      background: none;
+      border: none;
+      padding: 0 0 2px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      border-bottom: 1.5px solid var(--surface-white);
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .zo-text-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Barra compacta de filtros en vidrio carbón */
+    .zo-filter-bar {
+      display: grid;
+      grid-template-columns: minmax(200px, 1.65fr) repeat(4, minmax(126px, 1fr)) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+
+    .zo-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .zo-search-icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .zo-control {
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-bright);
+      outline: none;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .zo-control option {
+      background: #111114;
+      color: #FFFFFF;
+    }
+
+    .zo-control--search {
+      padding-left: 36px;
+    }
+
+    .zo-control::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .zo-control:hover {
+      border-color: var(--border-strong);
+    }
+
+    .zo-control:focus {
+      border-color: var(--surface-white);
+      background: #141419;
+    }
+
+    .zo-filter-reset {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+
+    .zo-filter-reset:hover,
+    .zo-filter-reset.is-dirty {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-on-white);
+    }
+
+    /* Cuadrícula de 20 tarjetas estilo Nike / Adidas Dark Studio */
+    .zo-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 304px), 1fr));
+      gap: clamp(28px, 3.4vw, 44px) clamp(16px, 2vw, 26px);
+    }
+
+    .zo-card {
+      --mx: 50%;
+      --my: 50%;
+      --card-sheen: rgba(225, 29, 42, 0.18);
+      --card-rim: rgba(255, 255, 255, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .zo-card__stage {
+      position: relative;
+      aspect-ratio: 4 / 3.1;
+      border-radius: 16px;
+      background:
+        radial-gradient(210px circle at var(--mx) var(--my), var(--card-sheen), transparent 74%),
+        linear-gradient(180deg, #16161B 0%, #101014 100%);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow: hidden;
+      transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+    }
+
+    .zo-card:hover .zo-card__stage,
+    .zo-card:focus-within .zo-card__stage {
+      border-color: var(--card-rim);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.78);
+    }
+
+    .zo-card__img {
+      width: 88%;
+      height: 84%;
+      object-fit: contain;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.68));
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+      pointer-events: none;
+    }
+
+    .zo-card__stage.is-studio-card .zo-card__img {
+      background: var(--surface-ice);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .zo-card:hover .zo-card__img {
+      transform: rotate(-2deg) scale(1.06);
+      filter:
+        drop-shadow(0 22px 26px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 18px var(--card-sheen));
+    }
+
+    .zo-card__save {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .zo-card__layers-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-white);
+      color: var(--ink-on-white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 180ms ease, transform 180ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .zo-card:hover .zo-card__layers-pill,
+    .zo-card:focus-within .zo-card__layers-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .zo-card__meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .zo-card__sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .zo-card__title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink-bright);
+      transition: color 160ms ease;
+    }
+
+    .zo-card__meta:hover .zo-card__title {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .zo-card__pricing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .zo-card__now {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-bright);
+      white-space: nowrap;
+    }
+
+    .zo-card__old {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    /* Selector rápido de talla en modo oscuro con selección blanca limpia */
+    .zo-card__quickbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-card__sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .zo-qsize {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .zo-qsize:hover {
+      border-color: var(--surface-white);
+      color: var(--ink-bright);
+    }
+
+    .zo-qsize.is-picked {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-on-white);
+      font-weight: 800;
+    }
+
+    .zo-qadd {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .zo-qadd:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .zo-catalog-empty {
+      grid-column: 1 / -1;
+      padding: 64px 20px;
+      text-align: center;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3. VISTA DE DESPIECE POR CAPAS (#despiece / #producto-<id>) */
+    .zo-despiece-dark {
+      background:
+        radial-gradient(48% 40% at 50% 44%, rgba(225, 29, 42, 0.12) 0%, transparent 72%),
+        var(--surface);
+      padding-block: clamp(54px, 6.5vw, 98px);
+    }
+
+    .zo-despiece-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .zo-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .zo-back-link:hover {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-on-white);
+    }
+
+    .zo-despiece-route {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .zo-despiece-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .zo-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 252px) minmax(0, 1fr) minmax(0, 252px);
+      gap: clamp(18px, 2.4vw, 34px);
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .zo-specs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zo-spec-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(10, 10, 12, 0.65);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .zo-spec-card:hover,
+    .zo-spec-card.is-active {
+      background: var(--surface-elevated);
+      border-color: var(--surface-white);
+      transform: translateY(-2px);
+    }
+
+    .zo-spec-card__idx {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .zo-spec-card:hover .zo-spec-card__idx,
+    .zo-spec-card.is-active .zo-spec-card__idx {
+      color: var(--accent);
+    }
+
+    .zo-spec-card__title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      margin-bottom: 3px;
+    }
+
+    .zo-spec-card__desc {
+      font-size: 0.79rem;
+      line-height: 1.44;
+      color: var(--ink-muted);
+    }
+
+    /* Escenario central de 5 capas en estudio oscuro */
+    .zo-explode-center {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .zo-explode-stage {
+      --explode: 0.80;
+      --exp-scale: 1;
+      --desp-rot-y: -12deg;
+      --desp-rot-z: -5deg;
+      position: relative;
+      width: 100%;
+      height: clamp(340px, 46vw, 500px);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(225, 29, 42, 0.08) 36%, transparent 70%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #0B0B0E;
+      background-size: 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      perspective: 1300px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      outline: none;
+    }
+
+    .zo-explode-stage:focus-visible {
+      border-color: var(--surface-white);
+    }
+
+    .zo-explode-rig {
+      position: relative;
+      width: min(88%, 540px);
+      aspect-ratio: 10 / 6.2;
+      transform-style: preserve-3d;
+      transform: rotateX(9deg) rotateY(var(--desp-rot-y)) rotateZ(var(--desp-rot-z));
+      transition: transform 80ms linear;
+    }
+
+    .zo-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease, filter 220ms ease;
+      pointer-events: none;
+    }
+
+    .zo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.72));
+    }
+
+    .zo-layer[data-layer="cordones"] {
+      z-index: 5;
+      transform: translate3d(0, calc(var(--explode) * var(--exp-scale) * -126px), calc(var(--explode) * 42px));
+    }
+
+    .zo-layer[data-layer="upper"] {
+      z-index: 4;
+      transform: translate3d(0, calc(var(--explode) * var(--exp-scale) * -50px), calc(var(--explode) * 18px));
+    }
+
+    .zo-layer[data-layer="plantilla"] {
+      z-index: 3;
+      opacity: clamp(0, calc(var(--explode) * 2.4), 1);
+      transform: translate3d(0, calc(var(--explode) * var(--exp-scale) * 16px), calc(var(--explode) * 4px));
+    }
+
+    .zo-layer[data-layer="mediasuela"] {
+      z-index: 2;
+      transform: translate3d(0, calc(var(--explode) * var(--exp-scale) * 74px), calc(var(--explode) * -16px));
+    }
+
+    .zo-layer[data-layer="suela"] {
+      z-index: 1;
+      transform: translate3d(0, calc(var(--explode) * var(--exp-scale) * 132px), calc(var(--explode) * -36px));
+    }
+
+    .zo-explode-rig.has-focus .zo-layer:not(.is-focused) {
+      opacity: 0.20;
+    }
+
+    .zo-explode-rig.has-focus .zo-layer.is-focused {
+      opacity: 1;
+      filter: drop-shadow(0 0 22px rgba(225, 29, 42, 0.45));
+    }
+
+    .zo-layer-pill {
+      position: absolute;
+      right: 3%;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-on-white);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 800;
+      opacity: clamp(0, calc((var(--explode) - 0.25) * 3), 1);
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Controles de Ensamblado / Desglosado y Rotación */
+    .zo-explode-controls {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .zo-ctrl-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zo-seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .zo-seg-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .zo-seg-btn.is-active {
+      background: var(--surface-white);
+      color: var(--ink-on-white);
+    }
+
+    .zo-ctrl-inline .angle-slider {
+      flex: 1;
+      min-width: 60px;
+    }
+
+    .zo-ctrl-readout {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .zo-mini-reset {
+      background: none;
+      border: none;
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 150ms ease;
+    }
+
+    .zo-mini-reset:hover {
+      color: var(--surface-white);
+    }
+
+    /* Bloque compacto de talla, precio y compra */
+    .zo-buy-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto auto;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(18px, 2.4vw, 26px);
+      border-radius: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .zo-buy-sizes__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .zo-buy-sizes__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .zo-size-btn {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .zo-size-btn:hover:not(:disabled) {
+      border-color: var(--surface-white);
+    }
+
+    .zo-size-btn.is-selected {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-on-white);
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.16);
+    }
+
+    .zo-size-btn:disabled {
+      opacity: 0.24;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .zo-buy-price {
+      text-align: right;
+    }
+
+    .zo-buy-price__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .zo-buy-price__old {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .zo-buy-price__now {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.35rem;
+      line-height: 0.9;
+      color: var(--ink-bright);
+    }
+
+    .zo-buy-price__duo {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-white);
+      color: var(--ink-on-white);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    /* Más opciones de zapatillas debajo del despiece */
+    .zo-related-block {
+      margin-top: clamp(44px, 5.5vw, 68px);
+      padding-top: clamp(32px, 4vw, 48px);
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-related-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .zo-related-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+
+    .zo-related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 24px);
+    }
+
+    .zo-rel-card {
+      --mx: 50%;
+      --my: 50%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zo-rel-card__stage {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background:
+        radial-gradient(150px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.12), transparent 72%),
+        var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      transition: border-color 180ms ease, transform 200ms ease;
+    }
+
+    .zo-rel-card:hover .zo-rel-card__stage {
+      border-color: var(--surface-white);
+      transform: translateY(-2px);
+    }
+
+    .zo-rel-card__stage img {
+      width: 86%;
+      height: 82%;
+      object-fit: contain;
+      transform: rotate(-5deg);
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.65));
+      transition: transform 240ms ease;
+    }
+
+    .zo-rel-card:hover .zo-rel-card__stage img {
+      transform: rotate(-2deg) scale(1.06);
+    }
+
+    .zo-rel-card__brand {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .zo-rel-card__name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      line-height: 1.25;
+    }
+
+    .zo-rel-card__price {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink-bright);
+    }
+
+    .zo-rel-card__price s {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    /* 4. BANDA EDITORIAL FUSIONADA: ENVÍOS LIMA / PROVINCIAS & FAQ */
+    .zo-service-band {
+      background: var(--bg);
+      padding-block: clamp(60px, 8vw, 108px);
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-service-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(36px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .zo-ledger-rows {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-ledger-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .zo-ledger-row__key {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+
+    .zo-ledger-row__val {
+      font-size: 0.89rem;
+      line-height: 1.56;
+      color: var(--ink-muted);
+    }
+
+    .zo-ledger-row__val strong {
+      color: var(--ink-bright);
+    }
+
+    .zo-faq-clean {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .zo-faq-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .zo-faq-row summary {
+      list-style: none;
+      cursor: pointer;
+      padding-block: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      transition: color 160ms ease;
+    }
+
+    .zo-faq-row summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .zo-faq-row summary:hover {
+      color: #FFFFFF;
+    }
+
+    .zo-faq-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+      flex-shrink: 0;
+    }
+
+    .zo-faq-row[open] .zo-faq-plus {
+      transform: rotate(45deg);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .zo-faq-body {
+      padding-bottom: 18px;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* 5. OVERLAYS: #DRAWER (MI PEDIDO), MODAL DE TALLAS Y #FOOTER-EXTRA */
+    .zo-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 115;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .zo-drawer {
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zo-drawer[aria-hidden="false"] {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .zo-drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .zo-drawer-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+
+    .zo-icon-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+      color: var(--ink-bright);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .zo-icon-close:hover {
+      background: var(--surface-white);
+      color: var(--ink-on-white);
+    }
+
+    .zo-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .zo-cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .zo-cart-row {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .zo-cart-row__thumb {
+      width: 68px;
+      height: 54px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+
+    .zo-cart-row__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .zo-cart-row__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .zo-cart-row__name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+      line-height: 1.2;
+    }
+
+    .zo-cart-row__del {
+      background: none;
+      border: none;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .zo-cart-row__del:hover {
+      color: var(--accent);
+    }
+
+    .zo-cart-row__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .zo-cart-row__sz {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+    }
+
+    .zo-stepper {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .zo-stepper button {
+      width: 24px;
+      height: 22px;
+      background: transparent;
+      border: none;
+      color: var(--ink-bright);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .zo-stepper span {
+      min-width: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+    }
+
+    .zo-cart-empty {
+      padding: 28px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .zo-ship-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .zo-ship-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .zo-ship-btn strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-bright);
+    }
+
+    .zo-ship-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .zo-ship-btn.is-selected {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+    }
+
+    .zo-ship-btn.is-selected strong {
+      color: var(--ink-on-white);
+    }
+
+    .zo-ship-btn.is-selected span {
+      color: #3F3F46;
+    }
+
+    .zo-field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .zo-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .zo-field label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .zo-wa-textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      resize: vertical;
+    }
+
+    .zo-drawer-foot {
+      padding: 16px 22px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zo-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .zo-totals__row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .zo-totals__row--promo {
+      color: #4ADE80;
+      font-weight: 600;
+    }
+
+    .zo-totals__row--final {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-bright);
+    }
+
+    .zo-drawer-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    /* Modal Guía de Tallas US / EUR / CM en Dark Sport */
+    .zo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .zo-modal[hidden],
+    .zo-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .zo-modal-card {
+      width: min(690px, 100%);
+      max-height: 88svh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      padding: clamp(20px, 3vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .zo-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .zo-cm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .zo-cm-bar__left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .zo-cm-input {
+      width: 92px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-bright);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .zo-cm-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-bright);
+    }
+
+    .zo-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .zo-size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .zo-size-table th {
+      background: var(--bg);
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .zo-size-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .zo-size-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .zo-size-table tr.is-match {
+      background: var(--surface-white);
+    }
+
+    .zo-size-table tr.is-match td {
+      color: var(--ink-on-white);
+      font-weight: 800;
+    }
+
+    /* Columnas limpias en #footer-extra */
+    .zo-footer-columns {
+      max-width: 1560px;
+      margin: 0 auto 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .zo-fcol h3 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+      margin-bottom: 12px;
+    }
+
+    .zo-fcol p,
+    .zo-fcol li {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .zo-fcol ul {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .zo-flink {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: color 150ms ease;
+    }
+
+    .zo-flink:hover,
+    .zo-fcol a:hover {
+      color: var(--ink-bright);
+    }
+
+    /* BREAKPOINTS RESPONSIVOS (320px a 2560px) */
+    @media (max-width: 1180px) {
+      .zo-brand-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .zo-brand-col:nth-child(3) {
+        border-right: none;
+      }
+
+      .zo-brand-col:nth-child(n + 4) {
+        border-top: 1px solid var(--border);
+      }
+
+      .zo-filter-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .zo-workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .zo-explode-center {
+        order: -1;
+      }
+
+      .zo-specs-col {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .zo-buy-dock {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .zo-buy-price {
+        text-align: left;
+      }
+
+      .zo-buy-price__row {
+        justify-content: flex-start;
+      }
+
+      .zo-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .zo-editorial-intro,
+      .zo-service-split,
+      .zo-explode-controls,
+      .zo-specs-col,
+      .zo-footer-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .zo-brand-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .zo-brand-col:nth-child(3) {
+        border-right: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+      }
+
+      .zo-brand-col:nth-child(even) {
+        border-right: none;
+      }
+
+      .zo-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .zo-search-wrap {
+        grid-column: 1 / -1;
+      }
+
+      .zo-explode-stage {
+        --exp-scale: 0.64;
+        height: 330px;
+      }
+
+      .zo-ledger-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .zo-brand-strip,
+      .zo-filter-bar,
+      .zo-related-grid,
+      .zo-ship-grid,
+      .zo-field-grid,
+      .zo-drawer-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .zo-brand-col {
+        border-right: none !important;
+        border-top: 1px solid var(--border);
+        padding-inline: 0;
+      }
+
+      .zo-brand-col:first-child {
+        border-top: none;
+        padding-top: 8px;
+      }
+
+      .zo-card__layers-pill {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .zo-header {
+        padding-inline: 12px;
+      }
+
+      .zo-brand-wordmark {
+        font-size: 1.22rem;
+      }
+
+      .zo-cart-trigger {
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+
+      .hero-anchor--top-left {
+        left: 12px;
+        max-width: 50vw;
+      }
+
+      .hero-anchor--top-right {
+        right: 12px;
+      }
+
+      .gimbal-pill {
+        gap: 6px;
+        padding: 0 10px;
+      }
+
+      .zo-ctrl-inline {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+
+  <div id="zo-overlay-backdrop" class="zo-backdrop" hidden></div>
+
+  <!-- Modal Guía de Tallas (US / EUR / CM) con IDs y Labels únicos -->
+  <div id="zo-size-guide-modal" class="zo-modal" role="dialog" aria-modal="true" aria-labelledby="zo-size-guide-title" hidden>
+    <div class="zo-modal-card">
+      <div class="zo-modal-head">
+        <div>
+          <span class="zo-kicker">Conversión Referencial</span>
+          <h2 id="zo-size-guide-title" class="zo-display-lg" style="font-size:clamp(1.6rem,3vw,2.25rem);margin-top:6px;">
+            Guía de Tallas <span>US / EUR / CM</span>
+          </h2>
+        </div>
+        <button type="button" id="zo-size-guide-close" class="zo-icon-close" aria-label="Cerrar guía de tallas">✕</button>
+      </div>
+
+      <div class="zo-cm-bar">
+        <div class="zo-cm-bar__left">
+          <label for="zo-modal-cm-input" style="font-size:0.82rem;font-weight:700;color:var(--ink-bright);">
+            Medida de tu pie (cm):
+          </label>
+          <input
+            type="number"
+            id="zo-modal-cm-input"
+            name="zo_modal_foot_cm"
+            class="zo-cm-input"
+            min="22"
+            max="30"
+            step="0.1"
+            placeholder="26.5"
+          >
+        </div>
+        <span id="zo-modal-cm-status" class="zo-cm-pill">Ingresa tus cm para resaltar tu talla EUR</span>
+      </div>
+
+      <div class="zo-table-scroll">
+        <table class="zo-size-table">
+          <thead>
+            <tr>
+              <th>EUR / Perú</th>
+              <th>US Hombre</th>
+              <th>US Mujer</th>
+              <th>Medida (CM)</th>
+              <th>Horma</th>
+            </tr>
+          </thead>
+          <tbody id="zo-modal-size-tbody">
+            <tr data-cm="22.8"><td>36</td><td>4.5</td><td>6.0</td><td>22.5 – 23.0</td><td>Estándar</td></tr>
+            <tr data-cm="23.5"><td>37</td><td>5.0</td><td>6.5</td><td>23.1 – 23.6</td><td>Estándar</td></tr>
+            <tr data-cm="24.1"><td>38</td><td>6.0</td><td>7.5</td><td>23.7 – 24.3</td><td>Estándar</td></tr>
+            <tr data-cm="24.8"><td>39</td><td>6.5</td><td>8.0</td><td>24.4 – 25.0</td><td>Estándar</td></tr>
+            <tr data-cm="25.5"><td>40</td><td>7.5</td><td>9.0</td><td>25.1 – 25.7</td><td>Futsal / Running</td></tr>
+            <tr data-cm="26.2"><td>41</td><td>8.0</td><td>9.5</td><td>25.8 – 26.4</td><td>Urbano / Court</td></tr>
+            <tr data-cm="27.0"><td>42</td><td>9.0</td><td>10.5</td><td>26.5 – 27.1</td><td>Urbano / Trail</td></tr>
+            <tr data-cm="27.7"><td>43</td><td>10.0</td><td>11.5</td><td>27.2 – 27.9</td><td>Trail / Amplio</td></tr>
+            <tr data-cm="28.5"><td>44</td><td>10.5</td><td>12.0</td><td>28.0 – 28.7</td><td>Horma Amplia</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--ink-muted);line-height:1.5;">
+        Las equivalencias sirven como referencia general según el fabricante. En siluetas de futsal o outdoor con medias gruesas, si estás entre dos tallas suele convenir optar por la superior.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const ZO = window.ZonaOutlet || {};
+      const state = ZO.state || { reservations: [] };
+      const MEDIA_DICT = window.MEDIA_CATALOG || ZO.mediaCatalog || {};
+      const MEDIA_ARRAY = Array.isArray(ZO.mediaList) && ZO.mediaList.length
+        ? ZO.mediaList
+        : Object.values(MEDIA_DICT);
+
+      const mainEl = document.getElementById('zo-main');
+      const catalogoEl = document.getElementById('catalogo');
+      const despieceEl = document.getElementById('despiece');
+      const drawerEl = document.getElementById('drawer');
+      const backdropEl = document.getElementById('zo-overlay-backdrop');
+      const drawerCountEl = document.getElementById('drawer-count');
+      const footerExtraEl = document.getElementById('footer-extra');
+      const sizeModalEl = document.getElementById('zo-size-guide-modal');
+
+      /* Especificaciones técnicas por capa para los 20 modelos reales de MEDIA_CATALOG */
+      const SPECS_BY_ID = {
+        'nike-air-max-90-infrared': {
+          tone: 'red',
+          cordones: ['Poliéster plano de alta densidad', 'Ojales moldeados en TPU para ajuste escalonado del empeine.'],
+          upper: ['Malla técnica + superposiciones sintéticas', 'Paneles en negro carbón y puntera blanca de alto contraste.'],
+          plantilla: ['Ortho-Comfort Foam', 'Soporte suave de talón a metatarso para uso urbano prolongado.'],
+          mediasuela: ['Espuma + Unidad Max Air visible', 'Cámara presurizada en el talón que absorbe impactos sobre asfalto.'],
+          suela: ['Caucho Waffle clásico', 'Ranuras de flexión delanteras y tracción duradera en ciudad.'],
+          horma: ['335 g · Caja Nike Sportswear', 'Etiqueta interna verificable con numeración US / EUR / CM.']
+        },
+        'adidas-ultraboost-core': {
+          tone: 'white',
+          cordones: ['Lazada plana integrada al cage', 'Tres bandas laterales estructurales que abrazan el mediopié.'],
+          upper: ['Tejido Primeknit respirable', 'Ajuste tipo calcetín adaptable a la expansión del pie en carrera.'],
+          plantilla: ['Plantilla anatómica perforada', 'Evacuación rápida de humedad en entrenamientos y caminatas.'],
+          mediasuela: ['Compuesto Boost Light completo', 'Retorno de energía ligero con estabilizador torsional inferior.'],
+          suela: ['Caucho Stretchweb de alto agarre', 'Adherencia firme tanto en pavimento seco como húmedo.'],
+          horma: ['295 g · Serie Adidas Running', 'Drop de 10 mm equilibrado para entrenamiento diario.']
+        },
+        'kelme-precision-elite': {
+          tone: 'red',
+          cordones: ['Algodón técnico antideslizante', 'Nudo compacto pensado para no interferir en el toque de balón.'],
+          upper: ['Microfibra Hisking & malla', 'Puntera cosida con refuerzo frente a la abrasión de losa deportiva.'],
+          plantilla: ['EVA termomoldeada 5 mm', 'Textil superior antideslizante que fija la planta en giros cortos.'],
+          mediasuela: ['Phylon de perfil indoor', 'Amortigua saltos y frenadas manteniendo sensibilidad de pista.'],
+          suela: ['Caucho Gum Non-Marking', 'Espiga multidireccional con punto de pivote frontal K-Flex.'],
+          horma: ['288 g · Distribuidor Kelme', 'Empaque oficial Kelme con código SKU de serie.']
+        },
+        'penguin-metro-steel': {
+          tone: 'steel',
+          cordones: ['Cordón encerado tono plata', 'Ojal superior reforzado para código casual o smart-office.'],
+          upper: ['Textil acero & refuerzos en gamuza', 'Acabado sobrio con emblema lateral Original Penguin bordado.'],
+          plantilla: ['Memory Comfort Footbed', 'Espuma viscoelástica que se amolda al arco desde el primer día.'],
+          mediasuela: ['Cuña EVA blanca limpia', 'Contraste nítido y ligereza superior frente al calzado casual clásico.'],
+          suela: ['Piso urbano de goma carbono', 'Apoyo silencioso y alta resistencia al roce cotidiano.'],
+          horma: ['312 g · Caja Original Penguin', 'Horma estándar cómoda en tallas EUR 39 a 44.']
+        },
+        'nike-court-vision-low': {
+          tone: 'white',
+          cordones: ['Tejido blanco clásico de 8 líneas', 'Alineación simétrica inspirada en el básquetbol de los años 80.'],
+          upper: ['Capellada blanca microperforada', 'Fácil limpieza con Swoosh lateral en rojo deportivo intenso.'],
+          plantilla: ['Cushion Court Insole', 'Acolchado uniforme del talón a la puntera para uso diario.'],
+          mediasuela: ['Cupsole cosido perimetralmente', 'Unión mecánica duradera que conserva la estructura del par.'],
+          suela: ['Caucho rojo con círculos de pivote', 'Tracción clásica sobre pisos lisos, cemento y vereda.'],
+          horma: ['320 g · Curva EUR 36–42', 'Excelente opción unisex o para armar promoción dúo.']
+        },
+        'adidas-samba-adv-black': {
+          tone: 'white',
+          cordones: ['Lazada plana Core Black', 'Ajuste clásico sobre lengüeta deportiva de perfil bajo.'],
+          upper: ['Capellada negra con puntera en T', 'Tres tiras blancas dentadas en contraste directo de estudio.'],
+          plantilla: ['EVA moldeada de perfil clásico', 'Comodidad inmediata sin alterar la silueta icónica indoor.'],
+          mediasuela: ['Entresuela Gum compacta', 'Soporte firme y conexión directa al caminar.'],
+          suela: ['Goma caramelo translúcida', 'Patrón de tracción herencia de cancha cubierta y uso urbano.'],
+          horma: ['305 g · Serie Adidas Originals', 'Uno de los iconos urbanos de rotación más rápida.']
+        },
+        'us-polo-royale-runner': {
+          tone: 'red',
+          cordones: ['Poliéster tubular flexible', 'Tensión homogénea sobre lengüeta acolchada respirable.'],
+          upper: ['Malla carbón & acento carmesí', 'Estructura ventilada con emblema lateral U.S. Polo Assn.'],
+          plantilla: ['Comfort-Gel ventilada', 'Microcanales inferiores que disipan el calor al caminar.'],
+          mediasuela: ['EVA blanca geometría rocker', 'Impulsa una transición suave del talón hacia los dedos.'],
+          suela: ['Base segmentada antideslizante', 'Zonas de caucho reforzado en puntos de mayor desgaste.'],
+          horma: ['275 g · Serie U.S. Polo Assn.', 'Etiqueta oficial en lengüeta y caja original.']
+        },
+        'goodyear-trail-carbon': {
+          tone: 'red',
+          cordones: ['Paracord redondo de tracción', 'Resistente a tensión exigente, polvo y humedad en ruta.'],
+          upper: ['Malla balística & puntera armada', 'Escudo frontal contra rocas y talón termosellado protector.'],
+          plantilla: ['PU antifatiga doble densidad', 'Cazoleta trasera profunda que estabiliza el calcáneo.'],
+          mediasuela: ['Chasis Shock-Absorb carbón', 'Aísla irregularidades del camino en senderos mixtos.'],
+          suela: ['Tractor Goodyear All-Terrain', 'Tacos profundos de 4.5 mm inspirados en neumáticos off-road.'],
+          horma: ['385 g · Goodyear Footwear', 'Construcción lista para trekking, viaje y aventura.']
+        },
+        'nike-pegasus-40-crimson': {
+          tone: 'red',
+          cordones: ['Lazada conectada a bandas internas', 'Sujeción envolvente del mediopié en cambios de ritmo.'],
+          upper: ['Engineered Mesh rojo carmesí', 'Ventilación zonificada con Swoosh blanco de alto contraste.'],
+          plantilla: ['Fit-Sole anatómica', 'Recepción elástica que acompaña la pisada neutra.'],
+          mediasuela: ['Espuma React + Zoom Air', 'Respuesta ágil tanto en trote continuo como en asfalto diario.'],
+          suela: ['Piso segmentado de caucho negro', 'Canales de flexión que favorecen un despegue natural.'],
+          horma: ['286 g · Línea Nike Running', 'Equilibrio destacado entre reactividad y amortiguación.']
+        },
+        'adidas-predator-accuracy-tf': {
+          tone: 'red',
+          cordones: ['Lazada asimétrica de golpeo', 'Libera una superficie frontal amplia para pases y remates.'],
+          upper: ['Sintético texturizado High-Definition', 'Relieve frontal que incrementa el efecto y control del balón.'],
+          plantilla: ['Turf-Impact EVA', 'Disminuye la carga plantar sobre canchas sintéticas duras.'],
+          mediasuela: ['EVA negra de respuesta rápida', 'Estabilidad lateral firme en cambios bruscos de dirección.'],
+          suela: ['Multitaco Turf rojo deportivo', 'Agarre seguro en grass artificial de fibra corta y media.'],
+          horma: ['298 g · Adidas Football', 'Combinación negro carbón y carmesí de alto impacto.']
+        },
+        'kelme-copa-indoor-white': {
+          tone: 'white',
+          cordones: ['Plano deportivo blanco puro', 'Sujeción pareja en los 6 pares de ojales reforzados.'],
+          upper: ['Piel sintética acolchada', 'Costuras frontales clásicas y paneles laterales ventilados.'],
+          plantilla: ['EVA ligera troquelada', 'Amortiguación puntual sin elevar el centro de gravedad.'],
+          mediasuela: ['Base indoor estabilizada', 'Previene torsiones laterales en parquet y cemento pulido.'],
+          suela: ['Caucho natural Gum miel', 'Tracción limpia sin dejar marcas en pista cubierta.'],
+          horma: ['282 g · Disponible desde EUR 36', 'Caja original Kelme con tabla de equivalencias.']
+        },
+        'penguin-club-court-white': {
+          tone: 'white',
+          cordones: ['Algodón plano blanco óptico', 'Estética minimalista inspirada en el tenis clásico de club.'],
+          upper: ['Acabado blanco liso & talón negro', 'Superficie limpia con toque carmesí sutil en contrafuerte.'],
+          plantilla: ['Cushion Club Ortho', 'Forro suave respirable pensado para jornadas completas.'],
+          mediasuela: ['Cupsole blanco perfil recto', 'Soporte estable y silueta versátil para cualquier outfit.'],
+          suela: ['Piso espigado negro carbón', 'Contraste práctico que mantiene impecable el borde blanco.'],
+          horma: ['308 g · Curva EUR 37–42', 'Presentación en caja oficial Original Penguin.']
+        },
+        'us-polo-heritage-court': {
+          tone: 'white',
+          cordones: ['Tejido plano blanco clásico', 'Mantiene lazada prolija durante toda la jornada.'],
+          upper: ['Capellada Court blanca & franja roja', 'Microperforaciones laterales que mejoran la ventilación.'],
+          plantilla: ['Soft-Step Polo Footbed', 'Suavidad pareja bajo el talón y el arco plantar.'],
+          mediasuela: ['Plataforma Court equilibrada', 'Construcción firme de mantenimiento sencillo.'],
+          suela: ['Base carbón antideslizante', 'Borde reforzado para mayor vida útil diaria.'],
+          horma: ['302 g · Tallas EUR 36–41', 'Ideal para uso casual limpio o combinación en pareja.']
+        },
+        'goodyear-ridge-waterproof': {
+          tone: 'steel',
+          cordones: ['Cordón montañero reforzado', 'Pasadores superiores firmes para bloqueo seguro del tobillo.'],
+          upper: ['Caña media repelente al agua', 'Membrana sellada frente a lluvia ligera, barro y polvo.'],
+          plantilla: ['Thermo-Contour 6 mm', 'Confort térmico y soporte firme para rutas exigentes.'],
+          mediasuela: ['EVA comprimida de soporte', 'Estabilidad adicional al caminar con carga o mochila.'],
+          suela: ['Goodyear Lug Carbon', 'Frenado seguro sobre roca húmeda, tierra suelta y asfalto.'],
+          horma: ['425 g · Caja rígida Goodyear', 'Especial para viajes a sierra, selva y trekking.']
+        },
+        'nike-tiempo-legend-10-tf': {
+          tone: 'white',
+          cordones: ['Lazada central tradicional', 'Ajuste adaptable a empeines medios y anchos.'],
+          upper: ['Cuero sintético técnico FlyTouch', 'Toque acolchado y moldeado suave sin estirarse en exceso.'],
+          plantilla: ['Plantilla acolchada de alta densidad', 'Confort constante durante partidos intensos en sintético.'],
+          mediasuela: ['Espuma blanca elástica', 'Absorbe el rebote seco de las losas con grass artificial.'],
+          suela: ['Tacos cilíndricos/laminares TF', 'Tracción fluida que facilita giros de 360 grados.'],
+          horma: ['292 g · Nike Football Turf', 'Estética sobria en negro carbón con Swoosh blanco.']
+        },
+        'adidas-response-super-steel': {
+          tone: 'steel',
+          cordones: ['Cordón ovalado deportivo', 'Acompaña la flexión del empeine sin aflojarse al correr.'],
+          upper: ['Malla técnica tono acero', 'Reflejos metálicos sobrios con las tres bandas en blanco puro.'],
+          plantilla: ['Adibouncy EVA Sockliner', 'Pisada blanda ideal para gimnasio, caminata o trote.'],
+          mediasuela: ['Entresuela Dreamstrike / Bounce', 'Talón amortiguado que suaviza cada aterrizaje.'],
+          suela: ['Caucho negro zonificado', 'Durabilidad focalizada y ligereza en el despegue.'],
+          horma: ['278 g · Rango EUR 36–42', 'Excelente ventilación para climas templados y cálidos.']
+        },
+        'kelme-vortex-street': {
+          tone: 'steel',
+          cordones: ['Tejido blanco contraste', 'Destaca sobre la paleta monocromática grafito y carbón.'],
+          upper: ['Gamuza deportiva & malla oscura', 'Silueta retro-running llevada al vestuario urbano nocturno.'],
+          plantilla: ['Everyday Kelme Foam', 'Soporte fresco para desplazamientos largos en ciudad.'],
+          mediasuela: ['Cuña EVA blanca de 28 mm', 'Estiliza el perfil lateral con amortiguación generosa.'],
+          suela: ['Suela waffle dentada negra', 'Agarre confiable en gradas, pavimento y parques.'],
+          horma: ['296 g · Kelme Streetwear', 'Combina con cargo, joggers o denim oscuro.']
+        },
+        'penguin-stealth-noir': {
+          tone: 'red',
+          cordones: ['Cordón plano negro carbón', 'Integración limpia para un perfil nocturno minimalista.'],
+          upper: ['Nobuck sintético & paneles mate', 'Negro profundo con detalle rojo estratégico y suela blanca.'],
+          plantilla: ['Visco-Comfort Insole', 'Reduce la fatiga plantar en jornadas extensas de pie.'],
+          mediasuela: ['Cupsole blanco de alto contraste', 'Costura perimetral de refuerzo y limpieza rápida.'],
+          suela: ['Caucho vulcanizado urbano', 'Pisada estable y silenciosa en interiores y exteriores.'],
+          horma: ['318 g · Original Penguin', 'Uno de los modelos favoritos en promo de 2 pares.']
+        },
+        'us-polo-sprint-mesh': {
+          tone: 'steel',
+          cordones: ['Plano blanco minimalista', 'Ajuste ligero sobre lengüeta de malla integrada.'],
+          upper: ['Tejido Knit gris hielo / acero', 'Envuelve el pie con suavidad y ventilación continua.'],
+          plantilla: ['Air-Lite Polo Footbed', 'Ligereza notable pensada para viajes y rutina activa.'],
+          mediasuela: ['EVA blanca esculpida', 'Geometría ergonómica que alivia la carga en talones.'],
+          suela: ['Base negra anti-desgaste', 'Práctica frente al roce diario sin perder estética clara.'],
+          horma: ['248 g · Ultraliviana', 'Curva disponible desde EUR 36 hasta 41.']
+        },
+        'goodyear-slate-hiker': {
+          tone: 'steel',
+          cordones: ['Tubular trenzado de alta resistencia', 'Nudo firme para caminatas prolongadas en pendiente.'],
+          upper: ['Nobuck gris pizarra & malla', 'Costuras dobles y cuello acolchado contra rozaduras.'],
+          plantilla: ['Trail-Support EVA', 'Densidad calibrada que sostiene el arco en terreno mixto.'],
+          mediasuela: ['Chasis estabilizador grafito', 'Control torsional sobre grava, tierra y piedra.'],
+          suela: ['Canales Goodyear Traction', 'Diseño autolimpiante con agarre multidireccional.'],
+          horma: ['378 g · Goodyear Outdoor', 'Equilibrio sólido entre robustez y comodidad de marcha.']
+        }
+      };
+
+      const SHEEN_MAP = {
+        red: { sheen: 'rgba(225, 29, 42, 0.22)', rim: 'rgba(225, 29, 42, 0.55)' },
+        white: { sheen: 'rgba(255, 255, 255, 0.16)', rim: 'rgba(255, 255, 255, 0.42)' },
+        steel: { sheen: 'rgba(161, 161, 170, 0.20)', rim: 'rgba(212, 212, 216, 0.38)' }
+      };
+
+      /* Construir catálogo unificado de 20 pares a partir de MEDIA_CATALOG */
+      const CATALOG_20 = MEDIA_ARRAY.map((entry) => {
+        const extra = SPECS_BY_ID[entry.id] || SPECS_BY_ID['nike-air-max-90-infrared'];
+        return {
+          ...entry,
+          tone: extra.tone,
+          specs: extra
+        };
+      });
+
+      function bindImage(imgEl, id, frameEl = null) {
+        if (typeof ZO.attachMediaWithFallback === 'function') {
+          return ZO.attachMediaWithFallback(imgEl, id, frameEl);
+        }
+        const item = MEDIA_DICT[id];
+        if (item && item.src) imgEl.src = item.src;
+        return null;
+      }
+
+      /* Micro-interacción de reflejo metálico/cromático siguiendo el puntero */
+      function attachPointerSheen(elements) {
+        elements.forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const r = el.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            el.style.setProperty('--my', `${y.toFixed(1)}%`);
+          }, { passive: true });
+        });
+      }
+
+      /* Generador SVG vectorial de las 5 capas para #despiece (con emblemas reales por marca) */
+      const layerSvgCache = new Map();
+
+      function getProductLayersSVG(item) {
+        if (layerSvgCache.has(item.id)) return layerSvgCache.get(item.id);
+        const c = item.colors || {
+          upper: '#18181C', panel: '#27272E', toe: '#F5F5F7', accent: '#E11D2A',
+          secondary: '#FFFFFF', midsole: '#FFFFFF', outsole: '#111114', liner: '#E11D2A', lace: '#FFFFFF'
+        };
+        const isHiker = item.silhouette === 'hiker';
+        const isAirMax = item.silhouette === 'airmax';
+        const ct = isHiker ? 144 : 194;
+        const rimStroke = 'rgba(255,255,255,0.22)';
+
+        const toDataUri = (body) =>
+          `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">${body}</svg>`)}`;
+
+        const laceNodes = [];
+        for (let i = 0; i < 6; i++) {
+          const t = i / 5;
+          const lx = Math.round(528 + t * 238);
+          const ly = Math.round((ct + 44) + t * 112);
+          laceNodes.push(`
+            <path d="M${lx - 7} ${ly + 11} Q${lx + 14} ${ly - 9} ${lx + 29} ${ly - 22}" stroke="rgba(0,0,0,0.5)" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M${lx - 7} ${ly + 8} Q${lx + 14} ${ly - 11} ${lx + 29} ${ly - 24}" stroke="${c.lace}" stroke-width="9" stroke-linecap="round" fill="none"/>
+          `);
+        }
+
+        let brandVector = '';
+        if (item.brand === 'Nike') {
+          brandVector = `<path d="M405 388 Q432 456 516 446 L736 378 Q562 414 488 410 Q442 408 405 388 Z" fill="${c.accent}"/>`;
+        } else if (item.brand === 'Adidas') {
+          brandVector = `
+            <polygon points="452,474 532,334 562,340 484,476" fill="${c.accent}"/>
+            <polygon points="508,476 584,344 614,351 540,478" fill="${c.accent}"/>
+            <polygon points="564,478 636,356 666,364 596,480" fill="${c.accent}"/>
+          `;
+        } else if (item.brand === 'Kelme') {
+          brandVector = `
+            <path d="M415 448 C512 378 628 330 706 312 L734 340 C646 366 552 410 474 466 Z" fill="${c.accent}"/>
+            <path d="M518 400 L684 424 L654 456 L486 426 Z" fill="${c.secondary}"/>
+          `;
+        } else if (item.brand === 'Original Penguin') {
+          brandVector = `
+            <path d="M392 468 L518 340 L664 368 L586 478 Z" fill="${c.panel}" opacity="0.92"/>
+            <circle cx="528" cy="396" r="17" fill="${c.secondary}"/>
+            <path d="M536 392 L548 396 L536 400 Z" fill="${c.accent}"/>
+          `;
+        } else if (item.brand === 'U.S. Polo Assn.') {
+          brandVector = `
+            <polygon points="424,466 578,332 618,348 472,472" fill="${c.accent}"/>
+            <polygon points="488,472 632,352 662,365 524,476" fill="${c.secondary}"/>
+          `;
+        } else {
+          brandVector = `<path d="M432 470 L492 332 M504 472 L564 336 M576 472 L636 342" stroke="${c.accent}" stroke-width="14" stroke-linecap="round"/>`;
+        }
+
+        const midDetail = isAirMax
+          ? `
+            <rect x="234" y="482" width="118" height="32" rx="14" fill="#0A0A0C" stroke="${c.accent}" stroke-width="5"/>
+            <rect x="250" y="490" width="86" height="16" rx="8" fill="rgba(225,29,42,0.55)"/>
+          `
+          : `<path d="M174 470 Q274 484 386 498 L370 518 Q258 512 176 495 Z" fill="${c.accent}"/>`;
+
+        const lugNodes = [];
+        const step = isHiker ? 36 : 26;
+        for (let x = 236; x <= 972; x += step) {
+          const lift = x > 820 ? (x - 820) * 0.21 : 0;
+          const depth = isHiker ? 13 : 6;
+          lugNodes.push(`<polygon points="${x},${558 - lift} ${x + 12},${558 - lift + depth} ${x + 22},${558 - lift}" fill="${isHiker ? '#E11D2A' : c.outsole}"/>`);
+        }
+
+        const layers = {
+          cordones: toDataUri(`
+            <path d="M492 ${ct - 2} Q532 ${ct - 16} 556 ${ct + 14} L524 ${ct + 38} Z" fill="#E11D2A"/>
+            ${laceNodes.join('')}
+          `),
+          upper: toDataUri(`
+            <path d="M216 ${ct + 60} Q300 ${ct + 112} 396 ${ct + 102} Q464 ${ct + 56} 504 ${ct} Q542 ${ct - 10} 562 ${ct + 22} L512 ${ct + 124} L206 ${ct + 124} Z" fill="${c.liner}"/>
+            <path d="M172 450 Q178 356 214 ${ct + 60} Q298 ${ct + 116} 396 ${ct + 100} Q468 ${ct + 52} 512 ${ct + 2} Q548 ${ct} 572 ${ct + 32} Q678 336 806 382 Q964 406 1028 440 Q1042 456 1034 468 Q864 496 632 484 Q376 470 172 450 Z" fill="${c.upper}" stroke="${rimStroke}" stroke-width="2.2"/>
+            <path d="M776 490 Q822 412 922 408 Q1008 422 1040 464 L1030 492 Q906 502 776 490 Z" fill="${c.toe}" stroke="${rimStroke}" stroke-width="1.2"/>
+            <path d="M168 453 Q176 372 208 ${ct + 86} Q286 356 350 394 Q376 438 368 474 Z" fill="${c.panel}"/>
+            ${brandVector}
+            <path d="M498 ${ct + 24} Q648 312 802 368 L778 390 Q624 336 474 ${ct + 52} Z" fill="${c.secondary}"/>
+            <path d="M210 ${ct + 64} Q182 ${ct + 40} 198 ${ct + 18} Q218 ${ct + 24} 228 ${ct + 58} Z" fill="#E11D2A"/>
+          `),
+          plantilla: toDataUri(`
+            <defs>
+              <linearGradient id="ins_dark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#E11D2A"/>
+                <stop offset="42%" stop-color="#27272A"/>
+                <stop offset="100%" stop-color="#F5F5F7"/>
+              </linearGradient>
+            </defs>
+            <path d="M204 422 Q194 462 246 472 Q565 496 984 466 Q1014 452 982 432 Q726 420 492 430 Q308 390 204 422 Z" fill="url(#ins_dark)" stroke="#FFFFFF" stroke-width="2"/>
+          `),
+          mediasuela: toDataUri(`
+            <path d="M166 452 Q540 488 1026 460 Q804 432 184 436 Z" fill="#27272E"/>
+            <path d="M160 448 Q154 494 178 518 Q272 548 544 544 Q842 548 1032 492 Q1048 474 1036 456 Q874 490 644 480 Q376 466 160 448 Z" fill="${c.midsole}" stroke="${rimStroke}" stroke-width="2"/>
+            ${midDetail}
+          `),
+          suela: toDataUri(`
+            <path d="M176 502 Q545 536 1024 486 L1038 504 Q580 564 182 522 Z" fill="#27272A"/>
+            <path d="M172 512 Q198 562 272 565 L864 562 Q998 552 1052 496 Q1066 476 1052 456 L1018 465 Q896 524 668 528 L186 495 Z" fill="${c.outsole}" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
+            ${lugNodes.join('')}
+          `)
+        };
+
+        layerSvgCache.set(item.id, layers);
+        return layers;
+      }
+
+      /* 1. INYECTAR BANDA EDITORIAL DE CURADURÍA (6 MARCAS GLOBALES) */
+      const editorialBand = document.createElement('section');
+      editorialBand.className = 'zo-editorial-band';
+      editorialBand.setAttribute('aria-label', 'Marcas oficiales en catálogo');
+      editorialBand.innerHTML = `
+        <div class="zo-container">
+          <div class="zo-editorial-intro">
+            <div>
+              <span class="zo-kicker">Curaduría Directa · 20 Siluetas Activas</span>
+              <h2 class="zo-display-lg" style="margin-top:10px;">Seis marcas globales.<br>Contraste <span>puro de outlet.</span></h2>
+            </div>
+            <div>
+              <p class="zo-editorial-lead">
+                Seleccionamos pares originales en caja de serie con código SKU verificable en etiqueta interna, cubriendo running, futsal, cancha sintética, siluetas court y trekking.
+              </p>
+              <div class="zo-editorial-pills">
+                <span class="zo-stat-pill zo-stat-pill--white">Promo Dúo: -S/ 10 c/u llevando 2+ pares</span>
+                <span class="zo-stat-pill">Caja y SKU de fábrica</span>
+                <span class="zo-stat-pill">Lima 24–48 h · Provincias Shalom / Olva</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="zo-brand-strip">
+            <button type="button" class="zo-brand-col" data-brand-jump="Nike" style="--brand-sheen: rgba(225,29,42,0.20);">
+              <span class="zo-brand-col__meta"><span>01 · 4 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">Nike</strong>
+              <span class="zo-brand-col__copy">Air Max 90, Pegasus 40, Court Vision Low y Tiempo Legend TF.</span>
+              <span class="zo-brand-col__price">Desde S/ 189</span>
+            </button>
+
+            <button type="button" class="zo-brand-col" data-brand-jump="Adidas" style="--brand-sheen: rgba(255,255,255,0.14);">
+              <span class="zo-brand-col__meta"><span>02 · 4 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">Adidas</strong>
+              <span class="zo-brand-col__copy">Ultraboost Light, Samba OG Core Black, Predator TF y Response.</span>
+              <span class="zo-brand-col__price">Desde S/ 179</span>
+            </button>
+
+            <button type="button" class="zo-brand-col" data-brand-jump="Kelme" style="--brand-sheen: rgba(225,29,42,0.20);">
+              <span class="zo-brand-col__meta"><span>03 · 3 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">Kelme</strong>
+              <span class="zo-brand-col__copy">Precision LNFS Indoor, Copa Gum White y Vortex Street.</span>
+              <span class="zo-brand-col__price">Desde S/ 139</span>
+            </button>
+
+            <button type="button" class="zo-brand-col" data-brand-jump="Original Penguin" style="--brand-sheen: rgba(161,161,170,0.18);">
+              <span class="zo-brand-col__meta"><span>04 · 3 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">Penguin</strong>
+              <span class="zo-brand-col__copy">Metro Lace Steel, Lawton Court blanco y Beacon Noir.</span>
+              <span class="zo-brand-col__price">Desde S/ 165</span>
+            </button>
+
+            <button type="button" class="zo-brand-col" data-brand-jump="U.S. Polo Assn." style="--brand-sheen: rgba(255,255,255,0.14);">
+              <span class="zo-brand-col__meta"><span>05 · 3 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">U.S. Polo</strong>
+              <span class="zo-brand-col__copy">Royale Runner, Heritage Court clásico y Sprint Mesh Steel.</span>
+              <span class="zo-brand-col__price">Desde S/ 145</span>
+            </button>
+
+            <button type="button" class="zo-brand-col" data-brand-jump="Goodyear" style="--brand-sheen: rgba(225,29,42,0.18);">
+              <span class="zo-brand-col__meta"><span>06 · 3 pares</span><span class="zo-brand-col__arrow">→</span></span>
+              <strong class="zo-brand-col__title">Goodyear</strong>
+              <span class="zo-brand-col__copy">All-Terrain Carbon, Ridge Mid Waterproof y Slate Trekker.</span>
+              <span class="zo-brand-col__price">Desde S/ 185</span>
+            </button>
+          </div>
+        </div>
+      `;
+      mainEl.insertBefore(editorialBand, catalogoEl);
+      attachPointerSheen(editorialBand.querySelectorAll('.zo-brand-col'));
+
+      /* 2. POBLAR #CATALOGO CON 20 PARES REALES Y BARRA COMPACTA */
+      const ALL_SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44];
+      catalogoEl.classList.add('zo-catalog-section');
+      catalogoEl.innerHTML = `
+        <div class="zo-container">
+          <div class="zo-catalog-header">
+            <div>
+              <span class="zo-kicker">Stock Real · Tallas EUR 36–44</span>
+              <h2 class="zo-display-lg" style="margin-top:8px;">Catálogo <span>Sport</span></h2>
+            </div>
+            <div class="zo-catalog-header__right">
+              <span id="zo-cat-counter" class="zo-catalog-count" aria-live="polite">Mostrando 20 de 20 pares</span>
+              <button type="button" class="zo-text-link js-open-size-guide">Guía de Tallas (US/EUR/CM)</button>
+            </div>
+          </div>
+
+          <div class="zo-filter-bar" role="region" aria-label="Filtros del catálogo">
+            <div class="zo-search-wrap">
+              <label for="zo-cat-search" class="sr-only">Buscar por modelo, marca o categoría</label>
+              <svg class="zo-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.5 16.5"></path>
+              </svg>
+              <input
+                type="search"
+                id="zo-cat-search"
+                name="zo_cat_search"
+                class="zo-control zo-control--search"
+                placeholder="Buscar Air Max, Samba, Kelme, turf, running..."
+              >
+            </div>
+
+            <div>
+              <label for="zo-cat-brand" class="sr-only">Filtrar por marca</label>
+              <select id="zo-cat-brand" name="zo_cat_brand" class="zo-control">
+                <option value="ALL">Marca: Todas (6)</option>
+                <option value="Nike">Nike</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Kelme">Kelme</option>
+                <option value="Original Penguin">Original Penguin</option>
+                <option value="U.S. Polo Assn.">U.S. Polo Assn.</option>
+                <option value="Goodyear">Goodyear</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="zo-cat-category" class="sr-only">Filtrar por categoría</label>
+              <select id="zo-cat-category" name="zo_cat_category" class="zo-control">
+                <option value="ALL">Categoría: Todas</option>
+                <option value="Futsal & Turf">Futsal &amp; Turf</option>
+                <option value="Running Diario">Running Diario</option>
+                <option value="Urbano & Casual">Urbano &amp; Casual</option>
+                <option value="Urbano & Sportswear">Urbano &amp; Sportswear</option>
+                <option value="Court & Casual">Court &amp; Casual</option>
+                <option value="Trail & Outdoor">Trail &amp; Outdoor</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="zo-cat-size" class="sr-only">Filtrar por talla EUR</label>
+              <select id="zo-cat-size" name="zo_cat_size" class="zo-control">
+                <option value="ALL">Talla: Todas (36–44)</option>
+                ${ALL_SIZES.map((sz) => `<option value="${sz}">Talla EUR ${sz}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="zo-cat-sort" class="sr-only">Ordenar catálogo</label>
+              <select id="zo-cat-sort" name="zo_cat_sort" class="zo-control">
+                <option value="featured">Orden: Destacados</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="discount-desc">Mayor ahorro (S/)</option>
+                <option value="name-asc">Nombre A–Z</option>
+              </select>
+            </div>
+
+            <button type="button" id="zo-cat-clear" class="zo-filter-reset">Limpiar</button>
+          </div>
+
+          <div id="zo-cat-grid" class="zo-product-grid"></div>
+        </div>
+      `;
+
+      /* 3. POBLAR #DESPIECE POR CAPAS EN DARK STUDIO */
+      despieceEl.classList.add('zo-despiece-dark');
+      despieceEl.innerHTML = `
+        <div class="zo-container">
+          <div class="zo-despiece-topbar">
+            <button type="button" id="zo-desp-back" class="zo-back-link">← Volver al catálogo</button>
+            <span id="zo-desp-sku-route" class="zo-despiece-route">SKU ZO-NKE-001 · #producto-nike-air-max-90-infrared</span>
+          </div>
+
+          <div class="zo-despiece-head">
+            <div>
+              <span id="zo-desp-kicker" class="zo-kicker">Nike · Urbano &amp; Sportswear</span>
+              <h2 id="zo-desp-heading" class="zo-display-lg" style="margin-top:8px;">Nike Air Max 90 Essential</h2>
+            </div>
+          </div>
+
+          <div class="zo-workbench">
+            <div id="zo-desp-specs-left" class="zo-specs-col" aria-label="Especificaciones de capas superiores"></div>
+
+            <div class="zo-explode-center">
+              <div
+                id="zo-explode-stage"
+                class="zo-explode-stage"
+                tabindex="0"
+                role="application"
+                aria-label="Zapatilla desglosada en 5 capas. Arrastra horizontalmente para rotar."
+              >
+                <div id="zo-explode-rig" class="zo-explode-rig">
+                  <div class="zo-layer" data-layer="cordones">
+                    <img id="zo-img-cordones" alt="Capa Cordones">
+                    <span class="zo-layer-pill" style="top:18%;">01 · Cordones</span>
+                  </div>
+                  <div class="zo-layer" data-layer="upper">
+                    <img id="zo-img-upper" alt="Capa Upper">
+                    <span class="zo-layer-pill" style="top:38%;">02 · Upper</span>
+                  </div>
+                  <div class="zo-layer" data-layer="plantilla">
+                    <img id="zo-img-plantilla" alt="Capa Plantilla">
+                    <span class="zo-layer-pill" style="top:53%;">03 · Plantilla</span>
+                  </div>
+                  <div class="zo-layer" data-layer="mediasuela">
+                    <img id="zo-img-mediasuela" alt="Capa Mediasuela">
+                    <span class="zo-layer-pill" style="top:66%;">04 · Mediasuela</span>
+                  </div>
+                  <div class="zo-layer" data-layer="suela">
+                    <img id="zo-img-suela" alt="Capa Suela">
+                    <span class="zo-layer-pill" style="top:78%;">05 · Suela</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="zo-explode-controls">
+                <div class="zo-ctrl-inline">
+                  <div class="zo-seg-group" role="group" aria-label="Conmutar ensamblado o desglosado">
+                    <button type="button" id="zo-mode-assembled" class="zo-seg-btn">Ensamblado</button>
+                    <button type="button" id="zo-mode-exploded" class="zo-seg-btn is-active">Desglosado</button>
+                  </div>
+                  <label for="zo-exp-slider" class="sr-only">Nivel de separación de capas</label>
+                  <input type="range" id="zo-exp-slider" name="zo_exp_level" class="angle-slider" min="0" max="100" value="80">
+                  <output id="zo-exp-output" for="zo-exp-slider" class="zo-ctrl-readout">80%</output>
+                </div>
+
+                <div class="zo-ctrl-inline">
+                  <span style="font-family:var(--font-mono);font-size:0.7rem;font-weight:600;color:var(--ink-secondary);white-space:nowrap;">Rotación</span>
+                  <label for="zo-rot-slider" class="sr-only">Rotación horizontal del despiece</label>
+                  <input type="range" id="zo-rot-slider" name="zo_exp_rotation" class="angle-slider" min="-180" max="180" value="-12">
+                  <output id="zo-rot-output" for="zo-rot-slider" class="zo-ctrl-readout">-12°</output>
+                  <button type="button" id="zo-rot-reset" class="zo-mini-reset">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="zo-desp-specs-right" class="zo-specs-col" aria-label="Especificaciones de base y suela"></div>
+          </div>
+
+          <div class="zo-buy-dock">
+            <div>
+              <div class="zo-buy-sizes__head">
+                <span>Selecciona talla EUR:</span>
+                <button type="button" class="zo-text-link js-open-size-guide" style="font-size:0.78rem;">Tabla US / EUR / CM</button>
+              </div>
+              <div id="zo-desp-sizes" class="zo-buy-sizes__list"></div>
+            </div>
+
+            <div class="zo-buy-price">
+              <div class="zo-buy-price__row">
+                <span id="zo-desp-old" class="zo-buy-price__old">S/ 349</span>
+                <strong id="zo-desp-now" class="zo-buy-price__now">S/ 219</strong>
+              </div>
+              <span id="zo-desp-duo" class="zo-buy-price__duo">Llevando 2+ pares: S/ 209 c/u</span>
+            </div>
+
+            <div>
+              <button type="button" id="zo-desp-buy-btn" class="zo-btn zo-btn--primary" style="width:100%;">
+                Agregar a Mi Pedido
+              </button>
+            </div>
+          </div>
+
+          <div class="zo-related-block">
+            <div class="zo-related-head">
+              <h3 class="zo-related-title">Más opciones de zapatillas</h3>
+              <span style="font-size:0.82rem;color:var(--ink-muted);">Toca cualquier par para inspeccionar sus 5 capas</span>
+            </div>
+            <div id="zo-related-list" class="zo-related-grid"></div>
+          </div>
+        </div>
+      `;
+
+      /* 4. BANDA EDITORIAL FUSIONADA: LOGÍSTICA LIMA / PROVINCIAS & FAQ */
+      const serviceBand = document.createElement('section');
+      serviceBand.className = 'zo-service-band';
+      serviceBand.setAttribute('aria-label', 'Envíos nacionales y preguntas frecuentes');
+      serviceBand.innerHTML = `
+        <div class="zo-container">
+          <div class="zo-service-split">
+            <div>
+              <span class="zo-kicker">Cobertura Nacional · Despacho Verificado</span>
+              <h2 class="zo-display-lg" style="font-size:clamp(1.85rem,3.4vw,2.85rem);margin-top:8px;">
+                Envíos a Lima y <span>todo el Perú.</span>
+              </h2>
+
+              <div class="zo-ledger-rows">
+                <div class="zo-ledger-row">
+                  <span class="zo-ledger-row__key">Delivery Lima</span>
+                  <p class="zo-ledger-row__val">
+                    <strong>S/ 12.00 referencial</strong> · Entrega en 24 a 48 h hábiles en Lima Metropolitana y Callao con coordinación horaria previa por WhatsApp.
+                  </p>
+                </div>
+                <div class="zo-ledger-row">
+                  <span class="zo-ledger-row__key">Provincias</span>
+                  <p class="zo-ledger-row__val">
+                    <strong>S/ 18.00 referencial</strong> · Salidas diarias por Shalom u Olva Courier con doble embalaje protector y foto de la guía apenas ingresa a agencia.
+                  </p>
+                </div>
+                <div class="zo-ledger-row">
+                  <span class="zo-ledger-row__key">Respaldo</span>
+                  <p class="zo-ledger-row__val">
+                    <strong>Caja de fábrica y cambio de talla</strong> · Validamos código SKU y numeración EUR/US/CM antes de enviar, con gestión de cambio dentro de los 7 días sujeto a disponibilidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="zo-kicker">Dudas Frecuentes</span>
+              <h2 class="zo-display-lg" style="font-size:clamp(1.85rem,3.4vw,2.85rem);margin-top:8px;">
+                Compra <span>clara y directa.</span>
+              </h2>
+
+              <div class="zo-faq-clean">
+                <details class="zo-faq-row" open>
+                  <summary>
+                    <span>¿Cómo aplica la rebaja llevando 2 o más pares?</span>
+                    <span class="zo-faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="zo-faq-body">
+                    Al reunir 2 o más pares en <strong>Mi Pedido</strong> —combinando libremente marcas, modelos o tallas— el carrito descuenta S/ 10 en cada par de manera automática para tu pedido por WhatsApp.
+                  </p>
+                </details>
+
+                <details class="zo-faq-row">
+                  <summary>
+                    <span>¿Todos los modelos vienen en su caja original?</span>
+                    <span class="zo-faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="zo-faq-body">
+                    Sí. Cada par de Nike, Adidas, Kelme, Original Penguin, U.S. Polo Assn. y Goodyear se despacha nuevo en su caja de serie con etiquetas internas de conversión US / EUR / CM.
+                  </p>
+                </details>
+
+                <details class="zo-faq-row">
+                  <summary>
+                    <span>¿Puedo cambiar de talla si no me ajusta como esperaba?</span>
+                    <span class="zo-faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="zo-faq-body">
+                    Cuentas con 7 días calendario desde la recepción para solicitar cambio de talla sujeto a stock, conservando el calzado sin uso en exterior y con su empaque original intacto.
+                  </p>
+                </details>
+
+                <details class="zo-faq-row">
+                  <summary>
+                    <span>¿Cuánto tarda en llegar una encomienda a provincia?</span>
+                    <span class="zo-faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="zo-faq-body">
+                    Normalmente entre 24 y 72 horas hábiles dependiendo de la ciudad de destino en Shalom u Olva Courier. Te compartimos foto del paquete rotulado y clave de seguimiento.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      mainEl.appendChild(serviceBand);
+
+      /* 5. POBLAR #DRAWER (MI PEDIDO) Y #FOOTER-EXTRA CON LABELS E IDS ÚNICOS */
+      drawerEl.innerHTML = `
+        <div class="zo-drawer-head">
+          <div class="zo-drawer-title">
+            <span>Mi Pedido</span>
+            <span id="zo-cart-badge-inner" class="zo-badge-count">0</span>
+          </div>
+          <button type="button" id="zo-cart-close" class="zo-icon-close" aria-label="Cerrar Mi Pedido">✕</button>
+        </div>
+
+        <div class="zo-drawer-body">
+          <div id="zo-cart-items" class="zo-cart-list"></div>
+
+          <div>
+            <span style="display:block;font-size:0.74rem;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">
+              Modalidad de entrega
+            </span>
+            <div class="zo-ship-grid" role="radiogroup" aria-label="Seleccionar modalidad de envío">
+              <button type="button" class="zo-ship-btn is-selected" data-ship-opt="lima" role="radio" aria-checked="true">
+                <strong>Delivery Lima</strong>
+                <span>S/ 12.00 ref. · 24–48 h</span>
+              </button>
+              <button type="button" class="zo-ship-btn" data-ship-opt="provincia" role="radio" aria-checked="false">
+                <strong>Envío a Provincia</strong>
+                <span>S/ 18.00 ref. · Shalom / Olva</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="zo-field-grid">
+            <div class="zo-field">
+              <label for="zo-order-name">Tu nombre (opcional)</label>
+              <input type="text" id="zo-order-name" name="zo_order_name" class="zo-control" placeholder="Ej. Diego" autocomplete="name">
+            </div>
+            <div class="zo-field">
+              <label for="zo-order-city">Distrito o Ciudad</label>
+              <input type="text" id="zo-order-city" name="zo_order_city" class="zo-control" placeholder="Ej. Surco / Trujillo" autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="zo-field">
+            <label for="zo-order-wa-text">Resumen listo para WhatsApp</label>
+            <textarea id="zo-order-wa-text" name="zo_order_wa_text" class="zo-wa-textarea" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="zo-drawer-foot">
+          <div class="zo-totals">
+            <div class="zo-totals__row">
+              <span>Subtotal calzado</span>
+              <span id="zo-tot-sub">S/ 0.00</span>
+            </div>
+            <div id="zo-tot-disc-row" class="zo-totals__row zo-totals__row--promo" hidden>
+              <span>Promo Dúo (-S/ 10 c/u)</span>
+              <span id="zo-tot-disc">-S/ 0.00</span>
+            </div>
+            <div class="zo-totals__row">
+              <span id="zo-tot-ship-lbl">Delivery Lima (ref.)</span>
+              <span id="zo-tot-ship-val">S/ 12.00</span>
+            </div>
+            <div class="zo-totals__row zo-totals__row--final">
+              <span>Total estimado</span>
+              <strong id="zo-tot-final">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <div class="zo-drawer-actions">
+            <a
+              id="zo-wa-cta"
+              href="https://api.whatsapp.com/send?text="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="zo-btn zo-btn--primary"
+            >
+              Pedir por WhatsApp ↗
+            </a>
+            <button type="button" id="zo-wa-copy-btn" class="zo-btn zo-btn--surface">Copiar</button>
+          </div>
+        </div>
+      `;
+
+      footerExtraEl.innerHTML = `
+        <div class="zo-footer-columns">
+          <div class="zo-fcol">
+            <h3>Zona Outlet · Perú</h3>
+            <p>Calzado deportivo, urbano y outdoor en marcas globales originales. Venta por unidad y beneficio permanente a partir de 2 pares con despachos a todo el país.</p>
+          </div>
+          <div class="zo-fcol">
+            <h3>Marcas en Stock</h3>
+            <ul>
+              <li><button type="button" class="zo-flink" data-brand-jump="Nike">Nike Sportswear &amp; Running</button></li>
+              <li><button type="button" class="zo-flink" data-brand-jump="Adidas">Adidas Running &amp; Originals</button></li>
+              <li><button type="button" class="zo-flink" data-brand-jump="Kelme">Kelme Futsal &amp; Turf</button></li>
+              <li><button type="button" class="zo-flink" data-brand-jump="Original Penguin">Original Penguin &amp; U.S. Polo</button></li>
+            </ul>
+          </div>
+          <div class="zo-fcol">
+            <h3>Navegación</h3>
+            <ul>
+              <li><a href="#catalogo">Catálogo completo (20 pares)</a></li>
+              <li><a href="#despiece">Inspección por capas 3D</a></li>
+              <li><button type="button" class="zo-flink js-open-size-guide">Guía de Tallas US / EUR / CM</button></li>
+              <li><button type="button" class="zo-flink" id="zo-footer-cart-trigger">Abrir Mi Pedido</button></li>
+            </ul>
+          </div>
+          <div class="zo-fcol">
+            <h3>Despachos &amp; Comunidad</h3>
+            <ul>
+              <li>Delivery Express en Lima y Callao</li>
+              <li>Envíos diarios vía Shalom y Olva Courier</li>
+              <li><a href="https://www.facebook.com/people/Zona-Outlet/61553299020498/" target="_blank" rel="noopener noreferrer">Videos de lotes en Facebook Oficial ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      `;
+
+      /* ESTADO Y RENDERIZADO DEL CATÁLOGO (20 MODELOS REALES) */
+      const filterState = {
+        query: '',
+        brand: 'ALL',
+        category: 'ALL',
+        size: 'ALL',
+        sort: 'featured'
+      };
+
+      const pickedSizeByCard = new Map();
+      CATALOG_20.forEach((item) => {
+        pickedSizeByCard.set(item.id, item.sizes[Math.floor(item.sizes.length / 2)]);
+      });
+
+      const inputSearch = document.getElementById('zo-cat-search');
+      const selectBrand = document.getElementById('zo-cat-brand');
+      const selectCategory = document.getElementById('zo-cat-category');
+      const selectSize = document.getElementById('zo-cat-size');
+      const selectSort = document.getElementById('zo-cat-sort');
+      const btnClear = document.getElementById('zo-cat-clear');
+      const labelCounter = document.getElementById('zo-cat-counter');
+      const gridContainer = document.getElementById('zo-cat-grid');
+
+      function scrollToBlock(el) {
+        const headerH = document.querySelector('.zo-header')?.offsetHeight || 68;
+        const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerH);
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+      }
+
+      function getFilteredList() {
+        const q = filterState.query.trim().toLowerCase();
+        const out = CATALOG_20.filter((item) => {
+          if (filterState.brand !== 'ALL' && item.brand !== filterState.brand) return false;
+          if (filterState.category !== 'ALL' && item.category !== filterState.category) return false;
+          if (filterState.size !== 'ALL' && !item.sizes.includes(Number(filterState.size))) return false;
+          if (q) {
+            const searchable = `${item.name} ${item.brand} ${item.category} ${item.sku} ${Object.values(item.specs).join(' ')}`.toLowerCase();
+            if (!searchable.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filterState.sort === 'price-asc') {
+          out.sort((a, b) => a.price - b.price);
+        } else if (filterState.sort === 'price-desc') {
+          out.sort((a, b) => b.price - a.price);
+        } else if (filterState.sort === 'discount-desc') {
+          out.sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price));
+        } else if (filterState.sort === 'name-asc') {
+          out.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+        }
+        return out;
+      }
+
+      function renderCatalog() {
+        const list = getFilteredList();
+        labelCounter.textContent = `Mostrando ${list.length} de 20 pares`;
+
+        const hasActiveFilter =
+          filterState.query !== '' ||
+          filterState.brand !== 'ALL' ||
+          filterState.category !== 'ALL' ||
+          filterState.size !== 'ALL' ||
+          filterState.sort !== 'featured';
+        btnClear.classList.toggle('is-dirty', hasActiveFilter);
+
+        if (list.length === 0) {
+          gridContainer.innerHTML = `
+            <div class="zo-catalog-empty">
+              <strong style="font-size:1.15rem;color:var(--ink-bright);">No hay pares con esos filtros</strong>
+              <p style="font-size:0.88rem;color:var(--ink-muted);">Prueba con otra talla entre 36 y 44 o restablece el catálogo completo.</p>
+              <button type="button" id="zo-empty-restore" class="zo-btn zo-btn--white" style="margin-top:6px;">Mostrar los 20 pares</button>
+            </div>
+          `;
+          document.getElementById('zo-empty-restore')?.addEventListener('click', clearAllFilters);
+          return;
+        }
+
+        gridContainer.innerHTML = list.map((item) => {
+          const pct = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
+          if (filterState.size !== 'ALL' && item.sizes.includes(Number(filterState.size))) {
+            pickedSizeByCard.set(item.id, Number(filterState.size));
+          }
+          const picked = pickedSizeByCard.get(item.id) || item.sizes[0];
+          const sheenCfg = SHEEN_MAP[item.tone] || SHEEN_MAP.red;
+
+          return `
+            <article
+              class="zo-card"
+              data-card-id="${item.id}"
+              style="--card-sheen: ${sheenCfg.sheen}; --card-rim: ${sheenCfg.rim};"
+            >
+              <div
+                class="zo-card__stage"
+                tabindex="0"
+                role="button"
+                data-inspect-id="${item.id}"
+                aria-label="Ver despiece en 5 capas de ${item.name}"
+              >
+                <span class="zo-card__save">-${pct}%</span>
+                <img class="zo-card__img" data-catalog-img="${item.id}" alt="${item.name}" loading="lazy">
+                <span class="zo-card__layers-pill">Despiece 3D →</span>
+              </div>
+
+              <div class="zo-card__meta" data-inspect-id="${item.id}">
+                <div>
+                  <p class="zo-card__sub">${item.brand} · ${item.category}</p>
+                  <h3 class="zo-card__title">${item.name}</h3>
+                </div>
+                <div class="zo-card__pricing">
+                  <strong class="zo-card__now">S/ ${item.price}</strong>
+                  <span class="zo-card__old">S/ ${item.oldPrice}</span>
+                </div>
+              </div>
+
+              <div class="zo-card__quickbar">
+                <div class="zo-card__sizes" role="group" aria-label="Tallas EUR para ${item.name}">
+                  ${item.sizes.map((sz) => `
+                    <button
+                      type="button"
+                      class="zo-qsize ${sz === picked ? 'is-picked' : ''}"
+                      data-qpick-id="${item.id}"
+                      data-qpick-sz="${sz}"
+                      aria-pressed="${sz === picked}"
+                    >${sz}</button>
+                  `).join('')}
+                </div>
+                <button type="button" class="zo-qadd" data-qadd-id="${item.id}" aria-label="Agregar ${item.name} al pedido">
+                  + Pedido
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        gridContainer.querySelectorAll('[data-catalog-img]').forEach((img) => {
+          bindImage(img, img.dataset.catalogImg, img.closest('.zo-card__stage'));
+        });
+
+        attachPointerSheen(gridContainer.querySelectorAll('.zo-card'));
+
+        gridContainer.querySelectorAll('[data-inspect-id]').forEach((node) => {
+          const id = node.dataset.inspectId;
+          const trigger = () => openDespiece(id, { scroll: true, updateHash: true });
+          node.addEventListener('click', trigger);
+          if (node.hasAttribute('tabindex')) {
+            node.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                trigger();
+              }
+            });
+          }
+        });
+
+        gridContainer.querySelectorAll('[data-qpick-sz]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.qpickId;
+            const sz = Number(btn.dataset.qpickSz);
+            pickedSizeByCard.set(id, sz);
+            const card = btn.closest('.zo-card');
+            card.querySelectorAll('.zo-qsize').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-picked', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+          });
+        });
+
+        gridContainer.querySelectorAll('[data-qadd-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.qaddId;
+            const item = CATALOG_20.find((m) => m.id === id);
+            if (!item) return;
+            const sz = pickedSizeByCard.get(id) || item.sizes[0];
+            pushToOrder(item, sz);
+          });
+        });
+      }
+
+      function clearAllFilters() {
+        filterState.query = '';
+        filterState.brand = 'ALL';
+        filterState.category = 'ALL';
+        filterState.size = 'ALL';
+        filterState.sort = 'featured';
+        inputSearch.value = '';
+        selectBrand.value = 'ALL';
+        selectCategory.value = 'ALL';
+        selectSize.value = 'ALL';
+        selectSort.value = 'featured';
+        renderCatalog();
+      }
+
+      inputSearch.addEventListener('input', () => { filterState.query = inputSearch.value; renderCatalog(); });
+      selectBrand.addEventListener('change', () => { filterState.brand = selectBrand.value; renderCatalog(); });
+      selectCategory.addEventListener('change', () => { filterState.category = selectCategory.value; renderCatalog(); });
+      selectSize.addEventListener('change', () => { filterState.size = selectSize.value; renderCatalog(); });
+      selectSort.addEventListener('change', () => { filterState.sort = selectSort.value; renderCatalog(); });
+      btnClear.addEventListener('click', clearAllFilters);
+
+      document.querySelectorAll('[data-brand-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          clearAllFilters();
+          filterState.brand = btn.dataset.brandJump;
+          selectBrand.value = filterState.brand;
+          renderCatalog();
+          scrollToBlock(catalogoEl);
+        });
+      });
+
+      /* LÓGICA DE #DESPIECE (#producto-<id>, 5 CAPAS, GIRO, COMPRA Y RELACIONADOS) */
+      let activeItem = CATALOG_20[0];
+      let activeSize = CATALOG_20[0].sizes[2] || CATALOG_20[0].sizes[0];
+      let explodeVal = 80;
+      let despieceDeg = -12;
+
+      const stageEl = document.getElementById('zo-explode-stage');
+      const rigEl = document.getElementById('zo-explode-rig');
+      const sliderExp = document.getElementById('zo-exp-slider');
+      const outputExp = document.getElementById('zo-exp-output');
+      const btnModeAss = document.getElementById('zo-mode-assembled');
+      const btnModeExp = document.getElementById('zo-mode-exploded');
+      const sliderRot = document.getElementById('zo-rot-slider');
+      const outputRot = document.getElementById('zo-rot-output');
+
+      function setExplode(val) {
+        explodeVal = Math.max(0, Math.min(100, Number(val)));
+        stageEl.style.setProperty('--explode', (explodeVal / 100).toFixed(3));
+        sliderExp.value = String(Math.round(explodeVal));
+        outputExp.textContent = `${Math.round(explodeVal)}%`;
+        btnModeAss.classList.toggle('is-active', explodeVal <= 8);
+        btnModeExp.classList.toggle('is-active', explodeVal > 8);
+      }
+
+      function setDespieceAngle(deg) {
+        despieceDeg = Math.max(-180, Math.min(180, Number(deg)));
+        stageEl.style.setProperty('--desp-rot-y', `${despieceDeg.toFixed(1)}deg`);
+        stageEl.style.setProperty('--desp-rot-z', `${(-5 + despieceDeg * 0.06).toFixed(1)}deg`);
+        sliderRot.value = String(Math.round(despieceDeg));
+        outputRot.textContent = `${Math.round(despieceDeg)}°`;
+      }
+
+      function bindSpecCards(colEl) {
+        colEl.querySelectorAll('.zo-spec-card').forEach((card) => {
+          const layerKey = card.dataset.focusLayer;
+          const onEnter = () => {
+            document.querySelectorAll('.zo-spec-card').forEach((c) => c.classList.toggle('is-active', c === card));
+            if (!layerKey || layerKey === 'all') {
+              rigEl.classList.remove('has-focus');
+              rigEl.querySelectorAll('.zo-layer').forEach((l) => l.classList.remove('is-focused'));
+              return;
+            }
+            if (explodeVal < 35) setExplode(80);
+            rigEl.classList.add('has-focus');
+            rigEl.querySelectorAll('.zo-layer').forEach((l) => {
+              l.classList.toggle('is-focused', l.dataset.layer === layerKey);
+            });
+          };
+          const onLeave = () => {
+            card.classList.remove('is-active');
+            rigEl.classList.remove('has-focus');
+            rigEl.querySelectorAll('.zo-layer').forEach((l) => l.classList.remove('is-focused'));
+          };
+          card.addEventListener('mouseenter', onEnter);
+          card.addEventListener('mouseleave', onLeave);
+          card.addEventListener('click', onEnter);
+        });
+      }
+
+      function renderDespieceSizes(item) {
+        const container = document.getElementById('zo-desp-sizes');
+        const cardPref = pickedSizeByCard.get(item.id);
+        if (!item.sizes.includes(activeSize)) {
+          activeSize = item.sizes.includes(cardPref) ? cardPref : item.sizes[0];
+        }
+
+        container.innerHTML = ALL_SIZES.map((sz) => {
+          const avail = item.sizes.includes(sz);
+          const sel = avail && sz === activeSize;
+          return `
+            <button
+              type="button"
+              class="zo-size-btn ${sel ? 'is-selected' : ''}"
+              data-desp-size="${sz}"
+              ${avail ? '' : 'disabled'}
+              aria-pressed="${sel}"
+            >${sz}</button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.zo-size-btn:not(:disabled)').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSize = Number(btn.dataset.despSize);
+            pickedSizeByCard.set(item.id, activeSize);
+            renderDespieceSizes(item);
+          });
+        });
+      }
+
+      function renderRelatedOptions(item) {
+        const relWrap = document.getElementById('zo-related-list');
+        const candidates = [
+          ...CATALOG_20.filter((m) => m.id !== item.id && (m.category === item.category || m.brand === item.brand)),
+          ...CATALOG_20.filter((m) => m.id !== item.id)
+        ];
+        const four = [];
+        const used = new Set();
+        for (const c of candidates) {
+          if (!used.has(c.id)) {
+            used.add(c.id);
+            four.push(c);
+          }
+          if (four.length === 4) break;
+        }
+
+        relWrap.innerHTML = four.map((m) => `
+          <button type="button" class="zo-rel-card" data-rel-open="${m.id}">
+            <div class="zo-rel-card__stage">
+              <img data-rel-img="${m.id}" alt="${m.name}" loading="lazy">
+            </div>
+            <span class="zo-rel-card__brand">${m.brand} · ${m.category}</span>
+            <strong class="zo-rel-card__name">${m.name}</strong>
+            <span class="zo-rel-card__price">S/ ${m.price} <s>S/ ${m.oldPrice}</s></span>
+          </button>
+        `).join('');
+
+        relWrap.querySelectorAll('[data-rel-img]').forEach((img) => {
+          bindImage(img, img.dataset.relImg, img.closest('.zo-rel-card__stage'));
+        });
+
+        attachPointerSheen(relWrap.querySelectorAll('.zo-rel-card'));
+
+        relWrap.querySelectorAll('.zo-rel-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openDespiece(btn.dataset.relOpen, { scroll: true, updateHash: true });
+          });
+        });
+      }
+
+      function openDespiece(id, opts = {}) {
+        const item = CATALOG_20.find((m) => m.id === id) || CATALOG_20[0];
+        activeItem = item;
+        if (pickedSizeByCard.has(item.id)) {
+          activeSize = pickedSizeByCard.get(item.id);
+        }
+
+        const layers = getProductLayersSVG(item);
+        document.getElementById('zo-desp-sku-route').textContent = `SKU ${item.sku} · #producto-${item.id}`;
+        document.getElementById('zo-desp-kicker').textContent = `${item.brand} · ${item.category}`;
+        document.getElementById('zo-desp-heading').textContent = item.name;
+
+        document.getElementById('zo-img-cordones').src = layers.cordones;
+        document.getElementById('zo-img-upper').src = layers.upper;
+        document.getElementById('zo-img-plantilla').src = layers.plantilla;
+        document.getElementById('zo-img-mediasuela').src = layers.mediasuela;
+        document.getElementById('zo-img-suela').src = layers.suela;
+
+        const leftCol = document.getElementById('zo-desp-specs-left');
+        const rightCol = document.getElementById('zo-desp-specs-right');
+
+        leftCol.innerHTML = `
+          <button type="button" class="zo-spec-card" data-focus-layer="cordones">
+            <span class="zo-spec-card__idx">01 — Cordones</span>
+            <h3 class="zo-spec-card__title">${item.specs.cordones[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.cordones[1]}</p>
+          </button>
+          <button type="button" class="zo-spec-card" data-focus-layer="upper">
+            <span class="zo-spec-card__idx">02 — Upper</span>
+            <h3 class="zo-spec-card__title">${item.specs.upper[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.upper[1]}</p>
+          </button>
+          <button type="button" class="zo-spec-card" data-focus-layer="plantilla">
+            <span class="zo-spec-card__idx">03 — Plantilla</span>
+            <h3 class="zo-spec-card__title">${item.specs.plantilla[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.plantilla[1]}</p>
+          </button>
+        `;
+
+        rightCol.innerHTML = `
+          <button type="button" class="zo-spec-card" data-focus-layer="mediasuela">
+            <span class="zo-spec-card__idx">04 — Mediasuela</span>
+            <h3 class="zo-spec-card__title">${item.specs.mediasuela[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.mediasuela[1]}</p>
+          </button>
+          <button type="button" class="zo-spec-card" data-focus-layer="suela">
+            <span class="zo-spec-card__idx">05 — Suela</span>
+            <h3 class="zo-spec-card__title">${item.specs.suela[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.suela[1]}</p>
+          </button>
+          <button type="button" class="zo-spec-card" data-focus-layer="all">
+            <span class="zo-spec-card__idx">06 — Peso &amp; Serie</span>
+            <h3 class="zo-spec-card__title">${item.specs.horma[0]}</h3>
+            <p class="zo-spec-card__desc">${item.specs.horma[1]}</p>
+          </button>
+        `;
+
+        bindSpecCards(leftCol);
+        bindSpecCards(rightCol);
+
+        document.getElementById('zo-desp-old').textContent = `S/ ${item.oldPrice}`;
+        document.getElementById('zo-desp-now').textContent = `S/ ${item.price}`;
+        document.getElementById('zo-desp-duo').textContent = `Llevando 2+ pares: S/ ${item.price - 10} c/u`;
+
+        renderDespieceSizes(item);
+        renderRelatedOptions(item);
+
+        if (opts.updateHash) {
+          try {
+            history.pushState(null, '', `#producto-${item.id}`);
+          } catch {
+            window.location.hash = `producto-${item.id}`;
+          }
+        }
+
+        if (opts.scroll) {
+          scrollToBlock(despieceEl);
+        }
+      }
+
+      sliderExp.addEventListener('input', () => setExplode(sliderExp.value));
+      btnModeAss.addEventListener('click', () => setExplode(0));
+      btnModeExp.addEventListener('click', () => setExplode(82));
+
+      sliderRot.addEventListener('input', () => setDespieceAngle(sliderRot.value));
+      document.getElementById('zo-rot-reset').addEventListener('click', () => setDespieceAngle(-12));
+
+      let isStageDragging = false;
+      let dragOriginX = 0;
+      let dragOriginDeg = -12;
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        isStageDragging = true;
+        dragOriginX = e.clientX;
+        dragOriginDeg = despieceDeg;
+        stageEl.setPointerCapture?.(e.pointerId);
+      });
+
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!isStageDragging) return;
+        setDespieceAngle(dragOriginDeg + (e.clientX - dragOriginX) * 0.42);
+      });
+
+      const releaseStageDrag = (e) => {
+        if (!isStageDragging) return;
+        isStageDragging = false;
+        if (e && stageEl.hasPointerCapture?.(e.pointerId)) {
+          stageEl.releasePointerCapture(e.pointerId);
+        }
+      };
+
+      stageEl.addEventListener('pointerup', releaseStageDrag);
+      stageEl.addEventListener('pointercancel', releaseStageDrag);
+
+      stageEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setDespieceAngle(despieceDeg + 8);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setDespieceAngle(despieceDeg - 8);
+        }
+      });
+
+      document.getElementById('zo-desp-back').addEventListener('click', () => {
+        try {
+          history.pushState(null, '', '#catalogo');
+        } catch {
+          window.location.hash = 'catalogo';
+        }
+        scrollToBlock(catalogoEl);
+      });
+
+      /* LÓGICA DE #DRAWER (MI PEDIDO + WHATSAPP) */
+      let shipSelection = 'lima';
+      const SHIPPING_MAP = {
+        lima: { label: 'Delivery Lima (ref.)', cost: 12 },
+        provincia: { label: 'Envío a Provincia (ref.)', cost: 18 }
+      };
+
+      function normalizeReservations() {
+        const grouped = new Map();
+        (state.reservations || []).forEach((raw) => {
+          const found = CATALOG_20.find((m) => m.id === raw.id);
+          const sz = Number(raw.size) || 42;
+          const key = `${raw.id}__${sz}`;
+          const qty = Number(raw.qty) || 1;
+          const img = typeof ZO.resolveMedia === 'function' ? ZO.resolveMedia(raw.id).primary : (raw.image || '');
+
+          if (grouped.has(key)) {
+            grouped.get(key).qty += qty;
+          } else {
+            grouped.set(key, {
+              id: raw.id,
+              name: raw.name || found?.name || 'Calzado Zona Outlet',
+              brand: raw.brand || found?.brand || 'Zona Outlet',
+              price: Number(raw.price) || found?.price || 169,
+              image: img,
+              size: sz,
+              qty
+            });
+          }
+        });
+        state.reservations.length = 0;
+        grouped.forEach((entry) => state.reservations.push(entry));
+      }
+
+      function pushToOrder(item, size) {
+        const img = typeof ZO.resolveMedia === 'function' ? ZO.resolveMedia(item.id).primary : '';
+        state.reservations.push({
+          id: item.id,
+          name: item.name,
+          brand: item.brand,
+          price: item.price,
+          image: img,
+          size: Number(size),
+          qty: 1
+        });
+        renderOrderDrawer();
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(true);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'false');
+          syncOverlayState();
+        }
+      }
+
+      function renderOrderDrawer() {
+        normalizeReservations();
+        const items = state.reservations;
+        const totalQty = items.reduce((acc, it) => acc + it.qty, 0);
+        const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+        const promoDisc = totalQty >= 2 ? totalQty * 10 : 0;
+        const shipInfo = SHIPPING_MAP[shipSelection];
+        const shipFee = totalQty > 0 ? shipInfo.cost : 0;
+        const finalAmount = Math.max(0, subtotal - promoDisc + shipFee);
+
+        if (drawerCountEl) drawerCountEl.textContent = String(totalQty);
+        document.getElementById('zo-cart-badge-inner').textContent = String(totalQty);
+
+        const itemsBox = document.getElementById('zo-cart-items');
+        if (items.length === 0) {
+          itemsBox.innerHTML = `
+            <div class="zo-cart-empty">
+              Tu pedido aún no tiene pares seleccionados. Elige una talla EUR en el catálogo o en el despiece 3D.
+            </div>
+          `;
+        } else {
+          itemsBox.innerHTML = items.map((it, idx) => `
+            <div class="zo-cart-row">
+              <div class="zo-cart-row__thumb">
+                <img data-order-thumb="${it.id}" alt="${it.name}">
+              </div>
+              <div>
+                <div class="zo-cart-row__top">
+                  <strong class="zo-cart-row__name">${it.name}</strong>
+                  <button type="button" class="zo-cart-row__del" data-rem-idx="${idx}">Quitar</button>
+                </div>
+                <div class="zo-cart-row__meta">
+                  <span class="zo-cart-row__sz">EUR ${it.size}</span>
+                  <div class="zo-stepper">
+                    <button type="button" data-qty-i="${idx}" data-qty-d="-1" aria-label="Restar par">−</button>
+                    <span>${it.qty}</span>
+                    <button type="button" data-qty-i="${idx}" data-qty-d="1" aria-label="Sumar par">+</button>
+                  </div>
+                  <strong style="font-size:0.82rem;color:var(--ink-bright);">S/ ${(it.price * it.qty).toFixed(2)}</strong>
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+          itemsBox.querySelectorAll('[data-order-thumb]').forEach((img) => {
+            bindImage(img, img.dataset.orderThumb);
+          });
+
+          itemsBox.querySelectorAll('[data-rem-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.reservations.splice(Number(btn.dataset.remIdx), 1);
+              renderOrderDrawer();
+            });
+          });
+
+          itemsBox.querySelectorAll('[data-qty-i]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.qtyI);
+              const d = Number(btn.dataset.qtyD);
+              if (!state.reservations[i]) return;
+              state.reservations[i].qty += d;
+              if (state.reservations[i].qty <= 0) state.reservations.splice(i, 1);
+              renderOrderDrawer();
+            });
+          });
+        }
+
+        document.getElementById('zo-tot-sub').textContent = `S/ ${subtotal.toFixed(2)}`;
+        const discRow = document.getElementById('zo-tot-disc-row');
+        discRow.hidden = promoDisc === 0;
+        document.getElementById('zo-tot-disc').textContent = `-S/ ${promoDisc.toFixed(2)}`;
+        document.getElementById('zo-tot-ship-lbl').textContent = shipInfo.label;
+        document.getElementById('zo-tot-ship-val').textContent = `S/ ${shipFee.toFixed(2)}`;
+        document.getElementById('zo-tot-final').textContent = `S/ ${finalAmount.toFixed(2)}`;
+
+        const cName = document.getElementById('zo-order-name').value.trim();
+        const cCity = document.getElementById('zo-order-city').value.trim();
+        const shipTitle = shipSelection === 'lima' ? 'Delivery Lima' : 'Envío a Provincia';
+
+        const lines = ['Hola *Zona Outlet*, deseo confirmar este pedido:'];
+        if (items.length === 0) {
+          lines.push('• Consulta de stock disponible en catálogo web');
+        } else {
+          items.forEach((it) => {
+            lines.push(`• ${it.qty}x ${it.name} (${it.brand}) — Talla EUR ${it.size} — S/ ${(it.price * it.qty).toFixed(2)}`);
+          });
+          lines.push(`Subtotal: S/ ${subtotal.toFixed(2)}`);
+          if (promoDisc > 0) lines.push(`Promo Dúo (-S/ 10 c/u): -S/ ${promoDisc.toFixed(2)}`);
+          lines.push(`${shipTitle}: S/ ${shipFee.toFixed(2)} (ref.)`);
+          lines.push(`*Total estimado: S/ ${finalAmount.toFixed(2)}*`);
+        }
+        if (cName) lines.push(`Cliente: ${cName}`);
+        if (cCity) lines.push(`Destino: ${cCity}`);
+
+        const waMsg = lines.join('\n');
+        document.getElementById('zo-order-wa-text').value = waMsg;
+        document.getElementById('zo-wa-cta').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      document.getElementById('zo-desp-buy-btn').addEventListener('click', () => {
+        pushToOrder(activeItem, activeSize);
+      });
+
+      drawerEl.querySelectorAll('.zo-ship-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shipSelection = btn.dataset.shipOpt;
+          drawerEl.querySelectorAll('.zo-ship-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-selected', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          renderOrderDrawer();
+        });
+      });
+
+      document.getElementById('zo-order-name').addEventListener('input', renderOrderDrawer);
+      document.getElementById('zo-order-city').addEventListener('input', renderOrderDrawer);
+
+      document.getElementById('zo-wa-copy-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const msg = document.getElementById('zo-order-wa-text').value;
+        try {
+          await navigator.clipboard.writeText(msg);
+          btn.textContent = 'Copiado';
+          setTimeout(() => { btn.textContent = 'Copiar'; }, 1500);
+        } catch {
+          document.getElementById('zo-order-wa-text').select();
+        }
+      });
+
+      function syncOverlayState() {
+        const drawerOpen = drawerEl.getAttribute('aria-hidden') === 'false';
+        const modalOpen = !sizeModalEl.hidden;
+        backdropEl.hidden = !drawerOpen;
+        document.body.classList.toggle('is-overlay-open', drawerOpen || modalOpen);
+      }
+
+      function closeOrderDrawer() {
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(false);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'true');
+        }
+        syncOverlayState();
+      }
+
+      document.getElementById('zo-cart-close').addEventListener('click', closeOrderDrawer);
+      backdropEl.addEventListener('click', closeOrderDrawer);
+      document.getElementById('zo-footer-cart-trigger').addEventListener('click', () => {
+        if (typeof ZO.toggleDrawer === 'function') ZO.toggleDrawer(true);
+      });
+
+      window.addEventListener('zo:reserve', renderOrderDrawer);
+      window.addEventListener('zo:drawer', syncOverlayState);
+
+      /* MODAL GUÍA DE TALLAS (US / EUR / CM) */
+      function openSizeGuide() {
+        sizeModalEl.hidden = false;
+        syncOverlayState();
+        document.getElementById('zo-modal-cm-input').focus();
+      }
+
+      function closeSizeGuide() {
+        sizeModalEl.hidden = true;
+        syncOverlayState();
+      }
+
+      document.querySelectorAll('.js-open-size-guide').forEach((btn) => {
+        btn.addEventListener('click', openSizeGuide);
+      });
+
+      document.getElementById('zo-size-guide-close').addEventListener('click', closeSizeGuide);
+      sizeModalEl.addEventListener('click', (e) => {
+        if (e.target === sizeModalEl) closeSizeGuide();
+      });
+
+      document.getElementById('zo-modal-cm-input').addEventListener('input', (e) => {
+        const cm = parseFloat(e.target.value);
+        const rows = Array.from(document.querySelectorAll('#zo-modal-size-tbody tr'));
+        const statusEl = document.getElementById('zo-modal-cm-status');
+        rows.forEach((r) => r.classList.remove('is-match'));
+
+        if (Number.isNaN(cm) || cm < 21.5 || cm > 30) {
+          statusEl.textContent = 'Ingresa un valor entre 22.0 y 29.0 cm';
+          return;
+        }
+
+        let best = rows[0];
+        let minDelta = Infinity;
+        rows.forEach((r) => {
+          const delta = Math.abs(cm - parseFloat(r.dataset.cm));
+          if (delta < minDelta) {
+            minDelta = delta;
+            best = r;
+          }
+        });
+
+        best.classList.add('is-match');
+        const cells = best.querySelectorAll('td');
+        statusEl.textContent = `Sugerida: EUR ${cells[0].textContent} (US H ${cells[1].textContent} · US M ${cells[2].textContent})`;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!sizeModalEl.hidden) closeSizeGuide();
+          else if (drawerEl.getAttribute('aria-hidden') === 'false') closeOrderDrawer();
+        }
+      });
+
+      /* SINCRONIZACIÓN DE RUTAS #producto-<id> Y EVENTOS DEL HERO */
+      function handleHashNavigation(scroll) {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#producto-')) {
+          const id = hash.replace('#producto-', '').trim();
+          if (CATALOG_20.some((m) => m.id === id)) {
+            openDespiece(id, { scroll: Boolean(scroll), updateHash: false });
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', () => handleHashNavigation(true));
+      window.addEventListener('zo:modelchange', (e) => {
+        const id = e.detail?.model?.id;
+        if (id) openDespiece(id, { scroll: false, updateHash: false });
+      });
+
+      /* QA Guard: garantiza ausencia de IDs duplicados en DevTools */
+      function auditUniqueDomIds() {
+        const seen = new Set();
+        document.querySelectorAll('[id]').forEach((el) => {
+          if (!el.id) return;
+          if (seen.has(el.id)) {
+            const fixedId = `${el.id}-u${seen.size}`;
+            const matchingLabel = el.parentElement?.querySelector(`label[for="${el.id}"]`);
+            el.id = fixedId;
+            if (matchingLabel) matchingLabel.setAttribute('for', fixedId);
+          } else {
+            seen.add(el.id);
+          }
+        });
+      }
+
+      /* Inicialización */
+      renderCatalog();
+      openDespiece(CATALOG_20[0].id, { scroll: false, updateHash: false });
+      setExplode(80);
+      setDespieceAngle(-12);
+      renderOrderDrawer();
+      handleHashNavigation(true);
+      auditUniqueDomIds();
+    })();
+  </script>
+</body>
+</html>
