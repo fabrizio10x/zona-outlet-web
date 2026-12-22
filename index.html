@@ -2460,3 +2460,3972 @@
       };
     })();
   </script>
+<style>
+    /* Control de bloqueo para overlays y resguardo 320px – 2560px sin scroll horizontal */
+    body.is-p2-locked {
+      overflow: hidden;
+    }
+
+    main,
+    .zo-section,
+    .zo-footer {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      html.has-zo-cursor input[type="search"],
+      html.has-zo-cursor input[type="text"],
+      html.has-zo-cursor input[type="number"],
+      html.has-zo-cursor textarea {
+        cursor: text !important;
+      }
+    }
+
+    .p2-inline-link {
+      background: none;
+      border: none;
+      padding: 0 0 2px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      border-bottom: 1.5px solid var(--surface-white);
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .p2-inline-link:hover,
+    .p2-inline-link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .p2-pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .p2-pill-nav:hover,
+    .p2-pill-nav:focus-visible {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    /* 1. VISTA CATÁLOGO (#/catalogo -> 20 PARES CENTRADOS CON OBJECT-FIT: CONTAIN) */
+    .p2-catalog-view {
+      background: var(--bg);
+      padding-top: clamp(108px, 13vh, 136px);
+      padding-bottom: clamp(56px, 7vw, 92px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-view-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .p2-cat-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .p2-cat-head__right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .p2-counter-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-filter-bar {
+      display: grid;
+      grid-template-columns: minmax(190px, 1.5fr) repeat(4, minmax(118px, 1fr)) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: clamp(26px, 3.6vw, 40px);
+    }
+
+    .p2-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .p2-search-box__icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .p2-ctrl {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-pure);
+      outline: none;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .p2-ctrl option {
+      background: #121218;
+      color: #FFFFFF;
+    }
+
+    .p2-ctrl--search {
+      padding-left: 36px;
+    }
+
+    .p2-ctrl::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .p2-ctrl:hover {
+      border-color: var(--line-strong);
+    }
+
+    .p2-ctrl:focus {
+      border-color: var(--surface-white);
+      background: #14141C;
+    }
+
+    .p2-clear-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+
+    .p2-clear-btn:hover,
+    .p2-clear-btn.is-dirty {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    /* Cuadrícula de 20 pares con cajas uniformes e imagen centrada (object-fit: contain) */
+    .p2-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 276px), 1fr));
+      gap: clamp(18px, 2.4vw, 28px) clamp(14px, 1.8vw, 22px);
+    }
+
+    @keyframes p2CardFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .p2-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      animation: p2CardFade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--stagger, 0ms);
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .p2-card:hover,
+    .p2-card:focus-within {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .p2-card__box {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 13px;
+      background: radial-gradient(circle at 50% 50%, #1F212D 0%, #0D0E14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p2-card__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      margin: auto;
+      border-radius: 8px;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .p2-card:hover .p2-card__img {
+      transform: scale(1.06);
+    }
+
+    .p2-card__disc {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .p2-card__swatch {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--swatch, #E11D2A);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .p2-card__cta-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 8, 11, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .p2-card:hover .p2-card__cta-tag,
+    .p2-card:focus-within .p2-card__cta-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .p2-card__info {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-inline: 2px;
+      cursor: pointer;
+    }
+
+    .p2-card__brand {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .p2-card__title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink-pure);
+    }
+
+    .p2-card__prices {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .p2-card__now {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+      white-space: nowrap;
+    }
+
+    .p2-card__old {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    .p2-card__foot {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .p2-card__sz {
+      height: 31px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      outline: none;
+    }
+
+    .p2-card__sz option {
+      background: #121218;
+      color: #FFFFFF;
+    }
+
+    .p2-card__open {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 150ms ease;
+    }
+
+    .p2-card__open:hover {
+      border-color: var(--surface-white);
+      color: var(--ink-pure);
+    }
+
+    .p2-card__add {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-white);
+      border: none;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .p2-card__add:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .p2-empty-box {
+      grid-column: 1 / -1;
+      padding: 52px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 2. VISTA EXCLUSIVA DE PRODUCTO (#/producto/<slug>)
+       - Aro / círculo luminoso MUCHO MÁS GRANDE
+       - Foto DENTRO del círculo con object-fit: cover + object-position: center + halo/glow interior
+       - Toggle rápido "Encuadre circular / Vista completa"
+       - Fondo teñido suavemente con el color real asignado de la zapatilla */
+    .p2-product-view {
+      --p-bg-deep: #0E0406;
+      --p-bg-tint: #440D17;
+      --p-bg-edge: #1E070C;
+      --p-halo: #FF3B4E;
+      --p-halo-soft: rgba(255, 59, 78, 0.40);
+      min-height: 100svh;
+      padding-top: clamp(104px, 12.5vh, 132px);
+      padding-bottom: clamp(56px, 7vw, 92px);
+      background:
+        radial-gradient(52% 50% at 50% 45%, var(--p-bg-tint) 0%, transparent 74%),
+        radial-gradient(82% 56% at 50% 100%, var(--p-bg-edge) 0%, transparent 78%),
+        linear-gradient(180deg, var(--p-bg-deep) 0%, var(--p-bg-edge) 50%, var(--p-bg-deep) 100%);
+      transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+    }
+
+    .p2-prod-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(16px, 2.2vh, 26px);
+    }
+
+    .p2-prod-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p2-tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .p2-tone-badge__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--p-halo);
+      box-shadow: 0 0 12px var(--p-halo);
+    }
+
+    .p2-prod-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto clamp(20px, 3vh, 32px);
+    }
+
+    .p2-prod-meta {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--p-halo);
+      text-shadow: 0 0 18px var(--p-halo-soft);
+    }
+
+    .p2-prod-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.35rem, 4.8vw, 4.2rem);
+      line-height: 0.91;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-top: 6px;
+      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.64);
+    }
+
+    /* Layout de 3 columnas con CÍRCULO CENTRAL GIGANTE (380px a 530px en escritorio) */
+    .p2-prod-arena {
+      display: grid;
+      grid-template-columns: minmax(210px, 275px) minmax(380px, 530px) minmax(210px, 275px);
+      justify-content: center;
+      gap: clamp(18px, 2.8vw, 42px);
+      align-items: center;
+      margin-bottom: clamp(26px, 4vh, 40px);
+    }
+
+    .p2-specs-side {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .p2-spec-card {
+      position: relative;
+      padding: 14px 17px;
+      border-radius: 16px;
+      background: rgba(7, 7, 11, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 180ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .p2-spec-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--p-halo);
+      box-shadow: 0 12px 28px -12px var(--p-halo-soft);
+    }
+
+    .p2-specs-side--left .p2-spec-card {
+      text-align: right;
+      border-right: 2.5px solid var(--p-halo);
+    }
+
+    .p2-specs-side--right .p2-spec-card {
+      text-align: left;
+      border-left: 2.5px solid var(--p-halo);
+    }
+
+    .p2-spec-card__k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--p-halo);
+      margin-bottom: 4px;
+    }
+
+    .p2-spec-card__v {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.22;
+      margin-bottom: 3px;
+    }
+
+    .p2-spec-card__d {
+      font-size: 0.79rem;
+      line-height: 1.44;
+      color: #D8D8E2;
+    }
+
+    /* PORTAL CIRCULAR GIGANTE CON LA FOTO DENTRO + HALO INTERIOR */
+    .p2-portal-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .p2-portal-giant {
+      position: relative;
+      width: 100%;
+      max-width: 530px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    /* Resplandor atmosférico exterior detrás del gran aro */
+    .p2-portal-bloom {
+      position: absolute;
+      inset: -9%;
+      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        var(--p-halo-soft) 0%,
+        color-mix(in srgb, var(--p-halo) 16%, transparent) 52%,
+        transparent 75%
+      );
+      filter: blur(28px);
+      animation: p2PortalPulse 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Anillo técnico punteado exterior */
+    .p2-portal-ticks {
+      position: absolute;
+      inset: -3.2%;
+      z-index: 1;
+      width: 106.4%;
+      height: 106.4%;
+      opacity: 0.42;
+      animation: p2PortalSpinRev 32s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Disco circular estricto que contiene la fotografía (jamás sobresale el rectángulo) */
+    .p2-portal-disc {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--p-bg-tint) 82%, #1D2030) 0%, var(--p-bg-deep) 88%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 26px var(--p-halo),
+        0 0 64px var(--p-halo-soft),
+        0 26px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Imagen DENTRO del círculo: por defecto object-fit: cover + object-position: center */
+    .p2-portal-img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 50%;
+      transform: scale(1.02);
+      filter: contrast(1.05) saturate(1.05) brightness(1.03);
+      transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 260ms ease,
+        filter 260ms ease;
+      pointer-events: none;
+    }
+
+    .p2-portal-giant:hover .p2-portal-img {
+      transform: scale(1.06);
+    }
+
+    /* Modo alternativo activado por el toggle: "Vista completa" (sin que el rectángulo toque ni tape el aro) */
+    .p2-portal-giant[data-fit-mode="full"] .p2-portal-img {
+      object-fit: contain;
+      object-position: center center;
+      padding: 10%;
+      transform: scale(1);
+      border-radius: 24px;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.88) 74%, transparent 97%);
+      mask-image: radial-gradient(circle at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.88) 74%, transparent 97%);
+      filter:
+        brightness(1.06)
+        drop-shadow(0 20px 30px rgba(0, 0, 0, 0.75));
+    }
+
+    .p2-portal-giant[data-fit-mode="full"].is-transparent-asset .p2-portal-img {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    /* Halo / Glow interior superpuesto por ENCIMA de los bordes de la foto para integrarla al aro */
+    .p2-portal-inner-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 50%,
+        transparent 53%,
+        color-mix(in srgb, var(--p-bg-deep) 52%, transparent) 78%,
+        color-mix(in srgb, var(--p-halo) 26%, var(--p-bg-deep)) 100%
+      );
+      box-shadow:
+        inset 0 0 0 3px var(--p-halo),
+        inset 0 0 34px var(--p-halo),
+        inset 0 0 74px rgba(5, 5, 8, 0.82);
+    }
+
+    /* Haz cónico luminoso girando exactamente sobre el borde del gran círculo */
+    .p2-portal-arc {
+      position: absolute;
+      inset: -3px;
+      z-index: 4;
+      border-radius: 50%;
+      padding: 4.5px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 225deg,
+        var(--p-halo) 308deg,
+        #FFFFFF 350deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter: drop-shadow(0 0 12px var(--p-halo));
+      animation: p2PortalSpin 6.2s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes p2PortalSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes p2PortalSpinRev {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes p2PortalPulse {
+      0%, 100% { opacity: 0.75; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* Toggle rápido "Encuadre circular / Vista completa" */
+    .p2-fit-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 100%;
+    }
+
+    .p2-fit-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .p2-fit-btn:hover,
+    .p2-fit-btn:focus-visible {
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .p2-fit-btn.is-active {
+      background: #FFFFFF;
+      color: #08080B;
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Barra inferior de compra dentro de la vista de producto */
+    .p2-prod-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto auto;
+      gap: 22px;
+      align-items: center;
+      padding: clamp(18px, 2.4vw, 26px);
+      border-radius: 22px;
+      background: rgba(7, 7, 11, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .p2-sizes-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #E4E4EE;
+    }
+
+    .p2-sizes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .p2-sz-btn {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .p2-sz-btn:hover:not(:disabled) {
+      border-color: #FFFFFF;
+    }
+
+    .p2-sz-btn.is-selected {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #08080B;
+      font-weight: 800;
+      box-shadow: 0 0 18px var(--p-halo-soft);
+    }
+
+    .p2-sz-btn:disabled {
+      opacity: 0.24;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .p2-pricebox {
+      text-align: right;
+    }
+
+    .p2-pricebox__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .p2-pricebox__old {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #A4A4B5;
+      text-decoration: line-through;
+    }
+
+    .p2-pricebox__now {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.45rem;
+      line-height: 0.9;
+      color: #FFFFFF;
+    }
+
+    .p2-pricebox__duo {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #08080B;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .p2-prod-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    /* 3. RECOMENDADOR POR GUSTOS (#recomendador) */
+    .p2-rec-section {
+      background: var(--bg-soft);
+      padding-block: clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-rec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(24px, 3.5vw, 38px);
+    }
+
+    .p2-rec-lead {
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+
+    .p2-rec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(20px, 3vw, 36px);
+      align-items: start;
+    }
+
+    .p2-rec-form {
+      padding: clamp(18px, 2.5vw, 28px);
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .p2-rec-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p2-rec-lbl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p2-rec-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .p2-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .p2-chip {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .p2-chip:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-pure);
+    }
+
+    .p2-chip.is-active {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .p2-chip--sz {
+      min-width: 38px;
+      padding: 0 9px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .p2-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .p2-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .p2-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .p2-budget-tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+    }
+
+    .p2-rec-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-top3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .p2-top3-card {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      align-items: center;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .p2-top3-card--winner {
+      border-color: rgba(225, 29, 42, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 42, 0.09) 0%, var(--surface) 54%);
+    }
+
+    .p2-top3-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .p2-top3-card__thumb {
+      position: relative;
+      width: 126px;
+      height: 102px;
+      border-radius: 12px;
+      background: #0D0E14;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p2-top3-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 6px;
+    }
+
+    .p2-top3-card__rank {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .p2-top3-card--winner .p2-top3-card__rank {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .p2-top3-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .p2-top3-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p2-top3-card__brand {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .p2-top3-card__name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+      line-height: 1.2;
+    }
+
+    .p2-top3-card__price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.55rem;
+      line-height: 0.95;
+      color: var(--ink-pure);
+      white-space: nowrap;
+    }
+
+    .p2-score-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2-score-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .p2-score-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #FFFFFF);
+      transition: width 300ms ease;
+    }
+
+    .p2-score-txt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .p2-match-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .p2-match-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--ink-secondary);
+    }
+
+    .p2-top3-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .p2-sm-btn {
+      height: 33px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 150ms ease;
+    }
+
+    .p2-sm-btn--red {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .p2-sm-btn--red:hover {
+      background: var(--accent-hover);
+    }
+
+    .p2-sm-btn--outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink-pure);
+    }
+
+    .p2-sm-btn--outline:hover {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    /* 4. DRAWER MI PEDIDO (#drawer), MODAL GUÍA DE TALLAS Y #footer-extra */
+    .p2-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 125;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .zo-drawer {
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zo-drawer[aria-hidden="false"] {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .p2-drw-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p2-drw-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--ink-pure);
+    }
+
+    .p2-x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-pure);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .p2-x-btn:hover {
+      background: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .p2-drw-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .p2-bag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2-bag-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .p2-bag-item__thumb {
+      width: 64px;
+      height: 52px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .p2-bag-item__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .p2-bag-item__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p2-bag-item__name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      line-height: 1.2;
+    }
+
+    .p2-bag-item__del {
+      background: none;
+      border: none;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .p2-bag-item__del:hover {
+      color: var(--accent);
+    }
+
+    .p2-bag-item__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .p2-bag-item__sz {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-qty-step {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+
+    .p2-qty-step button {
+      width: 24px;
+      height: 22px;
+      background: transparent;
+      border: none;
+      color: var(--ink-pure);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p2-qty-step span {
+      min-width: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-bag-empty {
+      padding: 26px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-ship-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .p2-ship-opt {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .p2-ship-opt strong {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--ink-pure);
+    }
+
+    .p2-ship-opt span {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-ship-opt.is-active {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+    }
+
+    .p2-ship-opt.is-active strong {
+      color: var(--ink-dark);
+    }
+
+    .p2-ship-opt.is-active span {
+      color: #3F3F48;
+    }
+
+    .p2-drw-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .p2-fblock {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .p2-fblock label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .p2-wa-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+      resize: vertical;
+    }
+
+    .p2-drw-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .p2-sum-table {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-sum-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .p2-sum-line--promo {
+      color: #4ADE80;
+      font-weight: 700;
+    }
+
+    .p2-sum-line--total {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+    }
+
+    .p2-drw-btns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    /* Modal Guía de Tallas US / EUR / CM */
+    .p2-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 145;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .p2-modal-card {
+      width: min(680px, 100%);
+      max-height: 88svh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-deep);
+      padding: clamp(18px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p2-modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p2-cm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .p2-cm-row__left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2-cm-input {
+      width: 92px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-pure);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .p2-tbl-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .p2-sz-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .p2-sz-tbl th {
+      background: var(--bg);
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-sz-tbl td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-secondary);
+    }
+
+    .p2-sz-tbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    .p2-sz-tbl tr.is-match {
+      background: var(--surface-white);
+    }
+
+    .p2-sz-tbl tr.is-match td {
+      color: var(--ink-dark);
+      font-weight: 800;
+    }
+
+    /* Sitemap y resumen logístico en #footer-extra */
+    .p2-foot-columns {
+      max-width: 1480px;
+      margin: 0 auto 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .p2-foot-col h3 {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-pure);
+      margin-bottom: 10px;
+    }
+
+    .p2-foot-col p,
+    .p2-foot-col li {
+      font-size: 0.84rem;
+      line-height: 1.54;
+      color: var(--ink-muted);
+    }
+
+    .p2-foot-col ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .p2-foot-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: color 150ms ease;
+    }
+
+    .p2-foot-link:hover,
+    .p2-foot-col a:hover {
+      color: var(--ink-pure);
+    }
+
+    /* ADAPTACIÓN RESPONSIVE 320px -> 2560px SIN SCROLL HORIZONTAL */
+    @media (max-width: 1180px) {
+      .p2-filter-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .p2-search-box {
+        grid-column: 1 / -1;
+      }
+
+      .p2-prod-arena {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .p2-portal-column {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+
+      .p2-portal-giant {
+        width: min(82vw, 460px);
+      }
+
+      .p2-specs-side--left .p2-spec-card,
+      .p2-specs-side--right .p2-spec-card {
+        text-align: left;
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 2.5px solid var(--p-halo);
+      }
+
+      .p2-prod-dock {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .p2-pricebox {
+        text-align: left;
+      }
+
+      .p2-pricebox__row {
+        justify-content: flex-start;
+      }
+
+      .p2-rec-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .p2-catalog-view,
+      .p2-product-view {
+        padding-top: 142px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .p2-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .p2-prod-arena,
+      .p2-foot-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .zo-wrap {
+        padding-inline: 14px;
+      }
+
+      .p2-filter-bar,
+      .p2-ship-switch,
+      .p2-drw-grid2,
+      .p2-drw-btns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .p2-card__cta-tag {
+        opacity: 1;
+        transform: none;
+      }
+
+      .p2-portal-giant {
+        width: min(84vw, 350px);
+      }
+
+      .p2-fit-btn {
+        padding: 0 11px;
+        font-size: 0.66rem;
+      }
+
+      .p2-prod-ctas .zo-btn {
+        width: 100%;
+      }
+
+      .p2-top3-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .p2-top3-card__thumb {
+        width: 100%;
+        height: 148px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .p2-card__foot {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .p2-card__open {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .p2-card,
+      .p2-portal-bloom,
+      .p2-portal-ticks,
+      .p2-portal-arc {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <div id="p2-overlay-backdrop" class="p2-backdrop" hidden></div>
+
+  <!-- Modal Guía de Tallas (US / EUR / CM) -->
+  <div id="p2-size-modal" class="p2-modal" role="dialog" aria-modal="true" aria-labelledby="p2-szm-title" hidden>
+    <div class="p2-modal-card">
+      <div class="p2-modal-top">
+        <div>
+          <span class="zo-kicker">Conversión Referencial</span>
+          <h2 id="p2-szm-title" class="zo-section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">
+            Guía de Tallas <span>US / EUR / CM</span>
+          </h2>
+        </div>
+        <button type="button" id="p2-szm-close" class="p2-x-btn" aria-label="Cerrar guía de tallas">✕</button>
+      </div>
+
+      <div class="p2-cm-row">
+        <div class="p2-cm-row__left">
+          <label for="p2-szm-cm" style="font-size:0.82rem;font-weight:700;color:var(--ink-pure);">
+            Largo de tu pie (cm):
+          </label>
+          <input
+            type="number"
+            id="p2-szm-cm"
+            name="p2_szm_cm"
+            class="p2-cm-input"
+            min="22"
+            max="30"
+            step="0.1"
+            placeholder="26.5"
+          >
+        </div>
+        <span id="p2-szm-status" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:var(--ink-pure);">
+          Ingresa tus cm para resaltar tu talla EUR sugerida
+        </span>
+      </div>
+
+      <div class="p2-tbl-scroll">
+        <table class="p2-sz-tbl">
+          <thead>
+            <tr>
+              <th>EUR / Perú</th>
+              <th>US Hombre</th>
+              <th>US Mujer</th>
+              <th>Medida (CM)</th>
+              <th>Ajuste Típico</th>
+            </tr>
+          </thead>
+          <tbody id="p2-szm-tbody">
+            <tr data-cm="22.8"><td>36</td><td>4.5</td><td>6.0</td><td>22.5 – 23.0</td><td>Estándar</td></tr>
+            <tr data-cm="23.5"><td>37</td><td>5.0</td><td>6.5</td><td>23.1 – 23.6</td><td>Estándar</td></tr>
+            <tr data-cm="24.1"><td>38</td><td>6.0</td><td>7.5</td><td>23.7 – 24.3</td><td>Estándar</td></tr>
+            <tr data-cm="24.8"><td>39</td><td>6.5</td><td>8.0</td><td>24.4 – 25.0</td><td>Estándar</td></tr>
+            <tr data-cm="25.5"><td>40</td><td>7.5</td><td>9.0</td><td>25.1 – 25.7</td><td>Cancha / Running</td></tr>
+            <tr data-cm="26.2"><td>41</td><td>8.0</td><td>9.5</td><td>25.8 – 26.4</td><td>Calle / Casual</td></tr>
+            <tr data-cm="27.0"><td>42</td><td>9.0</td><td>10.5</td><td>26.5 – 27.1</td><td>Calle / Casual</td></tr>
+            <tr data-cm="27.7"><td>43</td><td>10.0</td><td>11.5</td><td>27.2 – 27.9</td><td>Running / Amplio</td></tr>
+            <tr data-cm="28.5"><td>44</td><td>10.5</td><td>12.0</td><td>28.0 – 28.7</td><td>Horma Amplia</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--ink-muted);line-height:1.5;">
+        Las equivalencias son referenciales y pueden variar ligeramente según la horma de cada fabricante. Si estás entre dos números para calzado de cancha o entrenamiento, suele resultar más cómodo optar por la talla superior.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const ZO = window.ZonaOutlet || {};
+      const state = ZO.state || { currentView: 'portada', activeSlide: 0, reservations: [] };
+
+      const portadaEl = document.getElementById('vista-portada');
+      const catalogoEl = document.getElementById('catalogo');
+      const detalleEl = document.getElementById('detalle-producto');
+      const recomendadorEl = document.getElementById('recomendador');
+      const drawerEl = document.getElementById('drawer');
+      const backdropEl = document.getElementById('p2-overlay-backdrop');
+      const drawerCountEl = document.getElementById('drawer-count');
+      const footerExtraEl = document.getElementById('footer-extra');
+      const sizeModalEl = document.getElementById('p2-size-modal');
+      const metaThemeEl = document.getElementById('meta-theme-color');
+
+      const ALL_SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44];
+
+      const USE_LABELS = {
+        calle: 'Calle',
+        entrenamiento: 'Entrenamiento',
+        casual: 'Casual',
+        cancha: 'Cancha'
+      };
+
+      const COLOR_LABELS = {
+        rojo: 'Rojo Carmesí',
+        negro: 'Negro Carbón',
+        verde: 'Verde Esmeralda',
+        blanco: 'Blanco / Gris',
+        azul: 'Azul Real'
+      };
+
+      /* Paletas definidas por el COLOR REAL de cada zapatilla (independientes del fondo de la foto) */
+      const SHOE_COLOR_THEMES = {
+        crimson: {
+          label: 'Rojo Carmesí',
+          swatch: '#E11D2A',
+          bgDeep: '#0E0406',
+          bgTint: '#460E18',
+          bgEdge: '#20070C',
+          halo: '#FF3B4E',
+          haloSoft: 'rgba(255, 59, 78, 0.40)'
+        },
+        carbon: {
+          label: 'Negro Carbón',
+          swatch: '#181820',
+          bgDeep: '#050507',
+          bgTint: '#1D1F2A',
+          bgEdge: '#0F1016',
+          halo: '#F4F4F8',
+          haloSoft: 'rgba(244, 244, 248, 0.30)'
+        },
+        emerald: {
+          label: 'Verde Esmeralda',
+          swatch: '#10B981',
+          bgDeep: '#04100B',
+          bgTint: '#0E3F2E',
+          bgEdge: '#072017',
+          halo: '#10B981',
+          haloSoft: 'rgba(16, 185, 129, 0.38)'
+        },
+        olive: {
+          label: 'Verde Oliva',
+          swatch: '#65A30D',
+          bgDeep: '#080E05',
+          bgTint: '#253815',
+          bgEdge: '#121C0B',
+          halo: '#84CC16',
+          haloSoft: 'rgba(132, 204, 22, 0.35)'
+        },
+        whiteSteel: {
+          label: 'Blanco & Gris Acero',
+          swatch: '#E2E8F0',
+          bgDeep: '#080A0F',
+          bgTint: '#252E3F',
+          bgEdge: '#131823',
+          halo: '#E2E8F0',
+          haloSoft: 'rgba(226, 232, 240, 0.34)'
+        },
+        royalBlue: {
+          label: 'Azul Real',
+          swatch: '#2563EB',
+          bgDeep: '#040913',
+          bgTint: '#112E5E',
+          bgEdge: '#081731',
+          halo: '#38BDF8',
+          haloSoft: 'rgba(56, 189, 248, 0.38)'
+        },
+        amberSuede: {
+          label: 'Ámbar & Gamuza',
+          swatch: '#D97706',
+          bgDeep: '#100A04',
+          bgTint: '#3E260F',
+          bgEdge: '#1F1308',
+          halo: '#F59E0B',
+          haloSoft: 'rgba(245, 158, 11, 0.36)'
+        }
+      };
+
+      /* Catálogo completo de 20 pares sincronizado 1 a 1 con ASSETS_MAP y TOP_5_BESTSELLERS de Parte 1 */
+      const CATALOG_20 = [
+        {
+          id: 'kelme-precision-turf',
+          sku: 'ZO-KLM-01',
+          brand: 'Kelme',
+          name: 'Kelme Precision Crimson Turf',
+          use: 'cancha',
+          altUse: 'entrenamiento',
+          colorKey: 'rojo',
+          themeKey: 'crimson',
+          price: 149,
+          oldPrice: 239,
+          sizes: [38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Hisking Sintético Cosido', 'Capellada roja resistente a la abrasión con puntera armada de golpeo.'],
+            amortiguacion: ['Phylon + EVA 5 mm', 'Mitiga el impacto continuo sobre losa deportiva y sintético.'],
+            horma: ['Estabilidad Futsal', 'Contrafuerte trasero firme para cambios rápidos de dirección.'],
+            suela: ['Caucho K-Flex Non-Marking', 'Espiga multidireccional con punto de giro frontal.'],
+            peso: ['~286 g (EUR 42)', 'Caja original Kelme con etiqueta interna EUR / US / CM.'],
+            superficie: ['Cancha Sintética & Losa', 'Agarre constante para partidos de alta intensidad.']
+          }
+        },
+        {
+          id: 'adidas-response-runner',
+          sku: 'ZO-ADS-02',
+          brand: 'Adidas',
+          name: 'Adidas Response Runner Core',
+          use: 'entrenamiento',
+          altUse: 'calle',
+          colorKey: 'negro',
+          themeKey: 'carbon',
+          price: 189,
+          oldPrice: 299,
+          sizes: [38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Malla Técnica Carbon', 'Tejido negro respirable con refuerzos laterales termosellados.'],
+            amortiguacion: ['Entresuela Response EVA', 'Absorción progresiva diseñada para asfalto y caminadora.'],
+            horma: ['Anatómica Regular', 'Cuello acolchado de sujeción suave sobre el tendón.'],
+            suela: ['Caucho Adiwear Zonificado', 'Ranuras de flexión delantera con tracción estable.'],
+            peso: ['~288 g (EUR 42)', 'Empaque de serie Adidas con código SKU verificable.'],
+            superficie: ['Running Diario & Ciudad', 'Confort continuo para entrenamiento y rutina urbana.']
+          }
+        },
+        {
+          id: 'fila-renno-heritage',
+          sku: 'ZO-FLA-03',
+          brand: 'Fila',
+          name: 'Fila Renno Heritage Royal',
+          use: 'calle',
+          altUse: 'casual',
+          colorKey: 'azul',
+          themeKey: 'royalBlue',
+          price: 175,
+          oldPrice: 285,
+          sizes: [37, 38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Nylon Retro & Suede Azul', 'Capas inspiradas en el archivo deportivo italiano con malla abierta.'],
+            amortiguacion: ['FILA Energized Midsole', 'Chasis esculpido que filtra vibraciones en caminatas largas.'],
+            horma: ['Confort Street Acolchado', 'Lengüeta mullida y lazada tubular envolvente.'],
+            suela: ['Piso Dentado Urbano', 'Huella profunda para veredas, gradas y pavimento.'],
+            peso: ['~320 g (EUR 42)', 'Caja original Fila con estabilizador en mediopié.'],
+            superficie: ['Streetwear & Uso Diario', 'Protagonismo deportivo para toda la jornada.']
+          }
+        },
+        {
+          id: 'penguins-metro-suede',
+          sku: 'ZO-PGN-04',
+          brand: 'Penguins',
+          name: 'Penguins Metro Suede Tan',
+          use: 'calle',
+          altUse: 'casual',
+          colorKey: 'verde',
+          themeKey: 'amberSuede',
+          price: 165,
+          oldPrice: 275,
+          sizes: [38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Gamuza Suave & Textil', 'Capas cálidas con costuras dobles de refuerzo urbano.'],
+            amortiguacion: ['Memory Soft Footbed', 'Plantilla viscoelástica que acompaña el arco plantar.'],
+            horma: ['Calce Relajado Urbano', 'Interior ventilado sin puntos de presión en el empeine.'],
+            suela: ['Goma Carbono Ranurada', 'Flexión natural y resistencia frente al desgaste diario.'],
+            peso: ['~312 g (EUR 42)', 'Presentación en caja oficial Penguins.'],
+            superficie: ['Calle & Viajes', 'Versatilidad cómoda para llevar con denim o chinos.']
+          }
+        },
+        {
+          id: 'bhpc-royale-court',
+          sku: 'ZO-BHP-05',
+          brand: 'Beverly Hills Polo Club',
+          name: 'Beverly Hills Royale Court',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'blanco',
+          themeKey: 'whiteSteel',
+          price: 159,
+          oldPrice: 259,
+          sizes: [37, 38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Capellada Blanca Microperforada', 'Superficie limpia de fácil cuidado con emblema bordado.'],
+            amortiguacion: ['Club Memory Insole', 'Acolchado suave pensado para jornadas extensas de pie.'],
+            horma: ['Clásica Californiana', 'Perfil estilizado con espacio confortable en la puntera.'],
+            suela: ['Cupsole Cosido Antideslizante', 'Pisada estable y silenciosa en interiores y exteriores.'],
+            peso: ['~310 g (EUR 42)', 'Caja original Beverly Hills Polo Club.'],
+            superficie: ['Casual & Smart-Office', 'Equilibrio limpio para reuniones, salidas y ciudad.']
+          }
+        },
+        {
+          id: 'kelme-vortex-sala',
+          sku: 'ZO-KLM-06',
+          brand: 'Kelme',
+          name: 'Kelme Vortex Sala Emerald',
+          use: 'cancha',
+          altUse: 'entrenamiento',
+          colorKey: 'verde',
+          themeKey: 'emerald',
+          price: 145,
+          oldPrice: 229,
+          sizes: [37, 38, 39, 40, 41, 42, 43],
+          specs: {
+            upper: ['Microfibra & Mesh Esmeralda', 'Ventilación lateral activa con escudo frontal contra roces.'],
+            amortiguacion: ['Phylon Reactivo Sala', 'Cuida articulaciones conservando contacto directo con el balón.'],
+            horma: ['Ajuste Competición', 'Bloqueo ceñido para arranques y giros rápidos.'],
+            suela: ['Goma Sala Grip', 'Tracción limpia sobre parquet, coliseo y cemento pulido.'],
+            peso: ['~282 g (EUR 41)', 'Construcción ligera en caja oficial Kelme.'],
+            superficie: ['Futsal Indoor & Losa', 'Respuesta ágil en pista cubierta rápida.']
+          }
+        },
+        {
+          id: 'kelme-starpower-astro',
+          sku: 'ZO-KLM-07',
+          brand: 'Kelme',
+          name: 'Kelme StarPower Astro Black',
+          use: 'cancha',
+          altUse: 'entrenamiento',
+          colorKey: 'negro',
+          themeKey: 'carbon',
+          price: 155,
+          oldPrice: 249,
+          sizes: [38, 39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Sintético 3D Negro/Rojo', 'Relieve frontal diseñado para mejorar el control orientado.'],
+            amortiguacion: ['Cuña EVA High-Rebound', 'Disminuye la carga plantar sobre bases duras de sintético.'],
+            horma: ['Lazada Central Firme', 'Mantiene el pie estable durante sprints y frenadas.'],
+            suela: ['Multitaco Turf Carmesí', 'Tacos cortos distribuidos para girar sin trabar la pisada.'],
+            peso: ['~295 g (EUR 42)', 'Estructura armada para partidos frecuentes.'],
+            superficie: ['Grass Sintético (Turf)', 'Tracción segura en fibra artificial corta y media.']
+          }
+        },
+        {
+          id: 'kelme-copa-indoor',
+          sku: 'ZO-KLM-08',
+          brand: 'Kelme',
+          name: 'Kelme Copa Indoor Red Gum',
+          use: 'cancha',
+          altUse: 'casual',
+          colorKey: 'rojo',
+          themeKey: 'crimson',
+          price: 139,
+          oldPrice: 219,
+          sizes: [36, 37, 38, 39, 40, 41, 42],
+          specs: {
+            upper: ['Capellada Clásica Acolchada', 'Costuras frontales tradicionales de toque controlado.'],
+            amortiguacion: ['EVA Troquelada Ligera', 'Sensibilidad de pista con protección en el calcáneo.'],
+            horma: ['Curva Completa 36–42', 'Ajuste versátil adaptable a distintos anchos de pie.'],
+            suela: ['Caucho Caramelo Gum', 'Adherencia limpia sin dejar marcas en pisos interiores.'],
+            peso: ['~280 g (EUR 40)', 'Precio de entrada destacado dentro de la línea Kelme.'],
+            superficie: ['Coliseo, Losa & Casual', 'Estética retro indoor apta para cancha y calle.']
+          }
+        },
+        {
+          id: 'adidas-duramo-speed',
+          sku: 'ZO-ADS-09',
+          brand: 'Adidas',
+          name: 'Adidas Duramo Speed Crimson',
+          use: 'entrenamiento',
+          altUse: 'calle',
+          colorKey: 'rojo',
+          themeKey: 'crimson',
+          price: 199,
+          oldPrice: 319,
+          sizes: [37, 38, 39, 40, 41, 42, 43],
+          specs: {
+            upper: ['Engineered Mesh Rojo Solar', 'Flujo de aire directo para sesiones de ritmo intenso.'],
+            amortiguacion: ['Chasis Lightstrike / EVA', 'Respuesta rápida y ligera del talón a los dedos.'],
+            horma: ['Aerodinámica Running', 'Sujeción segura en mediopié con puntera ventilada.'],
+            suela: ['Adiwear de Bajo Peso', 'Tracción lineal optimizada para pista atlética y asfalto.'],
+            peso: ['~268 g (EUR 41)', 'Uno de los modelos más livianos del catálogo.'],
+            superficie: ['Running, Pista & Gym', 'Ideal para series, cardio y entrenamiento diario.']
+          }
+        },
+        {
+          id: 'adidas-grand-court',
+          sku: 'ZO-ADS-10',
+          brand: 'Adidas',
+          name: 'Adidas Grand Court Cloud White',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'blanco',
+          themeKey: 'whiteSteel',
+          price: 179,
+          oldPrice: 279,
+          sizes: [36, 37, 38, 39, 40, 41, 42],
+          specs: {
+            upper: ['Blanco Puro & 3-Stripes', 'Acabado liso inspirado en el tenis clásico de los años 70.'],
+            amortiguacion: ['Cloudfoam Comfort', 'Plantilla mullida de suavidad inmediata al caminar.'],
+            horma: ['Unisex EUR 36–42', 'Proporción limpia muy solicitada en promoción dúo.'],
+            suela: ['Cupsole de Caucho Sólido', 'Estabilidad plana y alta resistencia al desgaste diario.'],
+            peso: ['~314 g (EUR 40)', 'Empaque original Adidas Sportswear.'],
+            superficie: ['Casual & Urbano', 'Un básico limpio que combina todo el año.']
+          }
+        },
+        {
+          id: 'adidas-runfalcon-carbon',
+          sku: 'ZO-ADS-11',
+          brand: 'Adidas',
+          name: 'Adidas Runfalcon 3.0 Carbon',
+          use: 'entrenamiento',
+          altUse: 'calle',
+          colorKey: 'negro',
+          themeKey: 'carbon',
+          price: 185,
+          oldPrice: 289,
+          sizes: [39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Textil Multicapa Carbón', 'Capellada oscura resistente y de secado rápido.'],
+            amortiguacion: ['Mediasuela Cloudfoam', 'Aterrizaje blando que descarga talones sobre pavimento.'],
+            horma: ['Confortable EUR 39–44', 'Espacio cómodo para empeines medios y amplios.'],
+            suela: ['Caucho Negro Continuo', 'Agarre duradero para gimnasio, parque y ciudad.'],
+            peso: ['~292 g (EUR 42)', 'Caja original Adidas Running.'],
+            superficie: ['Entrenamiento & Asfalto', 'Sobriedad monocromática práctica de mantener.']
+          }
+        },
+        {
+          id: 'penguins-lawton-court',
+          sku: 'ZO-PGN-12',
+          brand: 'Penguins',
+          name: 'Penguins Lawton Club Emerald',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'verde',
+          themeKey: 'emerald',
+          price: 159,
+          oldPrice: 265,
+          sizes: [37, 38, 39, 40, 41, 42],
+          specs: {
+            upper: ['Acabado Court Verde Club', 'Tono esmeralda deportivo con detalles limpios en contraste.'],
+            amortiguacion: ['Cushion Ortho Penguins', 'Forro interior fresco que reduce el roce al caminar.'],
+            horma: ['Corte Bajo Estilizado', 'Disponible en curva EUR 37 a 42.'],
+            suela: ['Piso Espigado Cosido', 'Estabilidad confiable sobre baldosas, madera y vereda.'],
+            peso: ['~304 g (EUR 41)', 'Caja de serie Penguins con papel protector.'],
+            superficie: ['Casual & Fin de Semana', 'Acento elegante de color para outfits relajados.']
+          }
+        },
+        {
+          id: 'penguins-beacon-ripstop',
+          sku: 'ZO-PGN-13',
+          brand: 'Penguins',
+          name: 'Penguins Beacon Noir Ripstop',
+          use: 'calle',
+          altUse: 'entrenamiento',
+          colorKey: 'negro',
+          themeKey: 'carbon',
+          price: 169,
+          oldPrice: 279,
+          sizes: [39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Ripstop Antidesgarro Negro', 'Tejido técnico oscuro de alta tenacidad con gamuza mate.'],
+            amortiguacion: ['Cuña Visco-Support', 'Soporte firme de arco que reduce la fatiga nocturna.'],
+            horma: ['Tallas EUR 39–44', 'Cuello acolchado con tirador trasero de calce rápido.'],
+            suela: ['Dentado Urbano Todo Clima', 'Tracción segura en asfalto seco y vereda húmeda.'],
+            peso: ['~318 g (EUR 42)', 'Presentación en caja oficial Penguins.'],
+            superficie: ['Asfalto & Rutina Intensa', 'Estética oscura resistente al uso diario.']
+          }
+        },
+        {
+          id: 'penguins-dune-comfort',
+          sku: 'ZO-PGN-14',
+          brand: 'Penguins',
+          name: 'Penguins Dune Olive 78',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'verde',
+          themeKey: 'olive',
+          price: 155,
+          oldPrice: 255,
+          sizes: [36, 37, 38, 39, 40, 41, 42],
+          specs: {
+            upper: ['Gamuza Oliva & Textil', 'Inspiración runner años 70 con ventilación frontal ligera.'],
+            amortiguacion: ['Cuña Retro Plush-Walk', 'Elevación ergonómica que descansa la planta del pie.'],
+            horma: ['Amplio Rango 36–42', 'Calce suave adaptable desde la primera postura.'],
+            suela: ['Caucho Dentado Vintage', 'Tracción versátil para caminatas urbanas y viajes.'],
+            peso: ['~294 g (EUR 40)', 'Empaque oficial Penguins en caja de serie.'],
+            superficie: ['Paseo Urbano & Viajes', 'Comodidad ligera con carácter orgánico.']
+          }
+        },
+        {
+          id: 'fila-euro-jogger',
+          sku: 'ZO-FLA-15',
+          brand: 'Fila',
+          name: 'Fila Euro Jogger Ice Grey',
+          use: 'calle',
+          altUse: 'entrenamiento',
+          colorKey: 'blanco',
+          themeKey: 'whiteSteel',
+          price: 169,
+          oldPrice: 269,
+          sizes: [36, 37, 38, 39, 40, 41, 42, 43],
+          specs: {
+            upper: ['Paneles Hielo & Malla Clara', 'Silueta retro europea fresca y respirable.'],
+            amortiguacion: ['Doble Capa EVA Ligera', 'Suaviza el impacto sobre pisos duros de ciudad.'],
+            horma: ['Curva EUR 36–43', 'Ajuste equilibrado en tallas juveniles, dama y caballero.'],
+            suela: ['Piso Dentado Antideslizante', 'Agarre firme en gradas, parques y veredas.'],
+            peso: ['~302 g (EUR 40)', 'Caja oficial Fila con etiqueta interna completa.'],
+            superficie: ['Calle & Rutina Diaria', 'Fácil de combinar con joggers o denim.']
+          }
+        },
+        {
+          id: 'fila-arcade-low',
+          sku: 'ZO-FLA-16',
+          brand: 'Fila',
+          name: 'Fila Arcade Court Pure White',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'blanco',
+          themeKey: 'whiteSteel',
+          price: 159,
+          oldPrice: 249,
+          sizes: [36, 37, 38, 39, 40, 41],
+          specs: {
+            upper: ['Blanco Óptico Perforado', 'Líneas minimalistas con ventilación lateral discreta.'],
+            amortiguacion: ['Soft-Court Footbed', 'Acolchado uniforme del talón a los metatarsos.'],
+            horma: ['Estilizada EUR 36–41', 'Perfil bajo que conserva su forma con el uso.'],
+            suela: ['Cupsole Cosido Firme', 'Costura perimetral reforzada para mayor vida útil.'],
+            peso: ['~296 g (EUR 39)', 'Presentación en caja original Fila.'],
+            superficie: ['Casual & Paseo Urbano', 'Limpieza visual clásica a precio outlet.']
+          }
+        },
+        {
+          id: 'fila-strada-midnight',
+          sku: 'ZO-FLA-17',
+          brand: 'Fila',
+          name: 'Fila Strada Midnight Blue',
+          use: 'calle',
+          altUse: 'casual',
+          colorKey: 'azul',
+          themeKey: 'royalBlue',
+          price: 169,
+          oldPrice: 275,
+          sizes: [37, 38, 39, 40, 41, 42],
+          specs: {
+            upper: ['Capas Esculpidas Azul Noche', 'Estética noventera con pasadores textiles rápidos.'],
+            amortiguacion: ['Plataforma EVA Contorneada', 'Presencia urbana estable con peso contenido.'],
+            horma: ['Envolvente EUR 37–42', 'Cuello mullido que sujeta el tobillo con suavidad.'],
+            suela: ['Base Ondulada de Apoyo', 'Pisada ancha y segura sobre pavimento.'],
+            peso: ['~324 g (EUR 40)', 'Caja de serie Fila Streetwear.'],
+            superficie: ['Moda Urbana & Calle', 'Volumen contemporáneo con ADN italiano.']
+          }
+        },
+        {
+          id: 'bhpc-malibu-runner',
+          sku: 'ZO-BHP-18',
+          brand: 'Beverly Hills Polo Club',
+          name: 'Beverly Hills Malibu Cobalt',
+          use: 'entrenamiento',
+          altUse: 'calle',
+          colorKey: 'azul',
+          themeKey: 'royalBlue',
+          price: 155,
+          oldPrice: 249,
+          sizes: [38, 39, 40, 41, 42, 43],
+          specs: {
+            upper: ['Tejido Knit Azul Cobalto', 'Malla flexible que acompaña el movimiento natural del pie.'],
+            amortiguacion: ['Comfort-Step EVA Blanca', 'Entresuela biselada para una transición fluida.'],
+            horma: ['Ligera EUR 38–43', 'Lengüeta acolchada que distribuye la tensión de lazada.'],
+            suela: ['EVA de Contacto + Caucho', 'Zonas reforzadas en talón y puntera.'],
+            peso: ['~278 g (EUR 41)', 'Caja oficial Beverly Hills Polo Club.'],
+            superficie: ['Caminata Activa & Gym', 'Frescura continua para días de alta movilidad.']
+          }
+        },
+        {
+          id: 'bhpc-sunset-classic',
+          sku: 'ZO-BHP-19',
+          brand: 'Beverly Hills Polo Club',
+          name: 'Beverly Hills Sunset Noir',
+          use: 'casual',
+          altUse: 'calle',
+          colorKey: 'negro',
+          themeKey: 'carbon',
+          price: 149,
+          oldPrice: 239,
+          sizes: [36, 37, 38, 39, 40, 41],
+          specs: {
+            upper: ['Negro Carbón & Ribete Blanco', 'Contraste sobrio y práctico de limpiar.'],
+            amortiguacion: ['Everyday Polo Foam', 'Espuma ligera recubierta en textil fresco.'],
+            horma: ['Flexible EUR 36–41', 'Comodidad inmediata sin requerir ablande previo.'],
+            suela: ['Banda Blanca Vulcanizada', 'Agarre confiable en pisos interiores y exteriores.'],
+            peso: ['~290 g (EUR 39)', 'Excelente relación calidad-precio en línea BHPC.'],
+            superficie: ['Uso Diario & Estudio', 'Práctica y combinable para toda la semana.']
+          }
+        },
+        {
+          id: 'bhpc-santa-monica',
+          sku: 'ZO-BHP-20',
+          brand: 'Beverly Hills Polo Club',
+          name: 'Beverly Hills Santa Monica Navy',
+          use: 'calle',
+          altUse: 'casual',
+          colorKey: 'azul',
+          themeKey: 'royalBlue',
+          price: 165,
+          oldPrice: 269,
+          sizes: [39, 40, 41, 42, 43, 44],
+          specs: {
+            upper: ['Azul Marino & Acentos Rojos', 'Combinación deportiva clásica con malla frontal fresca.'],
+            amortiguacion: ['Deluxe Club EVA Bicolor', 'Amortigua pasos largos conservando ligereza.'],
+            horma: ['Tallas EUR 39–44', 'Talonera estabilizada para desplazamientos extensos.'],
+            suela: ['Goma Compacta Antidesgaste', 'Tracción firme sobre cemento, adoquín y vereda.'],
+            peso: ['~306 g (EUR 42)', 'Empaque original Beverly Hills Polo Club.'],
+            superficie: ['Calle & Smart-Casual', 'Equilibrio entre estética de club y ciudad.']
+          }
+        }
+      ];
+
+      function bindPhoto(imgEl, slug, maskEl = null) {
+        if (typeof ZO.attachSmartImage === 'function') {
+          ZO.attachSmartImage(imgEl, slug, { maskEl });
+        } else if (window.FALLBACK_PHOTOS?.[slug]) {
+          imgEl.src = window.FALLBACK_PHOTOS[slug];
+        }
+      }
+
+      /* Refinamiento opcional por Canvas SOLO en archivos locales (mismo origen), ignorando fondos blancos/grises y con fallback directo sin errores CORS */
+      function rgbToHsl(r, g, b) {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        let h = 0;
+        let s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+            case gn: h = (bn - rn) / d + 2; break;
+            default: h = (rn - gn) / d + 4; break;
+          }
+          h *= 60;
+        }
+        return [h, s, l];
+      }
+
+      function tryRefineLocalShoeTint(imgEl, assignedTheme) {
+        /* Si se activó la URL externa de respaldo, usamos directamente el color asignado del modelo para no disparar peticiones ni avisos CORS */
+        if (!imgEl || imgEl.dataset.fallbackApplied === '1') {
+          return assignedTheme;
+        }
+        const src = imgEl.currentSrc || imgEl.src || '';
+        if (!src || /^https?:\/\//i.test(src) && !src.startsWith(window.location.origin)) {
+          return assignedTheme;
+        }
+        try {
+          const c = document.createElement('canvas');
+          c.width = 36;
+          c.height = 36;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, 36, 36);
+          const data = ctx.getImageData(0, 0, 36, 36).data;
+
+          let rSum = 0;
+          let gSum = 0;
+          let bSum = 0;
+          let wSum = 0;
+
+          /* Muestrea únicamente el núcleo central donde está la zapatilla, descartando blancos/grises de fondo */
+          for (let y = 8; y < 28; y++) {
+            for (let x = 6; x < 30; x++) {
+              const i = (y * 36 + x) * 4;
+              const a = data[i + 3];
+              if (a < 140) continue;
+              const [h, s, l] = rgbToHsl(data[i], data[i + 1], data[i + 2]);
+              if (l > 0.80 && s < 0.20) continue;
+              if (s > 0.24 && l > 0.12 && l < 0.78) {
+                const w = 1 + s;
+                rSum += data[i] * w;
+                gSum += data[i + 1] * w;
+                bSum += data[i + 2] * w;
+                wSum += w;
+              }
+            }
+          }
+
+          if (wSum > 18) {
+            const [hue, sat] = rgbToHsl(rSum / wSum, gSum / wSum, bSum / wSum);
+            const hRound = Math.round(hue);
+            const sBg = Math.round(Math.min(70, Math.max(38, sat * 78)));
+            const sHalo = Math.round(Math.min(95, Math.max(76, sat * 100)));
+            return {
+              ...assignedTheme,
+              bgDeep: `hsl(${hRound} ${Math.round(sBg * 0.72)}% 6%)`,
+              bgTint: `hsl(${hRound} ${sBg}% 19%)`,
+              bgEdge: `hsl(${hRound} ${Math.round(sBg * 0.82)}% 10%)`,
+              halo: `hsl(${hRound} ${sHalo}% 58%)`,
+              haloSoft: `hsla(${hRound}, ${sHalo}%, 58%, 0.38)`
+            };
+          }
+        } catch {
+          /* Respaldo silencioso al color real asignado del modelo */
+        }
+        return assignedTheme;
+      }
+
+      /* 1. MONTAR VISTA CATÁLOGO (#catalogo -> 20 PARES) */
+      catalogoEl.classList.add('p2-catalog-view');
+      catalogoEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-view-top">
+            <button type="button" class="p2-pill-nav" data-go-route="#/">← Volver a Portada</button>
+            <button type="button" class="p2-pill-nav" data-go-route="#/recomendador">Ir al Recomendador Top 3 ↓</button>
+          </div>
+
+          <div class="p2-cat-head">
+            <div>
+              <span class="zo-kicker">Colección Completa · Tallas EUR 36–44</span>
+              <h2 class="zo-section-title">Catálogo <span>20 Pares</span></h2>
+            </div>
+            <div class="p2-cat-head__right">
+              <span id="p2-cat-counter" class="p2-counter-badge" aria-live="polite">Mostrando 20 de 20 pares</span>
+              <button type="button" class="p2-inline-link js-open-szm">Guía de Tallas (US/EUR/CM)</button>
+            </div>
+          </div>
+
+          <div class="p2-filter-bar" role="region" aria-label="Filtros del catálogo">
+            <div class="p2-search-box">
+              <label for="p2-cat-q" class="sr-only">Buscar zapatilla por modelo o marca</label>
+              <svg class="p2-search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.5 16.5"></path>
+              </svg>
+              <input
+                type="search"
+                id="p2-cat-q"
+                name="p2_cat_q"
+                class="p2-ctrl p2-ctrl--search"
+                placeholder="Buscar modelo, marca o uso..."
+              >
+            </div>
+
+            <div>
+              <label for="p2-cat-brand" class="sr-only">Filtrar por marca</label>
+              <select id="p2-cat-brand" name="p2_cat_brand" class="p2-ctrl">
+                <option value="ALL">Marca: Todas (5)</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Fila">Fila</option>
+                <option value="Beverly Hills Polo Club">Beverly Hills Polo Club</option>
+                <option value="Kelme">Kelme</option>
+                <option value="Penguins">Penguins</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="p2-cat-color" class="sr-only">Filtrar por color de zapatilla</label>
+              <select id="p2-cat-color" name="p2_cat_color" class="p2-ctrl">
+                <option value="ALL">Color: Todos</option>
+                <option value="negro">Negro Carbón</option>
+                <option value="blanco">Blanco / Gris</option>
+                <option value="rojo">Rojo Carmesí</option>
+                <option value="verde">Verde / Oliva</option>
+                <option value="azul">Azul Real</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="p2-cat-size" class="sr-only">Filtrar por talla EUR</label>
+              <select id="p2-cat-size" name="p2_cat_size" class="p2-ctrl">
+                <option value="ALL">Talla: Todas (36–44)</option>
+                ${ALL_SIZES.map((sz) => `<option value="${sz}">Talla EUR ${sz}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="p2-cat-sort" class="sr-only">Ordenar catálogo</label>
+              <select id="p2-cat-sort" name="p2_cat_sort" class="p2-ctrl">
+                <option value="featured">Orden: Destacados</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="discount-desc">Mayor ahorro (S/)</option>
+              </select>
+            </div>
+
+            <button type="button" id="p2-cat-clear" class="p2-clear-btn">Limpiar</button>
+          </div>
+
+          <div id="p2-cat-grid" class="p2-cat-grid"></div>
+        </div>
+      `;
+
+      /* 2. MONTAR VISTA DE PRODUCTO (#detalle-producto -> #/producto/<slug>) CON ARO GIGANTE E IMAGEN DENTRO */
+      detalleEl.classList.add('p2-product-view');
+      detalleEl.hidden = true;
+      detalleEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-prod-topbar">
+            <div class="p2-prod-nav">
+              <button type="button" id="p2-prod-back" class="p2-pill-nav">← Volver</button>
+              <button type="button" class="p2-pill-nav" data-go-route="#/catalogo">Catálogo (20)</button>
+              <button type="button" id="p2-prod-prev" class="p2-pill-nav" aria-label="Modelo anterior">←</button>
+              <button type="button" id="p2-prod-next" class="p2-pill-nav" aria-label="Siguiente modelo">→</button>
+            </div>
+
+            <div class="p2-tone-badge" aria-live="polite">
+              <span class="p2-tone-badge__dot" aria-hidden="true"></span>
+              <span id="p2-prod-tone-lbl">Color del par · Rojo Carmesí</span>
+            </div>
+          </div>
+
+          <div class="p2-prod-header">
+            <span id="p2-prod-meta" class="p2-prod-meta">KELME · SKU ZO-KLM-01 · CANCHA</span>
+            <h2 id="p2-prod-title" class="p2-prod-title">Kelme Precision Crimson Turf</h2>
+          </div>
+
+          <div class="p2-prod-arena">
+            <div id="p2-specs-left" class="p2-specs-side p2-specs-side--left" aria-label="Especificaciones de construcción"></div>
+
+            <div class="p2-portal-column">
+              <!-- CÍRCULO / ARO LUMINOSO GIGANTE CON LA FOTO DENTRO -->
+              <div id="p2-portal-circle" class="p2-portal-giant" data-fit-mode="cover">
+                <div class="p2-portal-bloom" aria-hidden="true"></div>
+                <svg class="p2-portal-ticks" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                  <circle cx="110" cy="110" r="107" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" stroke-dasharray="3 9" />
+                </svg>
+
+                <div class="p2-portal-disc">
+                  <img id="p2-prod-img" class="p2-portal-img" alt="Zapatilla seleccionada Zona Outlet">
+                  <div class="p2-portal-inner-glow" aria-hidden="true"></div>
+                </div>
+
+                <div class="p2-portal-arc" aria-hidden="true"></div>
+              </div>
+
+              <!-- Toggle rápido Encuadre circular / Vista completa -->
+              <div class="p2-fit-toggle" role="group" aria-label="Modo de encuadre de la fotografía">
+                <button
+                  type="button"
+                  id="p2-frame-cover-btn"
+                  class="p2-fit-btn is-active"
+                  data-fit-set="cover"
+                  aria-pressed="true"
+                >
+                  Encuadre circular
+                </button>
+                <button
+                  type="button"
+                  id="p2-frame-full-btn"
+                  class="p2-fit-btn"
+                  data-fit-set="full"
+                  aria-pressed="false"
+                >
+                  Vista completa
+                </button>
+              </div>
+            </div>
+
+            <div id="p2-specs-right" class="p2-specs-side p2-specs-side--right" aria-label="Especificaciones de suela y superficie"></div>
+          </div>
+
+          <div class="p2-prod-dock">
+            <div>
+              <div class="p2-sizes-head">
+                <span>Selecciona tu talla EUR (36–44):</span>
+                <button type="button" class="p2-inline-link js-open-szm" style="font-size:0.78rem;">Ver Guía US / EUR / CM</button>
+              </div>
+              <div id="p2-prod-sizes" class="p2-sizes-row" role="group" aria-label="Tallas disponibles"></div>
+            </div>
+
+            <div class="p2-pricebox">
+              <div class="p2-pricebox__row">
+                <span id="p2-prod-old" class="p2-pricebox__old">S/ 239</span>
+                <strong id="p2-prod-now" class="p2-pricebox__now">S/ 149</strong>
+              </div>
+              <span id="p2-prod-duo" class="p2-pricebox__duo">Promo 2+ pares: S/ 139 c/u</span>
+            </div>
+
+            <div class="p2-prod-ctas">
+              <button type="button" id="p2-prod-add" class="zo-btn zo-btn--primary">
+                Agregar a Mi Pedido
+              </button>
+              <a
+                id="p2-prod-wa"
+                href="https://api.whatsapp.com/send?text="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="zo-btn zo-btn--ghost"
+              >
+                WhatsApp ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      /* 3. MONTAR RECOMENDADOR POR GUSTOS (#recomendador) */
+      recomendadorEl.classList.add('p2-rec-section');
+      recomendadorEl.hidden = true;
+      recomendadorEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-rec-head">
+            <div>
+              <span class="zo-kicker">Selección Inteligente por Afinidad</span>
+              <h2 class="zo-section-title">Recomendador <span>Top 3</span></h2>
+            </div>
+            <p class="p2-rec-lead">
+              Elige marca preferida, uso principal, color real del calzado, talla EUR y presupuesto máximo en soles para obtener tus 3 mejores opciones.
+            </p>
+          </div>
+
+          <div class="p2-rec-grid">
+            <div class="p2-rec-form" role="region" aria-label="Preferencias de búsqueda personalizada">
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">1. Marca preferida</span>
+                <div class="p2-chips" role="radiogroup" aria-label="Marca preferida" data-rec-group="brand">
+                  <button type="button" role="radio" aria-checked="true" class="p2-chip is-active" data-rec-val="ALL">Cualquiera</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="Adidas">Adidas</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="Fila">Fila</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="Beverly Hills Polo Club">B.H. Polo Club</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="Kelme">Kelme</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="Penguins">Penguins</button>
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">2. Uso principal</span>
+                <div class="p2-chips" role="radiogroup" aria-label="Uso principal" data-rec-group="use">
+                  <button type="button" role="radio" aria-checked="true" class="p2-chip is-active" data-rec-val="calle">Calle</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="entrenamiento">Entrenamiento</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="casual">Casual</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="cancha">Cancha</button>
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">3. Color de zapatilla</span>
+                <div class="p2-chips" role="radiogroup" aria-label="Color de zapatilla" data-rec-group="color">
+                  <button type="button" role="radio" aria-checked="true" class="p2-chip is-active" data-rec-val="ALL">Cualquiera</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="negro">Negro Carbón</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="blanco">Blanco / Gris</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="verde">Verde Esmeralda</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="rojo">Rojo Carmesí</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="azul">Azul Real</button>
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <div class="p2-rec-lbl-row">
+                  <span class="p2-rec-lbl">4. Tu talla EUR (36–44)</span>
+                  <button type="button" class="p2-inline-link js-open-szm" style="font-size:0.75rem;">Tabla CM</button>
+                </div>
+                <div class="p2-chips" role="radiogroup" aria-label="Talla EUR" data-rec-group="size">
+                  ${ALL_SIZES.map((sz) => `
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="${sz === 41}"
+                      class="p2-chip p2-chip--sz ${sz === 41 ? 'is-active' : ''}"
+                      data-rec-val="${sz}"
+                    >${sz}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <div class="p2-rec-lbl-row">
+                  <label for="p2-rec-budget" class="p2-rec-lbl">5. Presupuesto máximo</label>
+                  <output id="p2-rec-budget-out" for="p2-rec-budget" class="p2-budget-tag">Hasta S/ 185</output>
+                </div>
+                <input
+                  type="range"
+                  id="p2-rec-budget"
+                  name="p2_rec_budget"
+                  class="p2-slider"
+                  min="140"
+                  max="205"
+                  step="5"
+                  value="185"
+                >
+              </div>
+
+              <div class="p2-rec-foot">
+                <span>Evaluando los 20 modelos del catálogo</span>
+                <button type="button" id="p2-rec-reset" class="p2-inline-link" style="font-size:0.76rem;">Restablecer</button>
+              </div>
+            </div>
+
+            <div id="p2-rec-list" class="p2-top3-list" aria-live="polite"></div>
+          </div>
+        </div>
+      `;
+
+      /* 4. MONTAR DRAWER DE MI PEDIDO (#drawer) Y #footer-extra */
+      drawerEl.innerHTML = `
+        <div class="p2-drw-head">
+          <div class="p2-drw-title">
+            <span>Mi Pedido</span>
+            <span id="p2-drw-qty" class="zo-count-badge">0</span>
+          </div>
+          <button type="button" id="p2-drw-close" class="p2-x-btn" aria-label="Cerrar Mi Pedido">✕</button>
+        </div>
+
+        <div class="p2-drw-body">
+          <div id="p2-drw-list" class="p2-bag-list"></div>
+
+          <div>
+            <span style="display:block;font-size:0.73rem;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">
+              Modalidad de entrega
+            </span>
+            <div class="p2-ship-switch" role="radiogroup" aria-label="Modalidad de entrega">
+              <button type="button" class="p2-ship-opt is-active" data-ship-mode="lima" role="radio" aria-checked="true">
+                <strong>Delivery Lima</strong>
+                <span>S/ 12.00 ref. · 24–48 h</span>
+              </button>
+              <button type="button" class="p2-ship-opt" data-ship-mode="provincia" role="radio" aria-checked="false">
+                <strong>Envío a Provincia</strong>
+                <span>S/ 18.00 ref. · Shalom / Olva</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p2-drw-grid2">
+            <div class="p2-fblock">
+              <label for="p2-drw-name">Tu nombre (opcional)</label>
+              <input type="text" id="p2-drw-name" name="p2_drw_name" class="p2-ctrl" placeholder="Ej. Valentina" autocomplete="name">
+            </div>
+            <div class="p2-fblock">
+              <label for="p2-drw-city">Distrito o Ciudad</label>
+              <input type="text" id="p2-drw-city" name="p2_drw_city" class="p2-ctrl" placeholder="Ej. Miraflores / Arequipa" autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="p2-fblock">
+            <label for="p2-drw-msg">Mensaje listo para WhatsApp</label>
+            <textarea id="p2-drw-msg" name="p2_drw_msg" class="p2-wa-box" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="p2-drw-foot">
+          <div class="p2-sum-table">
+            <div class="p2-sum-line">
+              <span>Subtotal calzado</span>
+              <span id="p2-sum-sub">S/ 0.00</span>
+            </div>
+            <div id="p2-sum-disc-row" class="p2-sum-line p2-sum-line--promo" hidden>
+              <span>Promo Dúo (-S/ 10 c/u)</span>
+              <span id="p2-sum-disc">-S/ 0.00</span>
+            </div>
+            <div class="p2-sum-line">
+              <span id="p2-sum-ship-lbl">Delivery Lima (ref.)</span>
+              <span id="p2-sum-ship">S/ 12.00</span>
+            </div>
+            <div class="p2-sum-line p2-sum-line--total">
+              <span>Total estimado</span>
+              <strong id="p2-sum-total">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <div class="p2-drw-btns">
+            <a
+              id="p2-drw-wa"
+              href="https://api.whatsapp.com/send?text="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="zo-btn zo-btn--primary"
+            >
+              Pedir por WhatsApp ↗
+            </a>
+            <button type="button" id="p2-drw-copy" class="zo-btn zo-btn--ghost">Copiar</button>
+          </div>
+        </div>
+      `;
+
+      footerExtraEl.innerHTML = `
+        <div class="p2-foot-columns">
+          <div class="p2-foot-col">
+            <h3>Zona Outlet · Perú</h3>
+            <p>Calzado deportivo y urbano en caja de serie con Promo Dúo (-S/ 10 c/u llevando 2 o más pares) y envíos a Lima y provincias.</p>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Marcas</h3>
+            <ul>
+              <li><button type="button" class="p2-foot-link" data-foot-brand="Adidas">Adidas</button></li>
+              <li><button type="button" class="p2-foot-link" data-foot-brand="Fila">Fila</button></li>
+              <li><button type="button" class="p2-foot-link" data-foot-brand="Beverly Hills Polo Club">Beverly Hills Polo Club</button></li>
+              <li><button type="button" class="p2-foot-link" data-foot-brand="Kelme">Kelme</button></li>
+              <li><button type="button" class="p2-foot-link" data-foot-brand="Penguins">Penguins</button></li>
+            </ul>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Explorar</h3>
+            <ul>
+              <li><button type="button" class="p2-foot-link" data-go-route="#/">Portada (5 más vendidas)</button></li>
+              <li><button type="button" class="p2-foot-link" data-go-route="#/catalogo">Catálogo completo (20)</button></li>
+              <li><button type="button" class="p2-foot-link" id="p2-foot-rec" data-go-route="#/recomendador">Recomendador por gustos</button></li>
+              <li><button type="button" class="p2-foot-link js-open-szm">Guía de Tallas US / EUR / CM</button></li>
+              <li><button type="button" class="p2-foot-link" id="p2-foot-bag">Abrir Mi Pedido</button></li>
+            </ul>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Logística</h3>
+            <ul>
+              <li>Delivery Lima: S/ 12 ref. (24–48 h)</li>
+              <li>Provincias: S/ 18 ref. (Shalom / Olva)</li>
+              <li><a href="https://www.facebook.com/people/Zona-Outlet/61553299020498/" target="_blank" rel="noopener noreferrer">Lotes en Facebook Oficial ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      `;
+
+      /* ESTADO Y RENDERIZADO DEL CATÁLOGO (20 PARES CENTRADOS) */
+      const catFilters = {
+        q: '',
+        brand: 'ALL',
+        color: 'ALL',
+        size: 'ALL',
+        sort: 'featured'
+      };
+
+      const quickSizesMap = new Map();
+      CATALOG_20.forEach((item) => {
+        quickSizesMap.set(item.id, item.sizes[Math.floor(item.sizes.length / 2)]);
+      });
+
+      let currentProduct = CATALOG_20[0];
+      let currentProductSize = CATALOG_20[0].sizes[2] || CATALOG_20[0].sizes[0];
+      let currentFitMode = 'cover';
+      let previousListRoute = '#/';
+
+      const elQ = document.getElementById('p2-cat-q');
+      const elBrand = document.getElementById('p2-cat-brand');
+      const elColor = document.getElementById('p2-cat-color');
+      const elSize = document.getElementById('p2-cat-size');
+      const elSort = document.getElementById('p2-cat-sort');
+      const elClear = document.getElementById('p2-cat-clear');
+      const elCounter = document.getElementById('p2-cat-counter');
+      const elGrid = document.getElementById('p2-cat-grid');
+
+      function getFilteredShoes() {
+        const query = catFilters.q.trim().toLowerCase();
+        const items = CATALOG_20.filter((item) => {
+          if (catFilters.brand !== 'ALL' && item.brand !== catFilters.brand) return false;
+          if (catFilters.color !== 'ALL' && item.colorKey !== catFilters.color) return false;
+          if (catFilters.size !== 'ALL' && !item.sizes.includes(Number(catFilters.size))) return false;
+          if (query) {
+            const theme = SHOE_COLOR_THEMES[item.themeKey];
+            const hay = `${item.name} ${item.brand} ${USE_LABELS[item.use]} ${theme?.label || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (catFilters.sort === 'price-asc') {
+          items.sort((a, b) => a.price - b.price);
+        } else if (catFilters.sort === 'price-desc') {
+          items.sort((a, b) => b.price - a.price);
+        } else if (catFilters.sort === 'discount-desc') {
+          items.sort((a, b) => (b.oldPrice - b.price) - (a.oldPrice - a.price));
+        }
+        return items;
+      }
+
+      function renderCatalog20() {
+        const list = getFilteredShoes();
+        elCounter.textContent = `Mostrando ${list.length} de 20 pares`;
+
+        const dirty =
+          catFilters.q !== '' ||
+          catFilters.brand !== 'ALL' ||
+          catFilters.color !== 'ALL' ||
+          catFilters.size !== 'ALL' ||
+          catFilters.sort !== 'featured';
+        elClear.classList.toggle('is-dirty', dirty);
+
+        if (list.length === 0) {
+          elGrid.innerHTML = `
+            <div class="p2-empty-box">
+              <strong style="font-size:1.1rem;color:var(--ink-pure);">No encontramos zapatillas con esos filtros</strong>
+              <p style="font-size:0.86rem;color:var(--ink-muted);">Prueba seleccionando otra talla entre 36 y 44 o restablece el catálogo completo.</p>
+              <button type="button" id="p2-empty-restore" class="zo-btn zo-btn--ghost" style="margin-top:4px;">Ver los 20 pares</button>
+            </div>
+          `;
+          document.getElementById('p2-empty-restore')?.addEventListener('click', resetCatalogFilters);
+          return;
+        }
+
+        elGrid.innerHTML = list.map((item, idx) => {
+          const pct = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
+          const theme = SHOE_COLOR_THEMES[item.themeKey] || SHOE_COLOR_THEMES.crimson;
+          if (catFilters.size !== 'ALL' && item.sizes.includes(Number(catFilters.size))) {
+            quickSizesMap.set(item.id, Number(catFilters.size));
+          }
+          const pickedSz = quickSizesMap.get(item.id) || item.sizes[0];
+          const delay = Math.min(idx * 26, 220);
+          const safeName = `p2_qsz_${item.id.replace(/-/g, '_')}`;
+
+          return `
+            <article class="p2-card" style="--stagger:${delay}ms;">
+              <div
+                class="p2-card__box"
+                role="button"
+                tabindex="0"
+                data-open-prod="${item.id}"
+                aria-label="Abrir ficha de ${item.name}"
+              >
+                <span class="p2-card__disc">-${pct}%</span>
+                <span class="p2-card__swatch" style="--swatch:${theme.swatch};" title="Color: ${theme.label}"></span>
+                <img class="p2-card__img" data-cat-img="${item.id}" alt="${item.name}" loading="lazy">
+                <span class="p2-card__cta-tag">Ver ficha →</span>
+              </div>
+
+              <div class="p2-card__info" data-open-prod="${item.id}">
+                <div>
+                  <p class="p2-card__brand">${item.brand} · ${USE_LABELS[item.use]}</p>
+                  <h3 class="p2-card__title">${item.name}</h3>
+                </div>
+                <div class="p2-card__prices">
+                  <strong class="p2-card__now">S/ ${item.price}</strong>
+                  <span class="p2-card__old">S/ ${item.oldPrice}</span>
+                </div>
+              </div>
+
+              <div class="p2-card__foot">
+                <label for="p2-qsz-${item.id}" class="sr-only">Seleccionar talla EUR para ${item.name}</label>
+                <select id="p2-qsz-${item.id}" name="${safeName}" class="p2-card__sz" data-qsz-item="${item.id}">
+                  ${item.sizes.map((sz) => `<option value="${sz}" ${sz === pickedSz ? 'selected' : ''}>EUR ${sz}</option>`).join('')}
+                </select>
+                <button type="button" class="p2-card__open" data-open-prod="${item.id}">Especificaciones</button>
+                <button type="button" class="p2-card__add" data-qadd-item="${item.id}">+ Pedido</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        elGrid.querySelectorAll('[data-cat-img]').forEach((img) => {
+          bindPhoto(img, img.dataset.catImg);
+        });
+
+        elGrid.querySelectorAll('[data-open-prod]').forEach((node) => {
+          const id = node.dataset.openProd;
+          const openFn = () => goToRoute(`#/producto/${id}`);
+          node.addEventListener('click', openFn);
+          if (node.hasAttribute('tabindex')) {
+            node.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openFn();
+              }
+            });
+          }
+        });
+
+        elGrid.querySelectorAll('[data-qsz-item]').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            quickSizesMap.set(sel.dataset.qszItem, Number(sel.value));
+          });
+        });
+
+        elGrid.querySelectorAll('[data-qadd-item]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CATALOG_20.find((m) => m.id === btn.dataset.qaddItem);
+            if (!item) return;
+            const sz = quickSizesMap.get(item.id) || item.sizes[0];
+            pushToBag(item, sz);
+          });
+        });
+      }
+
+      function resetCatalogFilters() {
+        catFilters.q = '';
+        catFilters.brand = 'ALL';
+        catFilters.color = 'ALL';
+        catFilters.size = 'ALL';
+        catFilters.sort = 'featured';
+        elQ.value = '';
+        elBrand.value = 'ALL';
+        elColor.value = 'ALL';
+        elSize.value = 'ALL';
+        elSort.value = 'featured';
+        renderCatalog20();
+      }
+
+      elQ.addEventListener('input', () => { catFilters.q = elQ.value; renderCatalog20(); });
+      elBrand.addEventListener('change', () => { catFilters.brand = elBrand.value; renderCatalog20(); });
+      elColor.addEventListener('change', () => { catFilters.color = elColor.value; renderCatalog20(); });
+      elSize.addEventListener('change', () => { catFilters.size = elSize.value; renderCatalog20(); });
+      elSort.addEventListener('change', () => { catFilters.sort = elSort.value; renderCatalog20(); });
+      elClear.addEventListener('click', resetCatalogFilters);
+
+      /* LÓGICA DE LA VISTA DE PRODUCTO (#/producto/<slug>) CON ARO GIGANTE Y TOGGLE DE ENCUADRE */
+      const portalCircleEl = document.getElementById('p2-portal-circle');
+      const prodImgEl = document.getElementById('p2-prod-img');
+      const prodToneLbl = document.getElementById('p2-prod-tone-lbl');
+      const prodMetaEl = document.getElementById('p2-prod-meta');
+      const prodTitleEl = document.getElementById('p2-prod-title');
+      const specsLeftEl = document.getElementById('p2-specs-left');
+      const specsRightEl = document.getElementById('p2-specs-right');
+      const prodSizesEl = document.getElementById('p2-prod-sizes');
+      const prodOldEl = document.getElementById('p2-prod-old');
+      const prodNowEl = document.getElementById('p2-prod-now');
+      const prodDuoEl = document.getElementById('p2-prod-duo');
+      const prodWaEl = document.getElementById('p2-prod-wa');
+      const btnFitCover = document.getElementById('p2-frame-cover-btn');
+      const btnFitFull = document.getElementById('p2-frame-full-btn');
+
+      function setPortalFitMode(mode) {
+        currentFitMode = mode === 'full' ? 'full' : 'cover';
+        portalCircleEl.setAttribute('data-fit-mode', currentFitMode);
+        const isCover = currentFitMode === 'cover';
+        btnFitCover.classList.toggle('is-active', isCover);
+        btnFitCover.setAttribute('aria-pressed', String(isCover));
+        btnFitFull.classList.toggle('is-active', !isCover);
+        btnFitFull.setAttribute('aria-pressed', String(!isCover));
+      }
+
+      btnFitCover.addEventListener('click', () => setPortalFitMode('cover'));
+      btnFitFull.addEventListener('click', () => setPortalFitMode('full'));
+
+      function applyShoePalette(theme) {
+        detalleEl.style.setProperty('--p-bg-deep', theme.bgDeep);
+        detalleEl.style.setProperty('--p-bg-tint', theme.bgTint);
+        detalleEl.style.setProperty('--p-bg-edge', theme.bgEdge);
+        detalleEl.style.setProperty('--p-halo', theme.halo);
+        detalleEl.style.setProperty('--p-halo-soft', theme.haloSoft);
+        prodToneLbl.textContent = `Color del par · ${theme.label}`;
+        if (metaThemeEl) {
+          metaThemeEl.setAttribute('content', theme.bgDeep);
+        }
+      }
+
+      function updateDirectProductWhatsApp() {
+        const msg = `Hola *Zona Outlet*, deseo consultar stock del modelo *${currentProduct.name}* (${currentProduct.brand}) en *Talla EUR ${currentProductSize}* (S/ ${currentProduct.price}).`;
+        prodWaEl.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderProductSizes(item) {
+        const pref = quickSizesMap.get(item.id);
+        if (!item.sizes.includes(currentProductSize)) {
+          currentProductSize = item.sizes.includes(pref) ? pref : item.sizes[0];
+        }
+
+        prodSizesEl.innerHTML = ALL_SIZES.map((sz) => {
+          const ok = item.sizes.includes(sz);
+          const sel = ok && sz === currentProductSize;
+          return `
+            <button
+              type="button"
+              class="p2-sz-btn ${sel ? 'is-selected' : ''}"
+              data-prod-sz="${sz}"
+              ${ok ? '' : 'disabled'}
+              aria-pressed="${sel}"
+            >${sz}</button>
+          `;
+        }).join('');
+
+        prodSizesEl.querySelectorAll('.p2-sz-btn:not(:disabled)').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentProductSize = Number(btn.dataset.prodSz);
+            quickSizesMap.set(item.id, currentProductSize);
+            renderProductSizes(item);
+            updateDirectProductWhatsApp();
+          });
+        });
+      }
+
+      let activePaintToken = 0;
+
+      function paintProductSheet(slug, preferredSize = null) {
+        const item = CATALOG_20.find((m) => m.id === slug) || CATALOG_20[0];
+        currentProduct = item;
+        state.activeProductId = item.id;
+        const paintToken = ++activePaintToken;
+
+        if (preferredSize && item.sizes.includes(preferredSize)) {
+          currentProductSize = preferredSize;
+          quickSizesMap.set(item.id, preferredSize);
+        } else if (quickSizesMap.has(item.id)) {
+          currentProductSize = quickSizesMap.get(item.id);
+        }
+
+        const assignedTheme = SHOE_COLOR_THEMES[item.themeKey] || SHOE_COLOR_THEMES.crimson;
+        applyShoePalette(assignedTheme);
+
+        prodMetaEl.textContent = `${item.brand} · SKU ${item.sku} · ${USE_LABELS[item.use].toUpperCase()}`;
+        prodTitleEl.textContent = item.name;
+        prodOldEl.textContent = `S/ ${item.oldPrice}`;
+        prodNowEl.textContent = `S/ ${item.price}`;
+        prodDuoEl.textContent = `Promo 2+ pares: S/ ${item.price - 10} c/u`;
+
+        prodImgEl.alt = `${item.name} — Zona Outlet`;
+        bindPhoto(prodImgEl, item.id, portalCircleEl);
+
+        const onPhotoReady = () => {
+          if (paintToken !== activePaintToken) return;
+          const refined = tryRefineLocalShoeTint(prodImgEl, assignedTheme);
+          applyShoePalette(refined);
+        };
+        prodImgEl.addEventListener('load', onPhotoReady, { once: true });
+
+        specsLeftEl.innerHTML = `
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">01 · Capellada / Upper</span>
+            <strong class="p2-spec-card__v">${item.specs.upper[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.upper[1]}</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">02 · Amortiguación</span>
+            <strong class="p2-spec-card__v">${item.specs.amortiguacion[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.amortiguacion[1]}</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">03 · Horma &amp; Calce</span>
+            <strong class="p2-spec-card__v">${item.specs.horma[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.horma[1]}</p>
+          </div>
+        `;
+
+        specsRightEl.innerHTML = `
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">04 · Suela &amp; Tracción</span>
+            <strong class="p2-spec-card__v">${item.specs.suela[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.suela[1]}</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">05 · Peso &amp; Empaque</span>
+            <strong class="p2-spec-card__v">${item.specs.peso[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.peso[1]}</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">06 · Superficie Ideal</span>
+            <strong class="p2-spec-card__v">${item.specs.superficie[0]}</strong>
+            <p class="p2-spec-card__d">${item.specs.superficie[1]}</p>
+          </div>
+        `;
+
+        renderProductSizes(item);
+        updateDirectProductWhatsApp();
+      }
+
+      document.getElementById('p2-prod-back').addEventListener('click', () => {
+        goToRoute(previousListRoute);
+      });
+
+      document.getElementById('p2-prod-prev').addEventListener('click', () => {
+        const idx = CATALOG_20.findIndex((m) => m.id === currentProduct.id);
+        const prev = CATALOG_20[(idx - 1 + CATALOG_20.length) % CATALOG_20.length];
+        goToRoute(`#/producto/${prev.id}`, { scrollTop: false });
+      });
+
+      document.getElementById('p2-prod-next').addEventListener('click', () => {
+        const idx = CATALOG_20.findIndex((m) => m.id === currentProduct.id);
+        const next = CATALOG_20[(idx + 1) % CATALOG_20.length];
+        goToRoute(`#/producto/${next.id}`, { scrollTop: false });
+      });
+
+      document.getElementById('p2-prod-add').addEventListener('click', () => {
+        pushToBag(currentProduct, currentProductSize);
+      });
+
+      /* ENRUTADOR SPA UNIFICADO PARA VERCEL (/, #/catalogo, #/recomendador, #/producto/<slug>) */
+      function parseBrowserRoute() {
+        const hash = (window.location.hash || '').trim();
+        const params = new URLSearchParams(window.location.search);
+
+        if (hash.startsWith('#/producto/')) {
+          const slug = decodeURIComponent(hash.slice('#/producto/'.length)).split('?')[0].trim();
+          return { view: 'producto', slug };
+        }
+        if (hash.startsWith('#producto-')) {
+          const slug = decodeURIComponent(hash.slice('#producto-'.length)).trim();
+          return { view: 'producto', slug };
+        }
+        if (params.get('producto')) {
+          return { view: 'producto', slug: params.get('producto').trim() };
+        }
+        if (hash === '#/recomendador' || hash === '#recomendador' || params.get('vista') === 'recomendador') {
+          return { view: 'catalogo', focusRec: true };
+        }
+        if (
+          hash === '#/catalogo' ||
+          hash.startsWith('#/catalogo?') ||
+          hash === '#catalogo' ||
+          params.get('vista') === 'catalogo'
+        ) {
+          return { view: 'catalogo', focusRec: false };
+        }
+        return { view: 'portada' };
+      }
+
+      function syncNavbarActiveState(activeKey) {
+        document.querySelectorAll('.zo-nav-pills .zo-nav-pill').forEach((pill) => {
+          const v = pill.getAttribute('data-nav-view');
+          const s = pill.getAttribute('data-nav-scroll');
+          const isMatch =
+            (activeKey === 'portada' && v === 'portada') ||
+            (activeKey === 'catalogo' && v === 'catalogo') ||
+            (activeKey === 'recomendador' && s === 'recomendador');
+          pill.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      function applyRoute(routeObj, options = {}) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (routeObj.view === 'producto') {
+          const targetItem = CATALOG_20.find((m) => m.id === routeObj.slug) || CATALOG_20[0];
+          state.currentView = 'producto';
+          portadaEl.hidden = true;
+          catalogoEl.hidden = true;
+          recomendadorEl.hidden = true;
+          detalleEl.hidden = false;
+
+          syncNavbarActiveState('catalogo');
+          paintProductSheet(targetItem.id, options.preferredSize || null);
+
+          if (options.scrollTop !== false) {
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }
+          return;
+        }
+
+        if (metaThemeEl) {
+          metaThemeEl.setAttribute('content', '#08080B');
+        }
+
+        if (routeObj.view === 'catalogo') {
+          state.currentView = 'catalogo';
+          previousListRoute = routeObj.focusRec ? '#/recomendador' : '#/catalogo';
+          portadaEl.hidden = true;
+          detalleEl.hidden = true;
+          catalogoEl.hidden = false;
+          recomendadorEl.hidden = false;
+
+          if (routeObj.focusRec || options.focusRec) {
+            syncNavbarActiveState('recomendador');
+            requestAnimationFrame(() => {
+              recomendadorEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+            });
+          } else {
+            syncNavbarActiveState('catalogo');
+            if (options.scrollTop !== false) {
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            }
+          }
+          return;
+        }
+
+        /* Vista Portada (/) */
+        state.currentView = 'portada';
+        previousListRoute = '#/';
+        catalogoEl.hidden = true;
+        recomendadorEl.hidden = true;
+        detalleEl.hidden = true;
+        portadaEl.hidden = false;
+
+        syncNavbarActiveState('portada');
+        if (options.scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      }
+
+      function goToRoute(targetHash, options = {}) {
+        let nextHash = '#/';
+        let routeObj = { view: 'portada' };
+
+        if (targetHash.startsWith('#/producto/')) {
+          const slug = targetHash.slice('#/producto/'.length).trim();
+          nextHash = `#/producto/${slug}`;
+          routeObj = { view: 'producto', slug };
+        } else if (targetHash === '#/recomendador' || targetHash === 'recomendador') {
+          nextHash = '#/recomendador';
+          routeObj = { view: 'catalogo', focusRec: true };
+        } else if (targetHash === '#/catalogo' || targetHash === 'catalogo') {
+          nextHash = '#/catalogo';
+          routeObj = { view: 'catalogo', focusRec: false };
+        } else {
+          nextHash = window.location.pathname || './';
+          routeObj = { view: 'portada' };
+        }
+
+        if (options.pushHistory !== false) {
+          try {
+            history.pushState(routeObj, '', nextHash);
+          } catch {
+            window.location.hash = nextHash.startsWith('#') ? nextHash : '';
+          }
+        }
+
+        applyRoute(routeObj, options);
+      }
+
+      /* Capturar clics de navegación (navbar flotante, botones Hero y breadcrumbs) sin recargas rotas */
+      window.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        const navViewEl = e.target.closest('[data-nav-view]');
+        if (navViewEl) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const v = navViewEl.getAttribute('data-nav-view');
+          goToRoute(v === 'catalogo' ? '#/catalogo' : '#/');
+          return;
+        }
+
+        const navRecEl = e.target.closest('[data-nav-scroll="recomendador"]');
+        if (navRecEl) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          goToRoute('#/recomendador');
+          return;
+        }
+
+        const goRouteEl = e.target.closest('[data-go-route]');
+        if (goRouteEl) {
+          e.preventDefault();
+          goToRoute(goRouteEl.getAttribute('data-go-route'));
+        }
+      }, true);
+
+      window.addEventListener('zo:opendetail', (e) => {
+        const id = e.detail?.productId;
+        if (id) goToRoute(`#/producto/${id}`);
+      });
+
+      ZO.navigateView = (viewName) => {
+        if (viewName === 'recomendador') goToRoute('#/recomendador');
+        else if (viewName === 'catalogo') goToRoute('#/catalogo');
+        else goToRoute('#/');
+      };
+      ZO.openProductDetail = (productId) => goToRoute(`#/producto/${productId}`);
+
+      const handleHistorySync = () => {
+        applyRoute(parseBrowserRoute(), { scrollTop: false });
+      };
+      window.addEventListener('popstate', handleHistorySync);
+      window.addEventListener('hashchange', handleHistorySync);
+
+      document.querySelectorAll('[data-foot-brand]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          resetCatalogFilters();
+          catFilters.brand = btn.dataset.footBrand;
+          elBrand.value = catFilters.brand;
+          renderCatalog20();
+          goToRoute('#/catalogo');
+        });
+      });
+
+      /* LÓGICA DEL RECOMENDADOR POR GUSTOS -> TOP 3 */
+      const recPrefs = {
+        brand: 'ALL',
+        use: 'calle',
+        color: 'ALL',
+        size: 41,
+        budget: 185
+      };
+
+      const recSliderEl = document.getElementById('p2-rec-budget');
+      const recOutEl = document.getElementById('p2-rec-budget-out');
+      const recListEl = document.getElementById('p2-rec-list');
+      const recResetEl = document.getElementById('p2-rec-reset');
+
+      function computeRecommendedTop3() {
+        const scored = CATALOG_20.map((item) => {
+          let score = 0;
+          let matched = 0;
+          const tags = [];
+
+          const hasSize = item.sizes.includes(recPrefs.size);
+          if (hasSize) {
+            score += 30;
+            matched += 1;
+            tags.push(`EUR ${recPrefs.size}`);
+          } else {
+            const near = item.sizes.reduce((a, b) =>
+              Math.abs(b - recPrefs.size) < Math.abs(a - recPrefs.size) ? b : a
+            );
+            if (Math.abs(near - recPrefs.size) === 1) score += 10;
+          }
+
+          if (item.use === recPrefs.use) {
+            score += 26;
+            matched += 1;
+            tags.push(USE_LABELS[item.use]);
+          } else if (item.altUse === recPrefs.use) {
+            score += 14;
+            tags.push(`Apto ${USE_LABELS[recPrefs.use]}`);
+          }
+
+          if (item.price <= recPrefs.budget) {
+            score += 22;
+            matched += 1;
+            tags.push(`≤ S/ ${recPrefs.budget}`);
+          } else if (item.price - recPrefs.budget <= 15) {
+            score += 9;
+          }
+
+          if (recPrefs.brand === 'ALL') {
+            score += 11;
+            matched += 1;
+          } else if (item.brand === recPrefs.brand) {
+            score += 18;
+            matched += 1;
+            tags.push(item.brand);
+          }
+
+          if (recPrefs.color === 'ALL') {
+            score += 11;
+            matched += 1;
+          } else if (item.colorKey === recPrefs.color) {
+            score += 14;
+            matched += 1;
+            tags.push(COLOR_LABELS[recPrefs.color]);
+          }
+
+          const bestSize = hasSize
+            ? recPrefs.size
+            : item.sizes.reduce((a, b) =>
+                Math.abs(b - recPrefs.size) < Math.abs(a - recPrefs.size) ? b : a
+              );
+
+          return {
+            item,
+            score,
+            matched,
+            bar: Math.min(100, Math.max(35, score)),
+            tags: tags.slice(0, 3),
+            hasSize,
+            bestSize
+          };
+        });
+
+        scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.item.price - b.item.price));
+        return scored.slice(0, 3);
+      }
+
+      function renderRecommenderTop3() {
+        const top3 = computeRecommendedTop3();
+        const ranks = ['TOP 1 · MAYOR AFINIDAD', 'TOP 2 · RECOMENDADO', 'TOP 3 · ALTERNATIVA'];
+
+        recListEl.innerHTML = top3.map((entry, idx) => {
+          const { item, matched, bar, tags, hasSize, bestSize } = entry;
+          const szLabel = hasSize ? `EUR ${bestSize}` : `EUR ${bestSize} (cercana)`;
+
+          return `
+            <article class="p2-top3-card ${idx === 0 ? 'p2-top3-card--winner' : ''}">
+              <div class="p2-top3-card__thumb" data-rec-open="${item.id}" data-rec-sz="${bestSize}">
+                <span class="p2-top3-card__rank">#${idx + 1}</span>
+                <img data-rec-img="${item.id}" alt="${item.name}" loading="lazy">
+              </div>
+
+              <div class="p2-top3-card__body">
+                <div class="p2-top3-card__head">
+                  <div>
+                    <span class="p2-top3-card__brand">${ranks[idx]} · ${item.brand}</span>
+                    <h3 class="p2-top3-card__name">${item.name}</h3>
+                  </div>
+                  <strong class="p2-top3-card__price">S/ ${item.price}</strong>
+                </div>
+
+                <div class="p2-score-bar">
+                  <div class="p2-score-track" aria-hidden="true">
+                    <div class="p2-score-fill" style="width:${bar}%;"></div>
+                  </div>
+                  <span class="p2-score-txt">${matched}/5 criterios</span>
+                </div>
+
+                <div class="p2-match-pills">
+                  ${tags.map((t) => `<span class="p2-match-pill">✓ ${t}</span>`).join('')}
+                </div>
+
+                <div class="p2-top3-card__actions">
+                  <button
+                    type="button"
+                    class="p2-sm-btn p2-sm-btn--red"
+                    data-rec-add="${item.id}"
+                    data-rec-sz="${bestSize}"
+                  >
+                    Agregar ${szLabel}
+                  </button>
+                  <button
+                    type="button"
+                    class="p2-sm-btn p2-sm-btn--outline"
+                    data-rec-open="${item.id}"
+                    data-rec-sz="${bestSize}"
+                  >
+                    Abrir ficha circular
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        recListEl.querySelectorAll('[data-rec-img]').forEach((img) => {
+          bindPhoto(img, img.dataset.recImg);
+        });
+
+        recListEl.querySelectorAll('[data-rec-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CATALOG_20.find((m) => m.id === btn.dataset.recAdd);
+            if (item) pushToBag(item, Number(btn.dataset.recSz));
+          });
+        });
+
+        recListEl.querySelectorAll('[data-rec-open]').forEach((node) => {
+          node.addEventListener('click', () => {
+            const slug = node.dataset.recOpen;
+            const sz = Number(node.dataset.recSz);
+            goToRoute(`#/producto/${slug}`, { preferredSize: sz });
+          });
+        });
+      }
+
+      recomendadorEl.querySelectorAll('[data-rec-group]').forEach((group) => {
+        const key = group.dataset.recGroup;
+        group.querySelectorAll('.p2-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const raw = chip.dataset.recVal;
+            recPrefs[key] = key === 'size' ? Number(raw) : raw;
+            group.querySelectorAll('.p2-chip').forEach((c) => {
+              const active = c === chip;
+              c.classList.toggle('is-active', active);
+              c.setAttribute('aria-checked', String(active));
+            });
+            renderRecommenderTop3();
+          });
+        });
+      });
+
+      recSliderEl.addEventListener('input', () => {
+        recPrefs.budget = Number(recSliderEl.value);
+        recOutEl.textContent = `Hasta S/ ${recPrefs.budget}`;
+        renderRecommenderTop3();
+      });
+
+      recResetEl.addEventListener('click', () => {
+        recPrefs.brand = 'ALL';
+        recPrefs.use = 'calle';
+        recPrefs.color = 'ALL';
+        recPrefs.size = 41;
+        recPrefs.budget = 185;
+        recSliderEl.value = '185';
+        recOutEl.textContent = 'Hasta S/ 185';
+
+        recomendadorEl.querySelectorAll('[data-rec-group]').forEach((group) => {
+          const key = group.dataset.recGroup;
+          group.querySelectorAll('.p2-chip').forEach((chip) => {
+            const match = String(recPrefs[key]) === chip.dataset.recVal;
+            chip.classList.toggle('is-active', match);
+            chip.setAttribute('aria-checked', String(match));
+          });
+        });
+        renderRecommenderTop3();
+      });
+
+      /* DRAWER DE MI PEDIDO (#drawer) + WHATSAPP */
+      let shipMode = 'lima';
+      const SHIPPING_CONFIG = {
+        lima: { label: 'Delivery Lima (ref.)', cost: 12 },
+        provincia: { label: 'Envío a Provincia (ref.)', cost: 18 }
+      };
+
+      function normalizeBagItems() {
+        const map = new Map();
+        (state.reservations || []).forEach((raw) => {
+          const found = CATALOG_20.find((m) => m.id === raw.id);
+          const sz = Number(raw.size) || 42;
+          const key = `${raw.id}__${sz}`;
+          const qty = Number(raw.qty) || 1;
+          const slug = raw.assetSlug || found?.id || 'kelme-precision-turf';
+
+          if (map.has(key)) {
+            map.get(key).qty += qty;
+          } else {
+            map.set(key, {
+              id: raw.id,
+              assetSlug: slug,
+              name: raw.name || found?.name || 'Calzado Zona Outlet',
+              brand: raw.brand || found?.brand || 'Zona Outlet',
+              price: Number(raw.price) || found?.price || 159,
+              size: sz,
+              qty
+            });
+          }
+        });
+        state.reservations.length = 0;
+        map.forEach((v) => state.reservations.push(v));
+      }
+
+      function pushToBag(item, size) {
+        state.reservations.push({
+          id: item.id,
+          assetSlug: item.id,
+          name: item.name,
+          brand: item.brand,
+          price: item.price,
+          size: Number(size),
+          qty: 1
+        });
+        renderBagDrawer();
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(true);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'false');
+          syncOverlayLock();
+        }
+      }
+
+      function renderBagDrawer() {
+        normalizeBagItems();
+        const items = state.reservations;
+        const totalPairs = items.reduce((acc, it) => acc + it.qty, 0);
+        const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+        const promoDisc = totalPairs >= 2 ? totalPairs * 10 : 0;
+        const ship = SHIPPING_CONFIG[shipMode];
+        const shipFee = totalPairs > 0 ? ship.cost : 0;
+        const total = Math.max(0, subtotal - promoDisc + shipFee);
+
+        if (drawerCountEl) drawerCountEl.textContent = String(totalPairs);
+        document.getElementById('p2-drw-qty').textContent = String(totalPairs);
+
+        const listEl = document.getElementById('p2-drw-list');
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="p2-bag-empty">
+              Tu pedido aún está vacío. Agrega tus pares favoritos desde las 5 más vendidas, el catálogo o su ficha.
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = items.map((it, idx) => `
+            <div class="p2-bag-item">
+              <div class="p2-bag-item__thumb">
+                <img data-bag-img="${it.assetSlug}" alt="${it.name}">
+              </div>
+              <div>
+                <div class="p2-bag-item__top">
+                  <strong class="p2-bag-item__name">${it.name}</strong>
+                  <button type="button" class="p2-bag-item__del" data-bag-del="${idx}">Quitar</button>
+                </div>
+                <div class="p2-bag-item__meta">
+                  <span class="p2-bag-item__sz">EUR ${it.size}</span>
+                  <div class="p2-qty-step">
+                    <button type="button" data-bag-idx="${idx}" data-bag-step="-1" aria-label="Restar unidad">−</button>
+                    <span>${it.qty}</span>
+                    <button type="button" data-bag-idx="${idx}" data-bag-step="1" aria-label="Sumar unidad">+</button>
+                  </div>
+                  <strong style="font-size:0.82rem;color:var(--ink-pure);">S/ ${(it.price * it.qty).toFixed(2)}</strong>
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+          listEl.querySelectorAll('[data-bag-img]').forEach((img) => {
+            bindPhoto(img, img.dataset.bagImg);
+          });
+
+          listEl.querySelectorAll('[data-bag-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.reservations.splice(Number(btn.dataset.bagDel), 1);
+              renderBagDrawer();
+            });
+          });
+
+          listEl.querySelectorAll('[data-bag-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.bagIdx);
+              const step = Number(btn.dataset.bagStep);
+              if (!state.reservations[i]) return;
+              state.reservations[i].qty += step;
+              if (state.reservations[i].qty <= 0) state.reservations.splice(i, 1);
+              renderBagDrawer();
+            });
+          });
+        }
+
+        document.getElementById('p2-sum-sub').textContent = `S/ ${subtotal.toFixed(2)}`;
+        const discRow = document.getElementById('p2-sum-disc-row');
+        discRow.hidden = promoDisc === 0;
+        document.getElementById('p2-sum-disc').textContent = `-S/ ${promoDisc.toFixed(2)}`;
+        document.getElementById('p2-sum-ship-lbl').textContent = ship.label;
+        document.getElementById('p2-sum-ship').textContent = `S/ ${shipFee.toFixed(2)}`;
+        document.getElementById('p2-sum-total').textContent = `S/ ${total.toFixed(2)}`;
+
+        const clientName = document.getElementById('p2-drw-name').value.trim();
+        const clientCity = document.getElementById('p2-drw-city').value.trim();
+        const shipTitle = shipMode === 'lima' ? 'Delivery Lima' : 'Envío a Provincia';
+
+        const lines = ['Hola *Zona Outlet*, deseo confirmar este pedido:'];
+        if (items.length === 0) {
+          lines.push('• Consulta de tallas disponibles en catálogo web');
+        } else {
+          items.forEach((it) => {
+            lines.push(`• ${it.qty}x ${it.name} (${it.brand}) — Talla EUR ${it.size} — S/ ${(it.price * it.qty).toFixed(2)}`);
+          });
+          lines.push(`Subtotal: S/ ${subtotal.toFixed(2)}`);
+          if (promoDisc > 0) lines.push(`Promo Dúo (-S/ 10 c/u): -S/ ${promoDisc.toFixed(2)}`);
+          lines.push(`${shipTitle}: S/ ${shipFee.toFixed(2)} (ref.)`);
+          lines.push(`*Total estimado: S/ ${total.toFixed(2)}*`);
+        }
+        if (clientName) lines.push(`Cliente: ${clientName}`);
+        if (clientCity) lines.push(`Destino: ${clientCity}`);
+
+        const message = lines.join('\n');
+        document.getElementById('p2-drw-msg').value = message;
+        document.getElementById('p2-drw-wa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      }
+
+      drawerEl.querySelectorAll('.p2-ship-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shipMode = btn.dataset.shipMode;
+          drawerEl.querySelectorAll('.p2-ship-opt').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          renderBagDrawer();
+        });
+      });
+
+      document.getElementById('p2-drw-name').addEventListener('input', renderBagDrawer);
+      document.getElementById('p2-drw-city').addEventListener('input', renderBagDrawer);
+
+      document.getElementById('p2-drw-copy').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const txt = document.getElementById('p2-drw-msg').value;
+        try {
+          await navigator.clipboard.writeText(txt);
+          btn.textContent = 'Copiado';
+          setTimeout(() => { btn.textContent = 'Copiar'; }, 1500);
+        } catch {
+          document.getElementById('p2-drw-msg').select();
+        }
+      });
+
+      function syncOverlayLock() {
+        const drawerOpen = drawerEl.getAttribute('aria-hidden') === 'false';
+        const modalOpen = !sizeModalEl.hidden;
+        backdropEl.hidden = !drawerOpen;
+        document.body.classList.toggle('is-p2-locked', drawerOpen || modalOpen);
+      }
+
+      function closeBagDrawer() {
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(false);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'true');
+        }
+        syncOverlayLock();
+      }
+
+      document.getElementById('p2-drw-close').addEventListener('click', closeBagDrawer);
+      backdropEl.addEventListener('click', closeBagDrawer);
+      document.getElementById('p2-foot-bag').addEventListener('click', () => {
+        if (typeof ZO.toggleDrawer === 'function') ZO.toggleDrawer(true);
+      });
+
+      window.addEventListener('zo:reserve', renderBagDrawer);
+      window.addEventListener('zo:drawer', syncOverlayLock);
+
+      /* MODAL GUÍA DE TALLAS (US / EUR / CM) */
+      function openSizeModal() {
+        sizeModalEl.hidden = false;
+        syncOverlayLock();
+        document.getElementById('p2-szm-cm').focus();
+      }
+
+      function closeSizeModal() {
+        sizeModalEl.hidden = true;
+        syncOverlayLock();
+      }
+
+      document.querySelectorAll('.js-open-szm').forEach((btn) => {
+        btn.addEventListener('click', openSizeModal);
+      });
+
+      document.getElementById('p2-szm-close').addEventListener('click', closeSizeModal);
+      sizeModalEl.addEventListener('click', (e) => {
+        if (e.target === sizeModalEl) closeSizeModal();
+      });
+
+      document.getElementById('p2-szm-cm').addEventListener('input', (e) => {
+        const cm = parseFloat(e.target.value);
+        const rows = Array.from(document.querySelectorAll('#p2-szm-tbody tr'));
+        const statusEl = document.getElementById('p2-szm-status');
+        rows.forEach((r) => r.classList.remove('is-match'));
+
+        if (Number.isNaN(cm) || cm < 21.5 || cm > 30) {
+          statusEl.textContent = 'Ingresa una medida entre 22.0 y 29.0 cm';
+          return;
+        }
+
+        let best = rows[0];
+        let minDiff = Infinity;
+        rows.forEach((r) => {
+          const diff = Math.abs(cm - parseFloat(r.dataset.cm));
+          if (diff < minDiff) {
+            minDiff = diff;
+            best = r;
+          }
+        });
+
+        best.classList.add('is-match');
+        const tds = best.querySelectorAll('td');
+        statusEl.textContent = `Sugerida: EUR ${tds[0].textContent} (US H ${tds[1].textContent} · US M ${tds[2].textContent})`;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!sizeModalEl.hidden) closeSizeModal();
+          else if (drawerEl.getAttribute('aria-hidden') === 'false') closeBagDrawer();
+        }
+      });
+
+      /* Inicialización general y sincronización con la ruta activa */
+      renderCatalog20();
+      renderRecommenderTop3();
+      paintProductSheet(CATALOG_20[0].id);
+      renderBagDrawer();
+      applyRoute(parseBrowserRoute(), { scrollTop: false });
+    })();
+  </script>
+</body>
+</html>
