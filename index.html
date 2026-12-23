@@ -7,6 +7,7 @@
   <meta name="description" content="Zona Outlet — Calzado deportivo y urbano en marcas seleccionadas con envíos a Lima y provincias.">
   <title>Zona Outlet | Calzado Deportivo &amp; Urbano</title>
 
+  <!-- Favicon SVG con emblema ZO (conmuta automáticamente si existe ./assets/logo-zona-outlet.png) -->
   <link
     id="zo-favicon"
     rel="icon"
@@ -320,7 +321,7 @@
       line-height: 1;
     }
 
-    /* COMPONENTE DE LOGO REUTILIZABLE */
+    /* COMPONENTE DE LOGO REUTILIZABLE (SVG + FALLBACK ./assets/logo-zona-outlet.png) */
     .zo-brand-lockup {
       display: inline-flex;
       align-items: center;
@@ -456,7 +457,13 @@
       outline: none;
     }
 
-    /* HERO CON ESCENAS CSS POR data-scene (roca / tierra / asfalto / concreto) */
+    /* ==========================================================================
+       HERO ESCENOGRÁFICO ZONA OUTLET (4 PRODUCTOS DEL CATÁLOGO + ESCENAS CSS)
+       - Capas radiales/lineales en negro profundo + rojo outlet (#E11D2A) difuminado
+       - Textura sutil específica por data-scene: roca | tierra | asfalto | concreto
+       - Sombra de apoyo bajo la suela para posar la zapatilla en el escenario
+       - Viñeta perimetral y overlay oscuro para lectura nítida del texto
+       ========================================================================== */
     .zo-hero {
       position: relative;
       min-height: 100svh;
@@ -465,7 +472,7 @@
       grid-template-rows: 1fr auto;
       overflow: hidden;
       isolation: isolate;
-      background: #060609;
+      background: #050507;
     }
 
     .hero-slideshow {
@@ -473,7 +480,7 @@
       inset: 0;
       z-index: 1;
       overflow: hidden;
-      background: #08080B;
+      background: #050507;
     }
 
     .hero-slide {
@@ -484,9 +491,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       transition:
-        opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 1200ms linear;
+        opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 1250ms linear;
       will-change: opacity;
     }
 
@@ -496,57 +504,190 @@
       z-index: 2;
     }
 
-    /* Fondos y texturas atmosféricas diferenciadas SOLO con CSS */
-    .hero-slide[data-scene="roca"] {
-      background:
-        radial-gradient(62% 58% at 50% 48%, rgba(148, 163, 184, 0.28) 0%, rgba(30, 41, 59, 0.48) 54%, rgba(7, 9, 14, 0.96) 100%),
-        repeating-linear-gradient(128deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 14px),
-        linear-gradient(145deg, #10151F 0%, #1E2533 48%, #090C12 100%);
+    /* Capa 1: Atmósfera escenográfica difuminada (Negro profundo + Rojo Zona Outlet) */
+    .hero-slide__backdrop {
+      position: absolute;
+      inset: -6%;
+      z-index: 1;
+      filter: blur(22px);
+      transform: scale(1.06);
+      pointer-events: none;
     }
 
-    .hero-slide[data-scene="tierra"] {
-      background:
-        radial-gradient(60% 56% at 50% 50%, rgba(180, 120, 68, 0.34) 0%, rgba(92, 54, 24, 0.46) 52%, rgba(14, 9, 6, 0.96) 100%),
-        repeating-linear-gradient(22deg, rgba(217, 155, 86, 0.03) 0px, rgba(217, 155, 86, 0.03) 1px, transparent 1px, transparent 12px),
-        linear-gradient(160deg, #18100A 0%, #2D1D12 46%, #0D0805 100%);
+    /* Capa 2: Textura sutil de superficie y plano de piso del escenario */
+    .hero-slide__texture {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
     }
 
-    .hero-slide[data-scene="asfalto"] {
+    /* Escena 1: ROCA ( penguin-grou-off-white-navy.webp ) */
+    .hero-slide[data-scene="roca"] .hero-slide__backdrop {
       background:
-        radial-gradient(60% 54% at 50% 50%, rgba(249, 115, 22, 0.24) 0%, rgba(30, 41, 59, 0.56) 50%, rgba(8, 10, 16, 0.97) 100%),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 6px),
-        linear-gradient(155deg, #0D1220 0%, #172033 48%, #080A10 100%);
+        radial-gradient(46% 42% at 50% 44%, rgba(225, 29, 42, 0.34) 0%, rgba(136, 19, 32, 0.14) 48%, transparent 78%),
+        radial-gradient(54% 44% at 32% 62%, rgba(100, 116, 139, 0.22) 0%, transparent 70%),
+        radial-gradient(48% 40% at 72% 36%, rgba(225, 29, 42, 0.22) 0%, transparent 72%),
+        linear-gradient(165deg, #050508 0%, #12151E 48%, #17090D 74%, #050507 100%);
     }
 
-    .hero-slide[data-scene="concreto"] {
+    .hero-slide[data-scene="roca"] .hero-slide__texture {
       background:
-        radial-gradient(58% 54% at 50% 46%, rgba(161, 161, 170, 0.24) 0%, rgba(39, 39, 42, 0.58) 54%, rgba(6, 6, 8, 0.98) 100%),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 22px),
-        linear-gradient(140deg, #111114 0%, #222228 50%, #070709 100%);
+        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.10) 71%, rgba(6, 7, 10, 0.94) 100%),
+        repeating-linear-gradient(124deg, rgba(255, 255, 255, 0.028) 0px, rgba(255, 255, 255, 0.028) 1.5px, transparent 1.5px, transparent 15px),
+        repeating-linear-gradient(36deg, rgba(225, 29, 42, 0.025) 0px, rgba(225, 29, 42, 0.025) 2px, transparent 2px, transparent 26px);
+    }
+
+    /* Escena 2: TIERRA ( penguin-tower-brown-khaki.webp ) */
+    .hero-slide[data-scene="tierra"] .hero-slide__backdrop {
+      background:
+        radial-gradient(48% 44% at 50% 46%, rgba(225, 29, 42, 0.36) 0%, rgba(154, 52, 18, 0.20) 46%, transparent 78%),
+        radial-gradient(56% 42% at 64% 64%, rgba(146, 84, 38, 0.24) 0%, transparent 72%),
+        radial-gradient(42% 36% at 26% 42%, rgba(225, 29, 42, 0.20) 0%, transparent 70%),
+        linear-gradient(168deg, #060505 0%, #1B110C 48%, #210A0C 74%, #050404 100%);
+    }
+
+    .hero-slide[data-scene="tierra"] .hero-slide__texture {
+      background:
+        linear-gradient(180deg, transparent 57%, rgba(225, 29, 42, 0.12) 70%, rgba(10, 7, 5, 0.95) 100%),
+        repeating-radial-gradient(ellipse 140% 42% at 50% 108%, rgba(217, 119, 6, 0.032) 0px, rgba(217, 119, 6, 0.032) 2px, transparent 2px, transparent 16px),
+        repeating-linear-gradient(16deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 11px);
+    }
+
+    /* Escena 3: ASFALTO ( penguin-crown-navy-orange.webp ) */
+    .hero-slide[data-scene="asfalto"] .hero-slide__backdrop {
+      background:
+        radial-gradient(46% 42% at 50% 45%, rgba(225, 29, 42, 0.38) 0%, rgba(30, 41, 59, 0.28) 50%, transparent 78%),
+        radial-gradient(50% 38% at 50% 74%, rgba(225, 29, 42, 0.26) 0%, transparent 72%),
+        radial-gradient(44% 38% at 24% 52%, rgba(51, 65, 85, 0.24) 0%, transparent 70%),
+        linear-gradient(165deg, #040508 0%, #0E131F 48%, #1C080E 74%, #050508 100%);
+    }
+
+    .hero-slide[data-scene="asfalto"] .hero-slide__texture {
+      background:
+        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.14) 71%, rgba(6, 7, 11, 0.96) 100%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, transparent 1px, transparent 7px);
+    }
+
+    /* Escena 4: CONCRETO ( penguin-glasgow-black-grey.webp ) */
+    .hero-slide[data-scene="concreto"] .hero-slide__backdrop {
+      background:
+        radial-gradient(46% 44% at 50% 45%, rgba(225, 29, 42, 0.35) 0%, rgba(63, 63, 70, 0.24) 50%, transparent 78%),
+        radial-gradient(52% 40% at 68% 58%, rgba(113, 113, 122, 0.18) 0%, transparent 70%),
+        radial-gradient(40% 36% at 30% 38%, rgba(225, 29, 42, 0.22) 0%, transparent 72%),
+        linear-gradient(165deg, #050506 0%, #16161B 48%, #1D090D 75%, #050507 100%);
+    }
+
+    .hero-slide[data-scene="concreto"] .hero-slide__texture {
+      background:
+        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.11) 71%, rgba(7, 7, 9, 0.95) 100%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 84px);
+    }
+
+    /* Capa 3: Escenario y plataforma con sombra de apoyo realista bajo la zapatilla */
+    .hero-slide__stage {
+      position: relative;
+      z-index: 3;
+      width: min(86vw, 960px);
+      height: min(74vh, 640px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(2%) scale(1.06);
+      transition: transform 6200ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .hero-slide.is-active .hero-slide__stage {
+      transform: translateY(0%) scale(1.0);
+    }
+
+    /* Horizonte sutil del podio/superficie */
+    .hero-slide__plinth {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 11%;
+      height: 24%;
+      border-radius: 50% 50% 18% 18% / 38% 38% 12% 12%;
+      background:
+        radial-gradient(62% 70% at 50% 34%, rgba(225, 29, 42, 0.22) 0%, rgba(20, 20, 26, 0.68) 54%, transparent 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      filter: blur(4px);
+    }
+
+    /* Sombra de apoyo doble (oclusión de contacto + penumbra difusa en el suelo) */
+    .hero-slide__ground-shadow {
+      position: absolute;
+      bottom: 15.5%;
+      left: 50%;
+      width: min(66vw, 620px);
+      height: clamp(34px, 5.5vh, 58px);
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(0, 0, 0, 0.84) 42%,
+        rgba(225, 29, 42, 0.16) 72%,
+        transparent 100%
+      );
+      filter: blur(14px);
+    }
+
+    .hero-slide__ground-shadow::after {
+      content: '';
+      position: absolute;
+      inset: 22% 12%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.98);
+      filter: blur(6px);
     }
 
     .hero-slide__img {
-      width: min(82vw, 980px);
-      height: min(76vh, 680px);
+      position: relative;
+      z-index: 2;
+      width: min(80vw, 850px);
+      height: min(62vh, 520px);
       object-fit: contain;
-      object-position: center 54%;
-      transform: scale(1.06);
-      filter: brightness(0.76) contrast(1.08) saturate(1.08) drop-shadow(0 30px 60px rgba(0, 0, 0, 0.72));
-      transition: transform 6200ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      object-position: center 62%;
+      filter:
+        brightness(0.84)
+        contrast(1.09)
+        saturate(1.08)
+        drop-shadow(0 18px 20px rgba(0, 0, 0, 0.92))
+        drop-shadow(0 0 42px rgba(225, 29, 42, 0.24));
     }
 
-    .hero-slide.is-active .hero-slide__img {
-      transform: scale(1.0);
+    /* Suavizado automático si entra la foto externa de respaldo onerror */
+    .hero-slide__img.is-fallback-photo {
+      -webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000000 52%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
+      mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000000 52%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
     }
 
+    /* Capa 4: Viñeta profunda + Overlay oscuro para legibilidad total del texto */
     .hero-slide__overlay {
       position: absolute;
       inset: 0;
+      z-index: 4;
       pointer-events: none;
       background:
-        radial-gradient(52% 48% at 50% 50%, rgba(8, 8, 12, 0.36) 0%, rgba(8, 8, 12, 0.74) 84%, rgba(8, 8, 12, 0.92) 100%),
-        linear-gradient(180deg, rgba(8, 8, 11, 0.55) 0%, transparent 25%, rgba(8, 8, 11, 0.44) 76%, var(--bg) 100%);
+        radial-gradient(50% 44% at 50% 47%, rgba(6, 6, 9, 0.56) 0%, rgba(6, 6, 9, 0.44) 52%, rgba(5, 5, 8, 0.88) 100%),
+        radial-gradient(85% 80% at 50% 50%, transparent 48%, rgba(4, 4, 6, 0.92) 100%),
+        linear-gradient(180deg, rgba(6, 6, 9, 0.68) 0%, rgba(6, 6, 9, 0.24) 28%, rgba(6, 6, 9, 0.52) 75%, var(--bg) 100%);
+    }
+
+    .hero-illumination-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(38% 52% at 14% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 72%),
+        radial-gradient(38% 52% at 86% 50%, rgba(225, 29, 42, 0.18) 0%, transparent 72%);
     }
 
     /* FRANJAS LATERALES DE LUZ */
@@ -579,8 +720,14 @@
       animation: zoLightPulse 4.8s ease-in-out infinite;
     }
 
-    .light-rail-primary--left { left: clamp(10px, 2.2vw, 36px); }
-    .light-rail-primary--right { right: clamp(10px, 2.2vw, 36px); animation-delay: 2.4s; }
+    .light-rail-primary--left {
+      left: clamp(10px, 2.2vw, 36px);
+    }
+
+    .light-rail-primary--right {
+      right: clamp(10px, 2.2vw, 36px);
+      animation-delay: 2.4s;
+    }
 
     .light-rail-inner {
       position: absolute;
@@ -593,8 +740,13 @@
       opacity: 0.72;
     }
 
-    .light-rail-inner--left { left: clamp(22px, 3.4vw, 56px); }
-    .light-rail-inner--right { right: clamp(22px, 3.4vw, 56px); }
+    .light-rail-inner--left {
+      left: clamp(22px, 3.4vw, 56px);
+    }
+
+    .light-rail-inner--right {
+      right: clamp(22px, 3.4vw, 56px);
+    }
 
     .light-wash-side {
       position: absolute;
@@ -603,21 +755,31 @@
       height: 120%;
       filter: blur(32px);
       mix-blend-mode: screen;
-      opacity: 0.76;
+      opacity: 0.74;
     }
 
     .light-wash-side--left {
       left: -6%;
       transform: rotate(-22deg);
       transform-origin: top left;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%, transparent 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%,
+        transparent 100%
+      );
     }
 
     .light-wash-side--right {
       right: -6%;
       transform: rotate(22deg);
       transform-origin: top right;
-      background: linear-gradient(270deg, rgba(255, 255, 255, 0.22) 0%, color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%, transparent 100%);
+      background: linear-gradient(
+        270deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%,
+        transparent 100%
+      );
     }
 
     .light-prism-blade {
@@ -626,20 +788,39 @@
       height: 2px;
       background: linear-gradient(90deg, transparent, #FFFFFF, var(--hero-glow), transparent);
       box-shadow: 0 0 20px var(--hero-glow);
-      opacity: 0.65;
+      opacity: 0.66;
     }
 
-    .light-prism-blade--tl { top: 19%; left: -3%; transform: rotate(25deg); }
-    .light-prism-blade--tr { top: 19%; right: -3%; transform: rotate(-25deg); }
-    .light-prism-blade--bl { bottom: 21%; left: -2%; transform: rotate(-21deg); }
-    .light-prism-blade--br { bottom: 21%; right: -2%; transform: rotate(21deg); }
+    .light-prism-blade--tl {
+      top: 19%;
+      left: -3%;
+      transform: rotate(25deg);
+    }
+
+    .light-prism-blade--tr {
+      top: 19%;
+      right: -3%;
+      transform: rotate(-25deg);
+    }
+
+    .light-prism-blade--bl {
+      bottom: 21%;
+      left: -2%;
+      transform: rotate(-21deg);
+    }
+
+    .light-prism-blade--br {
+      bottom: 21%;
+      right: -2%;
+      transform: rotate(21deg);
+    }
 
     @keyframes zoLightPulse {
       0%, 100% { opacity: 0.78; }
       50% { opacity: 1; }
     }
 
-    /* CAMPO CINÉTICO DE OBJETOS PEQUEÑOS */
+    /* CAMPO DE OBJETOS PEQUEÑOS VOLANDO (Parallax + CSS Keyframes) */
     .hero-flying-field {
       position: absolute;
       inset: 0;
@@ -651,7 +832,11 @@
     .fly-node {
       position: absolute;
       --d: 1;
-      transform: translate3d(calc(var(--par-x) * var(--d)), calc(var(--par-y) * var(--d)), 0);
+      transform: translate3d(
+        calc(var(--par-x) * var(--d)),
+        calc(var(--par-y) * var(--d)),
+        0
+      );
       will-change: transform;
     }
 
@@ -746,15 +931,31 @@
     }
 
     @keyframes zoFlySpark {
-      0%, 100% { opacity: 0; transform: translate3d(-10px, 22px, 0) scale(0.4); }
-      35% { opacity: 0.95; }
-      85% { opacity: 0; transform: translate3d(24px, -38px, 0) scale(1.2); }
+      0%, 100% {
+        opacity: 0;
+        transform: translate3d(-10px, 22px, 0) scale(0.4);
+      }
+      35% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0;
+        transform: translate3d(24px, -38px, 0) scale(1.2);
+      }
     }
 
     @keyframes zoFlyStreak {
-      0% { opacity: 0; transform: rotate(var(--ang, -16deg)) translate3d(-140px, 0, 0) scaleX(0.4); }
-      24% { opacity: 0.88; }
-      66%, 100% { opacity: 0; transform: rotate(var(--ang, -16deg)) translate3d(230px, 0, 0) scaleX(1.1); }
+      0% {
+        opacity: 0;
+        transform: rotate(var(--ang, -16deg)) translate3d(-140px, 0, 0) scaleX(0.4);
+      }
+      24% {
+        opacity: 0.88;
+      }
+      66%, 100% {
+        opacity: 0;
+        transform: rotate(var(--ang, -16deg)) translate3d(230px, 0, 0) scaleX(1.1);
+      }
     }
 
     @keyframes zoFlyOrbit {
@@ -797,7 +998,7 @@
       gap: 9px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(8, 8, 12, 0.58);
+      background: rgba(8, 8, 12, 0.64);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -837,7 +1038,7 @@
       letter-spacing: -0.015em;
       text-transform: uppercase;
       color: var(--ink-pure);
-      text-shadow: 0 16px 42px rgba(0, 0, 0, 0.82);
+      text-shadow: 0 16px 44px rgba(0, 0, 0, 0.88);
       opacity: 0;
       animation: zoHeroRise 740ms cubic-bezier(0.19, 1, 0.22, 1) 160ms forwards;
     }
@@ -855,7 +1056,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       padding-bottom: 11px;
-      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.82));
       opacity: 0;
       animation: zoHeroRise 780ms cubic-bezier(0.22, 1, 0.36, 1) 290ms forwards;
     }
@@ -880,8 +1081,8 @@
       max-width: 48ch;
       font-size: clamp(0.96rem, 1.25vw, 1.1rem);
       line-height: 1.56;
-      color: #EAEAEE;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      color: #F1F1F5;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92);
       margin-bottom: 30px;
       opacity: 0;
       animation: zoHeroRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
@@ -898,15 +1099,23 @@
     }
 
     @keyframes zoHeroRise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes zoBrushDraw {
-      to { stroke-dashoffset: 0; }
+      to {
+        stroke-dashoffset: 0;
+      }
     }
 
-    /* Barra inferior del slideshow */
+    /* Barra inferior minimalista del carrusel */
     .hero-bottom-bar {
       position: relative;
       z-index: 6;
@@ -928,7 +1137,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-pure);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .hero-dots {
@@ -987,7 +1196,7 @@
       height: 28px;
       padding: 0 12px;
       border-radius: 999px;
-      background: rgba(8, 8, 12, 0.62);
+      background: rgba(8, 8, 12, 0.64);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -1008,7 +1217,7 @@
       outline: none;
     }
 
-    /* BLOQUE DE PORTADA: LAS 5 MÁS VENDIDAS */
+    /* BLOQUE EXCLUSIVO DE PORTADA: LAS "5 MÁS VENDIDAS" */
     .zo-bestsellers-band {
       background: var(--bg-soft);
       padding-block: clamp(56px, 7vw, 94px);
@@ -1338,49 +1547,175 @@
 
     /* ADAPTACIÓN RESPONSIVE (320px a 2560px) */
     @media (max-width: 1240px) {
-      .zo-bs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .zo-bs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 960px) {
-      .zo-nav-capsule { flex-wrap: wrap; border-radius: 24px; padding: 10px 14px; }
-      .zo-nav-pills { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-      .zo-nav-pills::-webkit-scrollbar { display: none; }
-      .zo-hero { padding-top: 138px; }
-      .hero-bottom-bar { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .hero-bottom-right { justify-content: center; }
-      .zo-bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zo-nav-capsule {
+        flex-wrap: wrap;
+        border-radius: 24px;
+        padding: 10px 14px;
+      }
+
+      .zo-nav-pills {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .zo-nav-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .zo-hero {
+        padding-top: 138px;
+      }
+
+      .hero-bottom-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .hero-bottom-right {
+        justify-content: center;
+      }
+
+      .zo-bs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 600px) {
-      .zo-brand-lockup__svg { width: 130px; height: 36px; }
-      .zo-nav-pill { height: 32px; padding: 0 11px; font-size: 0.76rem; }
-      .zo-bag-capsule-btn { height: 38px; padding: 0 13px; font-size: 0.78rem; }
-      .fly-node--hide-sm, .light-rail-inner { display: none; }
-      .hero-headline__sport { font-size: clamp(2.7rem, 11.5vw, 4.1rem); }
-      .hero-headline__script { font-size: clamp(1.75rem, 7.6vw, 2.65rem); }
-      .hero-cta-row { width: 100%; }
-      .hero-cta-row .zo-btn { width: 100%; }
-      .zo-bs-grid { grid-template-columns: minmax(0, 1fr); }
+      .zo-brand-lockup__svg {
+        width: 130px;
+        height: 36px;
+      }
+
+      .zo-nav-pill {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 0.76rem;
+      }
+
+      .zo-bag-capsule-btn {
+        height: 38px;
+        padding: 0 13px;
+        font-size: 0.78rem;
+      }
+
+      .fly-node--hide-sm,
+      .light-rail-inner {
+        display: none;
+      }
+
+      .hero-headline__sport {
+        font-size: clamp(2.7rem, 11.5vw, 4.1rem);
+      }
+
+      .hero-headline__script {
+        font-size: clamp(1.75rem, 7.6vw, 2.65rem);
+      }
+
+      .hero-cta-row {
+        width: 100%;
+      }
+
+      .hero-cta-row .zo-btn {
+        width: 100%;
+      }
+
+      .hero-slide__stage {
+        width: 94vw;
+        height: 56vh;
+      }
+
+      .hero-slide__ground-shadow {
+        width: 78vw;
+        bottom: 16%;
+      }
+
+      .zo-bs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     @media (max-width: 375px) {
-      .zo-header-float { padding-inline: 8px; top: 10px; }
-      .zo-nav-capsule { padding: 8px 10px; gap: 8px; }
-      .zo-brand-lockup__svg { width: 114px; height: 32px; }
-      .zo-bag-capsule-btn { height: 34px; padding: 0 11px; font-size: 0.74rem; }
+      .zo-header-float {
+        padding-inline: 8px;
+        top: 10px;
+      }
+
+      .zo-nav-capsule {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .zo-brand-lockup__svg {
+        width: 114px;
+        height: 32px;
+      }
+
+      .zo-bag-capsule-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.74rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .zo-sneaker-cursor, .fly-streak, .fly-spark { display: none !important; animation: none !important; }
-      .fly-node, .fly-ring, .fly-diamond, .fly-capsule, .fly-chevron, .fly-cross, .light-rail-primary { animation: none !important; transform: none !important; }
-      .hero-eyebrow, .hero-headline__sport, .hero-headline__script, .hero-subtitle, .hero-cta-row { opacity: 1 !important; transform: none !important; animation: none !important; }
-      .hero-brush-svg path { stroke-dashoffset: 0 !important; animation: none !important; }
-      .hero-slide, .hero-slide__img { transition: none !important; transform: none !important; }
-      .hero-dot.is-active .hero-dot__fill { animation: none !important; transform: scaleX(1) !important; }
+      .zo-sneaker-cursor,
+      .fly-streak,
+      .fly-spark {
+        display: none !important;
+        animation: none !important;
+      }
+
+      .fly-node,
+      .fly-ring,
+      .fly-diamond,
+      .fly-capsule,
+      .fly-chevron,
+      .fly-cross,
+      .light-rail-primary {
+        animation: none !important;
+        transform: none !important;
+      }
+
+      .hero-eyebrow,
+      .hero-headline__sport,
+      .hero-headline__script,
+      .hero-subtitle,
+      .hero-cta-row {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .hero-brush-svg path {
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
+      }
+
+      .hero-slide,
+      .hero-slide__stage {
+        transition: none !important;
+        transform: none !important;
+      }
+
+      .hero-dot.is-active .hero-dot__fill {
+        animation: none !important;
+        transform: scaleX(1) !important;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- SPRITE SVG REUTILIZABLE CON EL LOGO DE ZONA OUTLET -->
   <svg class="zo-sprite-defs" aria-hidden="true">
     <defs>
       <symbol id="zo-logo-emblem" viewBox="0 0 100 100">
@@ -1406,6 +1741,7 @@
     </defs>
   </svg>
 
+  <!-- Cursor animado de zapatilla (activo solo en escritorio con puntero fino) -->
   <div id="zo-sneaker-cursor" class="zo-sneaker-cursor" aria-hidden="true">
     <span class="zo-sneaker-cursor__halo"></span>
     <span class="zo-sneaker-cursor__tip"></span>
@@ -1418,6 +1754,7 @@
     </svg>
   </div>
 
+  <!-- NAVBAR FLOTANTE TIPO CÁPSULA / GLASS -->
   <header id="zo-header-float" class="zo-header-float">
     <div class="zo-nav-capsule">
       <a href="#/" id="nav-home-logo" class="zo-brand-lockup" data-nav-view="portada" aria-label="Zona Outlet — Volver a portada">
@@ -1450,28 +1787,79 @@
   </header>
 
   <main id="zo-main">
+    <!-- VISTA PRINCIPAL DE PORTADA (Fondo rotativo con 4 pares del catálogo + 5 más vendidas) -->
     <div id="vista-portada" data-view-panel="portada">
       <section id="hero" class="zo-hero" aria-label="Portada Zona Outlet">
-        <!-- Hero reutilizando 4 productos del catálogo en ./assets/ con escenas CSS (sin loading="lazy") -->
+        <!-- Carrusel del Hero reutilizando 4 productos de ./assets/ con escenas CSS (SIN loading="lazy") -->
         <div id="hero-slideshow" class="hero-slideshow" aria-hidden="true">
           <div class="hero-slide is-active" data-slide-index="0" data-scene="roca">
-            <img class="hero-slide__img" data-hero-img="penguin-grou-off-white-navy.webp" src="./assets/penguin-grou-off-white-navy.webp" alt="">
+            <div class="hero-slide__backdrop"></div>
+            <div class="hero-slide__texture"></div>
+            <div class="hero-slide__stage">
+              <div class="hero-slide__plinth"></div>
+              <div class="hero-slide__ground-shadow"></div>
+              <img
+                class="hero-slide__img"
+                src="./assets/penguin-grou-off-white-navy.webp"
+                data-hero-img="penguin-grou-off-white-navy.webp"
+                alt=""
+              >
+            </div>
             <div class="hero-slide__overlay"></div>
           </div>
+
           <div class="hero-slide" data-slide-index="1" data-scene="tierra">
-            <img class="hero-slide__img" data-hero-img="penguin-tower-brown-khaki.webp" src="./assets/penguin-tower-brown-khaki.webp" alt="">
+            <div class="hero-slide__backdrop"></div>
+            <div class="hero-slide__texture"></div>
+            <div class="hero-slide__stage">
+              <div class="hero-slide__plinth"></div>
+              <div class="hero-slide__ground-shadow"></div>
+              <img
+                class="hero-slide__img"
+                src="./assets/penguin-tower-brown-khaki.webp"
+                data-hero-img="penguin-tower-brown-khaki.webp"
+                alt=""
+              >
+            </div>
             <div class="hero-slide__overlay"></div>
           </div>
+
           <div class="hero-slide" data-slide-index="2" data-scene="asfalto">
-            <img class="hero-slide__img" data-hero-img="penguin-crown-navy-orange.webp" src="./assets/penguin-crown-navy-orange.webp" alt="">
+            <div class="hero-slide__backdrop"></div>
+            <div class="hero-slide__texture"></div>
+            <div class="hero-slide__stage">
+              <div class="hero-slide__plinth"></div>
+              <div class="hero-slide__ground-shadow"></div>
+              <img
+                class="hero-slide__img"
+                src="./assets/penguin-crown-navy-orange.webp"
+                data-hero-img="penguin-crown-navy-orange.webp"
+                alt=""
+              >
+            </div>
             <div class="hero-slide__overlay"></div>
           </div>
+
           <div class="hero-slide" data-slide-index="3" data-scene="concreto">
-            <img class="hero-slide__img" data-hero-img="penguin-glasgow-black-grey.webp" src="./assets/penguin-glasgow-black-grey.webp" alt="">
+            <div class="hero-slide__backdrop"></div>
+            <div class="hero-slide__texture"></div>
+            <div class="hero-slide__stage">
+              <div class="hero-slide__plinth"></div>
+              <div class="hero-slide__ground-shadow"></div>
+              <img
+                class="hero-slide__img"
+                src="./assets/penguin-glasgow-black-grey.webp"
+                data-hero-img="penguin-glasgow-black-grey.webp"
+                alt=""
+              >
+            </div>
             <div class="hero-slide__overlay"></div>
           </div>
         </div>
 
+        <div class="hero-illumination-scrim" aria-hidden="true"></div>
+
+        <!-- Iluminación lateral: tubos verticales + haces volumétricos + prismas diagonales -->
         <div class="hero-lateral-lights" aria-hidden="true">
           <span class="light-rail-primary light-rail-primary--left"></span>
           <span class="light-rail-primary light-rail-primary--right"></span>
@@ -1485,8 +1873,10 @@
           <span class="light-prism-blade light-prism-blade--br"></span>
         </div>
 
+        <!-- Objetos pequeños flotando con parallax -->
         <div id="hero-flying-field" class="hero-flying-field" aria-hidden="true"></div>
 
+        <!-- Bloque central limpio -->
         <div class="hero-center-block">
           <p class="hero-eyebrow">
             <span class="hero-eyebrow__dot" aria-hidden="true"></span>
@@ -1520,7 +1910,7 @@
         </div>
 
         <div class="hero-bottom-bar">
-          <span id="hero-slide-caption" class="hero-slide-caption">01 / 04 — Roca · Original Penguin Grou</span>
+          <span id="hero-slide-caption" class="hero-slide-caption">01 / 04 — Escena Roca · Penguin Grou Off-White Navy</span>
           <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Cambiar escena de portada"></div>
           <div class="hero-bottom-right">
             <button
@@ -1536,6 +1926,7 @@
         </div>
       </section>
 
+      <!-- BLOQUE DE PORTADA: LAS 5 MÁS VENDIDAS -->
       <section id="mas-vendidas" class="zo-bestsellers-band" aria-label="Las 5 zapatillas más vendidas">
         <div class="zo-wrap">
           <div class="zo-bs-header">
@@ -1565,6 +1956,7 @@
       </section>
     </div>
 
+    <!-- CONTENEDORES DE VISTAS PARA LA MITAD 2 -->
     <section id="catalogo" class="zo-section" data-view-panel="catalogo" hidden aria-label="Catálogo completo Zona Outlet"></section>
 
     <section id="detalle-producto" class="zo-section" data-view-panel="producto" hidden aria-label="Especificaciones del modelo seleccionado"></section>
@@ -1600,3 +1992,683 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      /**
+       * NÚCLEO PARTE 1:
+       * - Rutas directas "./assets/" + item.img (sin /productos/)
+       * - Hero con 4 productos del catálogo + escenas CSS (roca, tierra, asfalto, concreto) sin loading="lazy"
+       * - Manejador onerror con fallback limpio
+       * - Cargador asíncrono de ./data/catalogo.json con fallback al array de 20 productos de la Parte 2
+       */
+      const LOGO_CUSTOM_PATH = './assets/logo-zona-outlet.png';
+
+      /* Respaldos fotográficos limpios si un archivo local ./assets/<img.webp> aún no está disponible */
+      const FALLBACK_PHOTOS_POOL = [
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1000&q=82',
+        'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=1000&q=82'
+      ];
+
+      const HERO_FALLBACK_BY_FILE = {
+        'penguin-grou-off-white-navy.webp': 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1400&q=84',
+        'penguin-tower-brown-khaki.webp': 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=84',
+        'penguin-crown-navy-orange.webp': 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1400&q=84',
+        'penguin-glasgow-black-grey.webp': 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1400&q=84'
+      };
+
+      /* Normaliza cualquier nombre de archivo para que siempre sea solo el archivo dentro de "./assets/" */
+      function normalizeImgFilename(rawImg, fallbackSlug = '') {
+        const str = String(rawImg || '').trim();
+        if (!str) {
+          return fallbackSlug ? `${fallbackSlug}.webp` : 'penguin-grou-off-white-navy.webp';
+        }
+        const fileOnly = str.split('/').pop();
+        return /\.(webp|png|jpe?g|avif)$/i.test(fileOnly) ? fileOnly : `${fileOnly}.webp`;
+      }
+
+      function pickFallbackUrl(imgFile) {
+        if (HERO_FALLBACK_BY_FILE[imgFile]) return HERO_FALLBACK_BY_FILE[imgFile];
+        let hash = 0;
+        const key = String(imgFile || '');
+        for (let i = 0; i < key.length; i++) {
+          hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+        }
+        return FALLBACK_PHOTOS_POOL[Math.abs(hash) % FALLBACK_PHOTOS_POOL.length];
+      }
+
+      function detectAssetTransparency(imgEl, containerEl) {
+        if (!containerEl) return;
+        if (imgEl.dataset.fallbackApplied === '1') {
+          containerEl.classList.remove('is-transparent-asset');
+          return;
+        }
+        try {
+          const c = document.createElement('canvas');
+          c.width = 12;
+          c.height = 12;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, 12, 12);
+          const alpha = ctx.getImageData(1, 1, 1, 1).data[3];
+          containerEl.classList.toggle('is-transparent-asset', alpha < 220);
+        } catch {
+          containerEl.classList.remove('is-transparent-asset');
+        }
+      }
+
+      /* Manejador onerror limpio reutilizable en Hero, Top 5, Catálogo, Ficha y Carrito */
+      function bindAssetErrorFallback(imgEl, imgFile, options = {}) {
+        if (!imgEl) return;
+        const cleanFile = normalizeImgFilename(imgFile);
+        const fallbackUrl = pickFallbackUrl(cleanFile);
+
+        imgEl.onload = () => {
+          if (options.maskEl) detectAssetTransparency(imgEl, options.maskEl);
+        };
+
+        imgEl.onerror = () => {
+          if (imgEl.dataset.fallbackApplied !== '1') {
+            imgEl.dataset.fallbackApplied = '1';
+            imgEl.classList.add('is-fallback-photo');
+            if (options.maskEl) options.maskEl.classList.remove('is-transparent-asset');
+            imgEl.src = fallbackUrl;
+          } else {
+            imgEl.onerror = null;
+            imgEl.classList.add('is-photo-offline');
+          }
+        };
+      }
+
+      /* Carga siempre "./assets/" + item.img con fallback onerror limpio */
+      function attachSmartImage(imgEl, itemOrImg, options = {}) {
+        if (!imgEl) return;
+        const rawImg = typeof itemOrImg === 'object' && itemOrImg !== null
+          ? (itemOrImg.img || `${itemOrImg.id || itemOrImg.slug || ''}.webp`)
+          : itemOrImg;
+        const cleanFile = normalizeImgFilename(rawImg);
+
+        delete imgEl.dataset.fallbackApplied;
+        imgEl.classList.remove('is-photo-offline', 'is-fallback-photo');
+        bindAssetErrorFallback(imgEl, cleanFile, options);
+        imgEl.src = './assets/' + cleanFile;
+      }
+
+      /* Fetch anticipado de ./data/catalogo.json con fallback limpio al array de 20 productos de la Parte 2 */
+      const catalogJsonPromise = fetch('./data/catalogo.json', { cache: 'no-cache' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((payload) => {
+          const list = Array.isArray(payload)
+            ? payload
+            : (Array.isArray(payload?.productos) ? payload.productos : (Array.isArray(payload?.items) ? payload.items : null));
+          if (!list || list.length === 0) throw new Error('Catálogo JSON vacío');
+          return list;
+        })
+        .catch(() => null);
+
+      async function loadCatalogWithFallback(fallbackArray20 = []) {
+        const remoteList = await catalogJsonPromise;
+        return Array.isArray(remoteList) && remoteList.length > 0 ? remoteList : fallbackArray20;
+      }
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+      let prefersReducedMotion = reducedMotionQuery.matches;
+
+      function initCustomLogoFallback() {
+        const probe = new Image();
+        probe.onload = () => {
+          document.querySelectorAll('.js-custom-logo-img').forEach((img) => {
+            img.src = LOGO_CUSTOM_PATH;
+            img.hidden = false;
+          });
+          document.querySelectorAll('.js-custom-logo-svg').forEach((svg) => {
+            svg.style.display = 'none';
+          });
+          const fav = document.getElementById('zo-favicon');
+          if (fav) {
+            fav.type = 'image/png';
+            fav.href = LOGO_CUSTOM_PATH;
+          }
+        };
+        probe.onerror = () => {};
+        probe.src = LOGO_CUSTOM_PATH;
+      }
+
+      /* 4 Slides del Hero reutilizando 4 productos del catálogo con data-scene */
+      const HERO_SLIDES = [
+        {
+          img: 'penguin-grou-off-white-navy.webp',
+          scene: 'roca',
+          glow: '#E11D2A',
+          caption: '01 / 04 — Escena Roca · Penguin Grou Off-White Navy'
+        },
+        {
+          img: 'penguin-tower-brown-khaki.webp',
+          scene: 'tierra',
+          glow: '#DC2626',
+          caption: '02 / 04 — Escena Tierra · Penguin Tower Brown Khaki'
+        },
+        {
+          img: 'penguin-crown-navy-orange.webp',
+          scene: 'asfalto',
+          glow: '#F43F5E',
+          caption: '03 / 04 — Escena Asfalto · Penguin Crown Navy Orange'
+        },
+        {
+          img: 'penguin-glasgow-black-grey.webp',
+          scene: 'concreto',
+          glow: '#E11D2A',
+          caption: '04 / 04 — Escena Concreto · Penguin Glasgow Black Grey'
+        }
+      ];
+
+      function mountFlyingObjects() {
+        const fieldEl = document.getElementById('hero-flying-field');
+        if (!fieldEl) return;
+
+        const items = [
+          { raw: '<span class="fly-streak" style="top:17%;left:4%;--w:200px;--ang:-18deg;--dur:4.9s;--del:0.1s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:29%;right:5%;--w:220px;--ang:18deg;--dur:5.4s;--del:1.1s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:46%;left:3%;--w:170px;--ang:-21deg;--dur:4.6s;--del:2.2s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:52%;right:4%;--w:185px;--ang:20deg;--dur:5.1s;--del:2.9s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:66%;left:6%;--w:240px;--ang:-14deg;--dur:5.8s;--del:1.6s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:72%;right:6%;--w:215px;--ang:15deg;--dur:5.3s;--del:3.6s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:24%;left:18%;--w:130px;--ang:-24deg;--dur:4.4s;--del:3.1s;"></span>' },
+          { raw: '<span class="fly-streak" style="top:78%;right:18%;--w:145px;--ang:22deg;--dur:4.7s;--del:0.7s;"></span>' },
+
+          { top: '16%', left: '13%', d: 1.4, html: '<span class="fly-spark" style="--sz:5px;--dur:4.6s;--del:0.1s;"></span>' },
+          { top: '24%', left: '23%', d: -1.0, html: '<span class="fly-spark fly-spark--accent" style="--sz:6px;--dur:5.1s;--del:0.9s;"></span>' },
+          { top: '34%', left: '8%', d: 1.6, html: '<span class="fly-spark fly-spark--accent" style="--sz:4px;--dur:4.4s;--del:1.8s;"></span>' },
+          { top: '43%', left: '17%', d: -1.2, html: '<span class="fly-spark" style="--sz:5px;--dur:5.5s;--del:0.5s;"></span>' },
+          { top: '55%', left: '11%', d: 1.1, html: '<span class="fly-spark fly-spark--accent" style="--sz:6px;--dur:4.8s;--del:2.4s;"></span>' },
+          { top: '64%', left: '22%', d: -0.9, html: '<span class="fly-spark" style="--sz:4px;--dur:5.9s;--del:1.3s;"></span>' },
+          { top: '75%', left: '14%', d: 1.3, html: '<span class="fly-spark fly-spark--accent" style="--sz:5px;--dur:5.0s;--del:2.9s;"></span>' },
+          { top: '81%', left: '28%', d: -0.8, html: '<span class="fly-spark" style="--sz:4px;--dur:4.7s;--del:1.9s;"></span>' },
+          { top: '28%', left: '32%', d: 0.7, html: '<span class="fly-spark fly-spark--accent" style="--sz:4px;--dur:4.3s;--del:3.3s;"></span>' },
+          { top: '69%', left: '34%', d: -0.7, html: '<span class="fly-spark" style="--sz:5px;--dur:5.2s;--del:0.4s;"></span>' },
+
+          { top: '18%', left: '85%', d: -1.4, html: '<span class="fly-spark fly-spark--accent" style="--sz:6px;--dur:4.9s;--del:0.3s;"></span>' },
+          { top: '27%', left: '75%', d: 1.0, html: '<span class="fly-spark" style="--sz:5px;--dur:4.7s;--del:1.5s;"></span>' },
+          { top: '37%', left: '91%', d: -1.5, html: '<span class="fly-spark" style="--sz:5px;--dur:5.4s;--del:2.1s;"></span>' },
+          { top: '48%', left: '81%', d: 1.2, html: '<span class="fly-spark fly-spark--accent" style="--sz:6px;--dur:4.5s;--del:0.8s;"></span>' },
+          { top: '58%', left: '89%', d: -1.1, html: '<span class="fly-spark" style="--sz:4px;--dur:5.3s;--del:2.7s;"></span>' },
+          { top: '67%', left: '77%', d: 0.9, html: '<span class="fly-spark fly-spark--accent" style="--sz:5px;--dur:5.7s;--del:1.2s;"></span>' },
+          { top: '76%', left: '86%', d: -1.3, html: '<span class="fly-spark" style="--sz:5px;--dur:4.8s;--del:3.1s;"></span>' },
+          { top: '82%', left: '70%', d: 0.8, html: '<span class="fly-spark fly-spark--accent" style="--sz:4px;--dur:5.1s;--del:1.7s;"></span>' },
+          { top: '31%', left: '67%', d: -0.7, html: '<span class="fly-spark" style="--sz:4px;--dur:4.4s;--del:2.5s;"></span>' },
+          { top: '71%', left: '64%', d: 0.7, html: '<span class="fly-spark fly-spark--accent" style="--sz:5px;--dur:5.6s;--del:0.6s;"></span>' },
+
+          { top: '21%', left: '8%', d: 1.35, hideSm: true, html: '<span class="fly-ring" style="--sz:38px;--dur:7.2s;"></span>' },
+          { top: '62%', left: '84%', d: -1.3, hideSm: true, html: '<span class="fly-ring" style="--sz:32px;--dur:6.6s;--del:1.3s;"></span>' },
+          { top: '25%', left: '87%', d: -1.1, html: '<span class="fly-chevron" style="--del:0.3s;"><b>/</b>/<b>/</b></span>' },
+          { top: '68%', left: '9%', d: 1.1, html: '<span class="fly-chevron" style="--del:1.9s;">/<b>/</b>/</span>' },
+          { top: '38%', left: '14%', d: -1.4, hideSm: true, html: '<span class="fly-diamond" style="--sz:12px;--dur:5.6s;"></span>' },
+          { top: '44%', left: '86%', d: 1.4, hideSm: true, html: '<span class="fly-diamond" style="--sz:14px;--dur:6.2s;--del:1.1s;"></span>' },
+          { top: '77%', left: '41%', d: 0.9, hideSm: true, html: '<span class="fly-capsule" style="--dur:6.0s;--del:0.7s;"></span>' },
+          { top: '19%', left: '58%', d: -0.9, hideSm: true, html: '<span class="fly-capsule" style="--dur:6.8s;--del:1.8s;"></span>' },
+          {
+            top: '22%',
+            left: '68%',
+            d: -0.95,
+            hideSm: true,
+            html: '<svg class="fly-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4V20M4 12H20" stroke-linecap="round"/></svg>'
+          },
+          {
+            top: '74%',
+            left: '26%',
+            d: 1.05,
+            hideSm: true,
+            html: '<svg class="fly-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4V20M4 12H20" stroke-linecap="round"/></svg>'
+          }
+        ];
+
+        fieldEl.innerHTML = items.map((it) => {
+          if (it.raw) return it.raw;
+          return `<div class="fly-node ${it.hideSm ? 'fly-node--hide-sm' : ''}" style="top:${it.top};left:${it.left};--d:${it.d};">${it.html}</div>`;
+        }).join('');
+      }
+
+      /* ESTADO COMPARTIDO Y CARRUSEL DEL HERO */
+      const SLIDE_INTERVAL_MS = 5200;
+      const rootStyle = document.documentElement.style;
+      const headerFloatEl = document.getElementById('zo-header-float');
+      const heroEl = document.getElementById('hero');
+      const slideshowEl = document.getElementById('hero-slideshow');
+      const dotsWrapEl = document.getElementById('hero-dots');
+      const slideCaptionEl = document.getElementById('hero-slide-caption');
+      const autoplayBtnEl = document.getElementById('hero-autoplay-btn');
+      const bestsellersGridEl = document.getElementById('bestsellers-grid');
+      const portadaPanelEl = document.getElementById('vista-portada');
+      const catalogoPanelEl = document.getElementById('catalogo');
+      const recomendadorPanelEl = document.getElementById('recomendador');
+      const drawerEl = document.getElementById('drawer');
+      const drawerToggleEl = document.getElementById('drawer-toggle-btn');
+      const drawerCountEl = document.getElementById('drawer-count');
+
+      const state = {
+        currentView: 'portada',
+        activeSlide: 0,
+        isPaused: false,
+        activeProductId: 'penguin-grou-off-white-navy',
+        reservations: []
+      };
+
+      const parallax = {
+        x: 0,
+        y: 0,
+        targetX: 0,
+        targetY: 0
+      };
+
+      let slideTimerId = null;
+
+      window.addEventListener('scroll', () => {
+        if (headerFloatEl) {
+          headerFloatEl.classList.toggle('is-scrolled', window.scrollY > 24);
+        }
+      }, { passive: true });
+
+      function mountHeroSlideshow() {
+        rootStyle.setProperty('--slide-ms', `${SLIDE_INTERVAL_MS}ms`);
+
+        /* Conectar fallback onerror limpio en las 4 imágenes del Hero (sin loading="lazy") */
+        slideshowEl.querySelectorAll('[data-hero-img]').forEach((img) => {
+          const imgFile = img.getAttribute('data-hero-img');
+          bindAssetErrorFallback(img, imgFile);
+          if (img.complete && img.naturalWidth === 0) {
+            img.onerror?.();
+          }
+        });
+
+        dotsWrapEl.innerHTML = HERO_SLIDES.map((s, idx) => `
+          <button
+            type="button"
+            role="tab"
+            id="hero-bg-tab-${idx + 1}"
+            aria-selected="${idx === 0}"
+            aria-label="Cambiar a escena ${s.scene} (${idx + 1} de ${HERO_SLIDES.length})"
+            class="hero-dot ${idx === 0 ? 'is-active' : ''}"
+            data-dot-index="${idx}"
+          >
+            <span class="hero-dot__track"><span class="hero-dot__fill"></span></span>
+          </button>
+        `).join('');
+
+        dotsWrapEl.querySelectorAll('.hero-dot').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goToSlide(Number(btn.dataset.dotIndex), true);
+          });
+        });
+
+        rootStyle.setProperty('--hero-glow', HERO_SLIDES[0].glow);
+        startSlideTimer();
+      }
+
+      function goToSlide(nextIdx, manual = false) {
+        const total = HERO_SLIDES.length;
+        const target = ((nextIdx % total) + total) % total;
+        state.activeSlide = target;
+
+        slideshowEl.querySelectorAll('.hero-slide').forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === target);
+        });
+
+        dotsWrapEl.querySelectorAll('.hero-dot').forEach((dot, idx) => {
+          const isCurrent = idx === target;
+          dot.classList.remove('is-active');
+          dot.setAttribute('aria-selected', String(isCurrent));
+          if (isCurrent) {
+            void dot.offsetWidth;
+            dot.classList.add('is-active');
+          }
+        });
+
+        const slideData = HERO_SLIDES[target];
+        rootStyle.setProperty('--hero-glow', slideData.glow);
+        if (slideCaptionEl) slideCaptionEl.textContent = slideData.caption;
+
+        if (manual && !state.isPaused) {
+          startSlideTimer();
+        }
+      }
+
+      function startSlideTimer() {
+        if (slideTimerId) clearInterval(slideTimerId);
+        if (prefersReducedMotion || state.isPaused) return;
+        slideTimerId = setInterval(() => {
+          if (!document.hidden && !state.isPaused && state.currentView === 'portada') {
+            goToSlide(state.activeSlide + 1, false);
+          }
+        }, SLIDE_INTERVAL_MS);
+      }
+
+      autoplayBtnEl.addEventListener('click', () => {
+        state.isPaused = !state.isPaused;
+        autoplayBtnEl.setAttribute('aria-pressed', String(state.isPaused));
+        autoplayBtnEl.textContent = state.isPaused ? 'Reanudar' : 'Pausar';
+        dotsWrapEl.classList.toggle('is-paused', state.isPaused);
+        if (state.isPaused) {
+          if (slideTimerId) clearInterval(slideTimerId);
+          slideTimerId = null;
+        } else {
+          goToSlide(state.activeSlide, false);
+          startSlideTimer();
+        }
+      });
+
+      /* RENDERIZADO DE "LAS 5 MÁS VENDIDAS" (Con "./assets/" + item.img, loading="lazy" y onerror) */
+      function renderTop5Bestsellers(productsList = []) {
+        if (!bestsellersGridEl || !Array.isArray(productsList) || productsList.length === 0) return;
+
+        const top5 = productsList.slice(0, 5);
+        bestsellersGridEl.innerHTML = top5.map((item, idx) => {
+          const sizes = Array.isArray(item.sizes) && item.sizes.length ? item.sizes : [39, 40, 41, 42, 43];
+          const defaultSz = sizes[Math.floor(sizes.length / 2)];
+          const safeNameAttr = `bs_size_${String(item.id).replace(/-/g, '_')}`;
+          const imgPath = './assets/' + item.img;
+
+          return `
+            <article class="zo-bs-card" data-top-id="${item.id}">
+              <div
+                class="zo-bs-card__stage"
+                role="button"
+                tabindex="0"
+                data-open-detail="${item.id}"
+                aria-label="Abrir ficha de ${item.name}"
+              >
+                <span class="zo-bs-card__rank">TOP #${idx + 1}</span>
+                <img
+                  class="zo-bs-card__img"
+                  src="${imgPath}"
+                  data-bs-img="${item.img}"
+                  alt="${item.name}"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="zo-bs-card__body" data-open-detail="${item.id}">
+                <span class="zo-bs-card__brand">${item.brand}</span>
+                <h3 class="zo-bs-card__title">${item.name}</h3>
+                <div class="zo-bs-card__price-row">
+                  <strong class="zo-bs-card__now">S/ ${item.price}</strong>
+                  <span class="zo-bs-card__old">S/ ${item.oldPrice}</span>
+                </div>
+              </div>
+
+              <div class="zo-bs-card__foot">
+                <label for="bs-size-${item.id}" class="sr-only">Seleccionar talla EUR para ${item.name}</label>
+                <select id="bs-size-${item.id}" name="${safeNameAttr}" class="zo-bs-size">
+                  ${sizes.map((sz) => `<option value="${sz}" ${sz === defaultSz ? 'selected' : ''}>EUR ${sz}</option>`).join('')}
+                </select>
+                <button type="button" class="zo-bs-add" data-top-add="${item.id}">+ Pedido</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        bestsellersGridEl.querySelectorAll('[data-bs-img]').forEach((img) => {
+          bindAssetErrorFallback(img, img.getAttribute('data-bs-img'));
+          if (img.complete && img.naturalWidth === 0) {
+            img.onerror?.();
+          }
+        });
+
+        bestsellersGridEl.querySelectorAll('[data-open-detail]').forEach((el) => {
+          const id = el.dataset.openDetail;
+          const openFn = () => openProductDetail(id);
+          el.addEventListener('click', openFn);
+          if (el.hasAttribute('tabindex')) {
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openFn();
+              }
+            });
+          }
+        });
+
+        bestsellersGridEl.querySelectorAll('[data-top-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = top5.find((m) => m.id === btn.dataset.topAdd);
+            if (!item) return;
+            const selectEl = document.getElementById(`bs-size-${item.id}`);
+            const chosenSize = Number(selectEl?.value) || 41;
+
+            state.reservations.push({
+              id: item.id,
+              img: item.img,
+              assetSlug: item.id,
+              name: item.name,
+              brand: item.brand,
+              price: item.price,
+              size: chosenSize,
+              qty: 1
+            });
+
+            const totalQty = state.reservations.reduce((acc, r) => acc + (Number(r.qty) || 1), 0);
+            drawerCountEl.textContent = String(totalQty);
+            window.dispatchEvent(new CustomEvent('zo:reserve', {
+              detail: { item, size: chosenSize, reservations: state.reservations }
+            }));
+            toggleDrawer(true);
+          });
+        });
+      }
+
+      /* PARALLAX DE MICRO-OBJETOS Y CURSOR ANIMADO DE ZAPATILLA */
+      heroEl.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion || e.pointerType !== 'mouse') return;
+        const rect = heroEl.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        parallax.targetX = nx * 24;
+        parallax.targetY = ny * 18;
+      }, { passive: true });
+
+      heroEl.addEventListener('pointerleave', () => {
+        parallax.targetX = 0;
+        parallax.targetY = 0;
+      });
+
+      const cursorEl = document.getElementById('zo-sneaker-cursor');
+      const cursorSvgEl = document.getElementById('zo-sneaker-cursor-svg');
+      const INTERACTIVE_NODES = 'a, button, select, summary, label, input[type="range"], [role="button"], [role="tab"]';
+
+      const cursor = {
+        active: false,
+        x: -100,
+        y: -100,
+        followX: -100,
+        followY: -100,
+        vx: 0,
+        vy: 0,
+        angle: -15,
+        scale: 1,
+        hovering: false,
+        pressing: false
+      };
+
+      function syncMotionCapabilities() {
+        prefersReducedMotion = reducedMotionQuery.matches;
+        cursor.active = finePointerQuery.matches && !prefersReducedMotion;
+        if (!cursor.active) {
+          document.documentElement.classList.remove('has-zo-cursor');
+          cursorEl.classList.remove('is-visible', 'is-hover');
+        }
+        if (prefersReducedMotion) {
+          if (slideTimerId) clearInterval(slideTimerId);
+          slideTimerId = null;
+          rootStyle.setProperty('--par-x', '0px');
+          rootStyle.setProperty('--par-y', '0px');
+        } else if (!slideTimerId && !state.isPaused) {
+          startSlideTimer();
+        }
+      }
+
+      reducedMotionQuery.addEventListener?.('change', syncMotionCapabilities);
+      finePointerQuery.addEventListener?.('change', syncMotionCapabilities);
+
+      window.addEventListener('pointermove', (e) => {
+        if (!cursor.active || e.pointerType !== 'mouse') {
+          if (e.pointerType === 'touch') {
+            document.documentElement.classList.remove('has-zo-cursor');
+            cursorEl.classList.remove('is-visible');
+          }
+          return;
+        }
+
+        if (!document.documentElement.classList.contains('has-zo-cursor')) {
+          document.documentElement.classList.add('has-zo-cursor');
+          cursor.followX = e.clientX;
+          cursor.followY = e.clientY;
+        }
+
+        cursorEl.classList.add('is-visible');
+        cursor.vx = e.clientX - cursor.x;
+        cursor.vy = e.clientY - cursor.y;
+        cursor.x = e.clientX;
+        cursor.y = e.clientY;
+
+        const isOver = Boolean(e.target?.closest?.(INTERACTIVE_NODES));
+        if (isOver !== cursor.hovering) {
+          cursor.hovering = isOver;
+          cursorEl.classList.toggle('is-hover', isOver);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (cursor.active && e.pointerType === 'mouse') cursor.pressing = true;
+      });
+
+      window.addEventListener('pointerup', () => {
+        cursor.pressing = false;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursorEl.classList.remove('is-visible');
+      });
+
+      function tickFrame() {
+        if (!prefersReducedMotion) {
+          parallax.x += (parallax.targetX - parallax.x) * 0.08;
+          parallax.y += (parallax.targetY - parallax.y) * 0.08;
+          rootStyle.setProperty('--par-x', `${parallax.x.toFixed(2)}px`);
+          rootStyle.setProperty('--par-y', `${parallax.y.toFixed(2)}px`);
+        }
+
+        if (cursor.active && cursorEl.classList.contains('is-visible')) {
+          cursor.followX += (cursor.x - cursor.followX) * 0.44;
+          cursor.followY += (cursor.y - cursor.followY) * 0.44;
+
+          const baseAngle = cursor.hovering ? -24 : -15;
+          const speedAngle = Math.max(-22, Math.min(22, cursor.vx * 0.52 + cursor.vy * 0.16));
+          cursor.vx *= 0.82;
+          cursor.vy *= 0.82;
+
+          cursor.angle += ((baseAngle + speedAngle) - cursor.angle) * 0.24;
+          const targetScale = cursor.pressing ? 0.88 : (cursor.hovering ? 1.22 : 1.0);
+          cursor.scale += (targetScale - cursor.scale) * 0.25;
+
+          cursorEl.style.transform = `translate3d(${cursor.x.toFixed(1)}px, ${cursor.y.toFixed(1)}px, 0)`;
+          const dx = (cursor.followX - cursor.x).toFixed(1);
+          const dy = (cursor.followY - cursor.y).toFixed(1);
+          cursorSvgEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${cursor.angle.toFixed(1)}deg) scale(${cursor.scale.toFixed(3)})`;
+        }
+
+        requestAnimationFrame(tickFrame);
+      }
+
+      /* NAVEGACIÓN BASE Y CONTROL DEL DRAWER */
+      function navigateView(viewName, options = {}) {
+        const isRec = viewName === 'recomendador';
+        const nextView = (viewName === 'catalogo' || isRec) ? 'catalogo' : 'portada';
+        state.currentView = nextView;
+
+        if (nextView === 'catalogo') {
+          portadaPanelEl.hidden = true;
+          catalogoPanelEl.hidden = false;
+          if (recomendadorPanelEl && recomendadorPanelEl.children.length > 0) {
+            recomendadorPanelEl.hidden = false;
+          }
+        } else {
+          catalogoPanelEl.hidden = true;
+          if (recomendadorPanelEl) recomendadorPanelEl.hidden = true;
+          portadaPanelEl.hidden = false;
+        }
+
+        document.querySelectorAll('.zo-nav-pills .zo-nav-pill').forEach((pill) => {
+          const v = pill.getAttribute('data-nav-view');
+          const s = pill.getAttribute('data-nav-scroll');
+          const active = isRec ? s === 'recomendador' : v === nextView;
+          pill.classList.toggle('is-active', active);
+        });
+
+        if (options.pushUrl !== false) {
+          try {
+            const hashTarget = isRec ? '#/recomendador' : (nextView === 'catalogo' ? '#/catalogo' : '#/');
+            history.pushState({ view: viewName }, '', hashTarget);
+          } catch {}
+        }
+
+        window.dispatchEvent(new CustomEvent('zo:viewchange', {
+          detail: { view: nextView, scrollToRecommender: isRec }
+        }));
+
+        if (isRec && recomendadorPanelEl && !recomendadorPanelEl.hidden) {
+          requestAnimationFrame(() => {
+            recomendadorPanelEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          });
+        } else if (options.scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      function toggleDrawer(forceOpen) {
+        const isOpen = drawerEl.getAttribute('aria-hidden') === 'false';
+        const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
+        drawerEl.setAttribute('aria-hidden', String(!nextOpen));
+        drawerToggleEl.setAttribute('aria-expanded', String(nextOpen));
+        window.dispatchEvent(new CustomEvent('zo:drawer', { detail: { open: nextOpen } }));
+      }
+
+      function openProductDetail(productId) {
+        state.activeProductId = productId;
+        window.dispatchEvent(new CustomEvent('zo:opendetail', { detail: { productId } }));
+      }
+
+      drawerToggleEl.addEventListener('click', () => toggleDrawer());
+
+      /* Inicialización Parte 1 */
+      initCustomLogoFallback();
+      mountFlyingObjects();
+      mountHeroSlideshow();
+      syncMotionCapabilities();
+      requestAnimationFrame(tickFrame);
+
+      /* Contrato expuesto para la Parte 2 */
+      window.ZonaOutlet = {
+        logoCustomPath: LOGO_CUSTOM_PATH,
+        heroSlides: HERO_SLIDES,
+        state,
+        normalizeImgFilename,
+        bindAssetErrorFallback,
+        attachSmartImage,
+        loadCatalogWithFallback,
+        renderTop5Bestsellers,
+        navigateView,
+        toggleDrawer,
+        openProductDetail
+      };
+    })();
+  </script>
+
+<!-- ==================== FIN MITAD 1 — PEGAR MITAD 2 JUSTO DEBAJO ==================== -->
