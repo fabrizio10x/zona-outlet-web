@@ -458,11 +458,10 @@
     }
 
     /* ==========================================================================
-       HERO ESCENOGRÁFICO ZONA OUTLET (4 PRODUCTOS DEL CATÁLOGO + ESCENAS CSS)
-       - Capas radiales/lineales en negro profundo + rojo outlet (#E11D2A) difuminado
-       - Textura sutil específica por data-scene: roca | tierra | asfalto | concreto
-       - Sombra de apoyo bajo la suela para posar la zapatilla en el escenario
-       - Viñeta perimetral y overlay oscuro para lectura nítida del texto
+       HERO DE 3 SLIDES CON PRESENCIA VISUAL DOMINANTE (hero1.webp, hero2.webp, hero3.webp)
+       - Encuadre amplio a pantalla completa para que la zapatilla luzca grande y protagónica
+       - Capas difuminadas en negro profundo (#050507) + rojo Zona Outlet (#E11D2A)
+       - Viñeta perimetral + overlay oscuro calibrado para lectura nítida de textos y CTAs
        ========================================================================== */
     .zo-hero {
       position: relative;
@@ -488,9 +487,6 @@
       inset: 0;
       opacity: 0;
       visibility: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
       transition:
         opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -504,180 +500,110 @@
       z-index: 2;
     }
 
-    /* Capa 1: Atmósfera escenográfica difuminada (Negro profundo + Rojo Zona Outlet) */
+    /* Capa 1: Base atmosférica difuminada en negro profundo y rojo Zona Outlet */
     .hero-slide__backdrop {
       position: absolute;
-      inset: -6%;
+      inset: -8%;
       z-index: 1;
-      filter: blur(22px);
-      transform: scale(1.06);
       pointer-events: none;
+      filter: blur(26px);
+      background:
+        radial-gradient(54% 50% at 50% 50%, rgba(225, 29, 42, 0.36) 0%, rgba(130, 14, 24, 0.16) 48%, transparent 78%),
+        radial-gradient(44% 42% at 22% 58%, rgba(225, 29, 42, 0.22) 0%, transparent 72%),
+        radial-gradient(46% 42% at 78% 42%, rgba(225, 29, 42, 0.24) 0%, transparent 72%),
+        linear-gradient(165deg, #040406 0%, #13080C 48%, #1A080D 72%, #050507 100%);
     }
 
-    /* Capa 2: Textura sutil de superficie y plano de piso del escenario */
-    .hero-slide__texture {
+    .hero-slide[data-hero-slot="2"] .hero-slide__backdrop {
+      background:
+        radial-gradient(56% 52% at 50% 52%, rgba(225, 29, 42, 0.40) 0%, rgba(145, 18, 30, 0.18) 50%, transparent 80%),
+        radial-gradient(46% 40% at 74% 62%, rgba(244, 37, 51, 0.22) 0%, transparent 72%),
+        linear-gradient(160deg, #050507 0%, #16090E 50%, #07070A 100%);
+    }
+
+    .hero-slide[data-hero-slot="3"] .hero-slide__backdrop {
+      background:
+        radial-gradient(54% 50% at 50% 48%, rgba(225, 29, 42, 0.38) 0%, rgba(120, 14, 24, 0.18) 48%, transparent 78%),
+        radial-gradient(48% 42% at 28% 44%, rgba(244, 37, 51, 0.22) 0%, transparent 70%),
+        linear-gradient(170deg, #040406 0%, #17090D 52%, #050507 100%);
+    }
+
+    /* Capa 2: Escenario dominante a escala completa (sin encogerse en cajitas pequeñas) */
+    .hero-slide__stage {
       position: absolute;
       inset: 0;
       z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Escena 1: ROCA ( penguin-grou-off-white-navy.webp ) */
-    .hero-slide[data-scene="roca"] .hero-slide__backdrop {
-      background:
-        radial-gradient(46% 42% at 50% 44%, rgba(225, 29, 42, 0.34) 0%, rgba(136, 19, 32, 0.14) 48%, transparent 78%),
-        radial-gradient(54% 44% at 32% 62%, rgba(100, 116, 139, 0.22) 0%, transparent 70%),
-        radial-gradient(48% 40% at 72% 36%, rgba(225, 29, 42, 0.22) 0%, transparent 72%),
-        linear-gradient(165deg, #050508 0%, #12151E 48%, #17090D 74%, #050507 100%);
-    }
-
-    .hero-slide[data-scene="roca"] .hero-slide__texture {
-      background:
-        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.10) 71%, rgba(6, 7, 10, 0.94) 100%),
-        repeating-linear-gradient(124deg, rgba(255, 255, 255, 0.028) 0px, rgba(255, 255, 255, 0.028) 1.5px, transparent 1.5px, transparent 15px),
-        repeating-linear-gradient(36deg, rgba(225, 29, 42, 0.025) 0px, rgba(225, 29, 42, 0.025) 2px, transparent 2px, transparent 26px);
-    }
-
-    /* Escena 2: TIERRA ( penguin-tower-brown-khaki.webp ) */
-    .hero-slide[data-scene="tierra"] .hero-slide__backdrop {
-      background:
-        radial-gradient(48% 44% at 50% 46%, rgba(225, 29, 42, 0.36) 0%, rgba(154, 52, 18, 0.20) 46%, transparent 78%),
-        radial-gradient(56% 42% at 64% 64%, rgba(146, 84, 38, 0.24) 0%, transparent 72%),
-        radial-gradient(42% 36% at 26% 42%, rgba(225, 29, 42, 0.20) 0%, transparent 70%),
-        linear-gradient(168deg, #060505 0%, #1B110C 48%, #210A0C 74%, #050404 100%);
-    }
-
-    .hero-slide[data-scene="tierra"] .hero-slide__texture {
-      background:
-        linear-gradient(180deg, transparent 57%, rgba(225, 29, 42, 0.12) 70%, rgba(10, 7, 5, 0.95) 100%),
-        repeating-radial-gradient(ellipse 140% 42% at 50% 108%, rgba(217, 119, 6, 0.032) 0px, rgba(217, 119, 6, 0.032) 2px, transparent 2px, transparent 16px),
-        repeating-linear-gradient(16deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 11px);
-    }
-
-    /* Escena 3: ASFALTO ( penguin-crown-navy-orange.webp ) */
-    .hero-slide[data-scene="asfalto"] .hero-slide__backdrop {
-      background:
-        radial-gradient(46% 42% at 50% 45%, rgba(225, 29, 42, 0.38) 0%, rgba(30, 41, 59, 0.28) 50%, transparent 78%),
-        radial-gradient(50% 38% at 50% 74%, rgba(225, 29, 42, 0.26) 0%, transparent 72%),
-        radial-gradient(44% 38% at 24% 52%, rgba(51, 65, 85, 0.24) 0%, transparent 70%),
-        linear-gradient(165deg, #040508 0%, #0E131F 48%, #1C080E 74%, #050508 100%);
-    }
-
-    .hero-slide[data-scene="asfalto"] .hero-slide__texture {
-      background:
-        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.14) 71%, rgba(6, 7, 11, 0.96) 100%),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 5px),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, transparent 1px, transparent 7px);
-    }
-
-    /* Escena 4: CONCRETO ( penguin-glasgow-black-grey.webp ) */
-    .hero-slide[data-scene="concreto"] .hero-slide__backdrop {
-      background:
-        radial-gradient(46% 44% at 50% 45%, rgba(225, 29, 42, 0.35) 0%, rgba(63, 63, 70, 0.24) 50%, transparent 78%),
-        radial-gradient(52% 40% at 68% 58%, rgba(113, 113, 122, 0.18) 0%, transparent 70%),
-        radial-gradient(40% 36% at 30% 38%, rgba(225, 29, 42, 0.22) 0%, transparent 72%),
-        linear-gradient(165deg, #050506 0%, #16161B 48%, #1D090D 75%, #050507 100%);
-    }
-
-    .hero-slide[data-scene="concreto"] .hero-slide__texture {
-      background:
-        linear-gradient(180deg, transparent 58%, rgba(225, 29, 42, 0.11) 71%, rgba(7, 7, 9, 0.95) 100%),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 1px, transparent 1px, transparent 28px),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 84px);
-    }
-
-    /* Capa 3: Escenario y plataforma con sombra de apoyo realista bajo la zapatilla */
-    .hero-slide__stage {
-      position: relative;
-      z-index: 3;
-      width: min(86vw, 960px);
-      height: min(74vh, 640px);
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: translateY(2%) scale(1.06);
-      transition: transform 6200ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      overflow: hidden;
       pointer-events: none;
     }
 
-    .hero-slide.is-active .hero-slide__stage {
-      transform: translateY(0%) scale(1.0);
-    }
-
-    /* Horizonte sutil del podio/superficie */
-    .hero-slide__plinth {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 11%;
-      height: 24%;
-      border-radius: 50% 50% 18% 18% / 38% 38% 12% 12%;
-      background:
-        radial-gradient(62% 70% at 50% 34%, rgba(225, 29, 42, 0.22) 0%, rgba(20, 20, 26, 0.68) 54%, transparent 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      filter: blur(4px);
-    }
-
-    /* Sombra de apoyo doble (oclusión de contacto + penumbra difusa en el suelo) */
-    .hero-slide__ground-shadow {
-      position: absolute;
-      bottom: 15.5%;
-      left: 50%;
-      width: min(66vw, 620px);
-      height: clamp(34px, 5.5vh, 58px);
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        ellipse at 50% 50%,
-        rgba(0, 0, 0, 0.96) 0%,
-        rgba(0, 0, 0, 0.84) 42%,
-        rgba(225, 29, 42, 0.16) 72%,
-        transparent 100%
-      );
-      filter: blur(14px);
-    }
-
-    .hero-slide__ground-shadow::after {
-      content: '';
-      position: absolute;
-      inset: 22% 12%;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.98);
-      filter: blur(6px);
-    }
-
     .hero-slide__img {
-      position: relative;
-      z-index: 2;
-      width: min(80vw, 850px);
-      height: min(62vh, 520px);
-      object-fit: contain;
-      object-position: center 62%;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: center 54%;
+      transform: scale(1.13);
       filter:
-        brightness(0.84)
+        brightness(0.86)
+        contrast(1.09)
+        saturate(1.08);
+      transition: transform 6400ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .hero-slide.is-active .hero-slide__img {
+      transform: scale(1.04);
+    }
+
+    /* Si hero1/hero2/hero3 tiene transparencia, ocupa igualmente escala gigante de lado a lado sin recortar la silueta */
+    .hero-slide__stage.is-transparent-asset .hero-slide__img {
+      width: min(96vw, 1460px);
+      height: min(90vh, 880px);
+      object-fit: contain;
+      object-position: center 54%;
+      transform: scale(1.14);
+      filter:
+        brightness(0.94)
         contrast(1.09)
         saturate(1.08)
-        drop-shadow(0 18px 20px rgba(0, 0, 0, 0.92))
-        drop-shadow(0 0 42px rgba(225, 29, 42, 0.24));
+        drop-shadow(0 32px 48px rgba(0, 0, 0, 0.94))
+        drop-shadow(0 0 64px rgba(225, 29, 42, 0.34));
     }
 
-    /* Suavizado automático si entra la foto externa de respaldo onerror */
-    .hero-slide__img.is-fallback-photo {
-      -webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000000 52%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
-      mask-image: radial-gradient(ellipse 74% 66% at 50% 52%, #000000 52%, rgba(0, 0, 0, 0.72) 72%, transparent 96%);
+    .hero-slide.is-active .hero-slide__stage.is-transparent-asset .hero-slide__img {
+      transform: scale(1.05);
     }
 
-    /* Capa 4: Viñeta profunda + Overlay oscuro para legibilidad total del texto */
+    /* Capa 3: Resplandor rojo outlet difuminado que integra la foto con la identidad de marca */
+    .hero-slide__crimson-aura {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(52% 44% at 50% 66%, rgba(225, 29, 42, 0.24) 0%, transparent 72%),
+        radial-gradient(36% 48% at 12% 50%, rgba(225, 29, 42, 0.16) 0%, transparent 70%),
+        radial-gradient(36% 48% at 88% 50%, rgba(225, 29, 42, 0.18) 0%, transparent 70%);
+    }
+
+    /* Capa 4: Viñeta perimetral + Overlay oscuro calibrado para que textos y botones resalten */
     .hero-slide__overlay {
       position: absolute;
       inset: 0;
       z-index: 4;
       pointer-events: none;
       background:
-        radial-gradient(50% 44% at 50% 47%, rgba(6, 6, 9, 0.56) 0%, rgba(6, 6, 9, 0.44) 52%, rgba(5, 5, 8, 0.88) 100%),
-        radial-gradient(85% 80% at 50% 50%, transparent 48%, rgba(4, 4, 6, 0.92) 100%),
-        linear-gradient(180deg, rgba(6, 6, 9, 0.68) 0%, rgba(6, 6, 9, 0.24) 28%, rgba(6, 6, 9, 0.52) 75%, var(--bg) 100%);
+        radial-gradient(48% 42% at 50% 47%, rgba(6, 6, 9, 0.50) 0%, rgba(6, 6, 9, 0.30) 56%, rgba(5, 5, 8, 0.84) 100%),
+        radial-gradient(92% 86% at 50% 50%, transparent 50%, rgba(4, 4, 6, 0.92) 100%),
+        linear-gradient(180deg, rgba(6, 6, 9, 0.66) 0%, rgba(6, 6, 9, 0.18) 28%, rgba(6, 6, 9, 0.44) 74%, var(--bg) 100%);
     }
 
     .hero-illumination-scrim {
@@ -686,8 +612,8 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(38% 52% at 14% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 72%),
-        radial-gradient(38% 52% at 86% 50%, rgba(225, 29, 42, 0.18) 0%, transparent 72%);
+        radial-gradient(38% 52% at 14% 50%, rgba(255, 255, 255, 0.07) 0%, transparent 72%),
+        radial-gradient(38% 52% at 86% 50%, rgba(225, 29, 42, 0.16) 0%, transparent 72%);
     }
 
     /* FRANJAS LATERALES DE LUZ */
@@ -755,7 +681,7 @@
       height: 120%;
       filter: blur(32px);
       mix-blend-mode: screen;
-      opacity: 0.74;
+      opacity: 0.72;
     }
 
     .light-wash-side--left {
@@ -764,7 +690,7 @@
       transform-origin: top left;
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.20) 0%,
         color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%,
         transparent 100%
       );
@@ -776,7 +702,7 @@
       transform-origin: top right;
       background: linear-gradient(
         270deg,
-        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.20) 0%,
         color-mix(in srgb, var(--hero-glow) 34%, transparent) 46%,
         transparent 100%
       );
@@ -788,7 +714,7 @@
       height: 2px;
       background: linear-gradient(90deg, transparent, #FFFFFF, var(--hero-glow), transparent);
       box-shadow: 0 0 20px var(--hero-glow);
-      opacity: 0.66;
+      opacity: 0.64;
     }
 
     .light-prism-blade--tl {
@@ -998,7 +924,7 @@
       gap: 9px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(8, 8, 12, 0.64);
+      background: rgba(8, 8, 12, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1038,7 +964,7 @@
       letter-spacing: -0.015em;
       text-transform: uppercase;
       color: var(--ink-pure);
-      text-shadow: 0 16px 44px rgba(0, 0, 0, 0.88);
+      text-shadow: 0 16px 46px rgba(0, 0, 0, 0.92);
       opacity: 0;
       animation: zoHeroRise 740ms cubic-bezier(0.19, 1, 0.22, 1) 160ms forwards;
     }
@@ -1056,7 +982,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       padding-bottom: 11px;
-      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.82));
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.86));
       opacity: 0;
       animation: zoHeroRise 780ms cubic-bezier(0.22, 1, 0.36, 1) 290ms forwards;
     }
@@ -1081,8 +1007,8 @@
       max-width: 48ch;
       font-size: clamp(0.96rem, 1.25vw, 1.1rem);
       line-height: 1.56;
-      color: #F1F1F5;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92);
+      color: #F4F4F8;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.94);
       margin-bottom: 30px;
       opacity: 0;
       animation: zoHeroRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
@@ -1148,7 +1074,7 @@
     }
 
     .hero-dot {
-      width: 36px;
+      width: 42px;
       height: 22px;
       background: transparent;
       border: none;
@@ -1196,7 +1122,7 @@
       height: 28px;
       padding: 0 12px;
       border-radius: 999px;
-      background: rgba(8, 8, 12, 0.64);
+      background: rgba(8, 8, 12, 0.66);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -1629,14 +1555,13 @@
         width: 100%;
       }
 
-      .hero-slide__stage {
-        width: 94vw;
-        height: 56vh;
+      .hero-slide__img {
+        object-position: center 56%;
       }
 
-      .hero-slide__ground-shadow {
-        width: 78vw;
-        bottom: 16%;
+      .hero-slide__stage.is-transparent-asset .hero-slide__img {
+        width: 98vw;
+        height: 76vh;
       }
 
       .zo-bs-grid {
@@ -1702,7 +1627,7 @@
       }
 
       .hero-slide,
-      .hero-slide__stage {
+      .hero-slide__img {
         transition: none !important;
         transform: none !important;
       }
@@ -1787,72 +1712,50 @@
   </header>
 
   <main id="zo-main">
-    <!-- VISTA PRINCIPAL DE PORTADA (Fondo rotativo con 4 pares del catálogo + 5 más vendidas) -->
+    <!-- VISTA PRINCIPAL DE PORTADA (Hero rotativo de 3 slides + 5 más vendidas) -->
     <div id="vista-portada" data-view-panel="portada">
       <section id="hero" class="zo-hero" aria-label="Portada Zona Outlet">
-        <!-- Carrusel del Hero reutilizando 4 productos de ./assets/ con escenas CSS (SIN loading="lazy") -->
+        <!-- Carrusel del Hero con SOLO 3 slides: hero1.webp, hero2.webp y hero3.webp (SIN loading="lazy") -->
         <div id="hero-slideshow" class="hero-slideshow" aria-hidden="true">
-          <div class="hero-slide is-active" data-slide-index="0" data-scene="roca">
+          <div class="hero-slide is-active" data-slide-index="0" data-hero-slot="1">
             <div class="hero-slide__backdrop"></div>
-            <div class="hero-slide__texture"></div>
             <div class="hero-slide__stage">
-              <div class="hero-slide__plinth"></div>
-              <div class="hero-slide__ground-shadow"></div>
               <img
                 class="hero-slide__img"
-                src="./assets/penguin-grou-off-white-navy.webp"
-                data-hero-img="penguin-grou-off-white-navy.webp"
+                src="./assets/hero1.webp"
+                data-hero-img="hero1.webp"
                 alt=""
               >
             </div>
+            <div class="hero-slide__crimson-aura"></div>
             <div class="hero-slide__overlay"></div>
           </div>
 
-          <div class="hero-slide" data-slide-index="1" data-scene="tierra">
+          <div class="hero-slide" data-slide-index="1" data-hero-slot="2">
             <div class="hero-slide__backdrop"></div>
-            <div class="hero-slide__texture"></div>
             <div class="hero-slide__stage">
-              <div class="hero-slide__plinth"></div>
-              <div class="hero-slide__ground-shadow"></div>
               <img
                 class="hero-slide__img"
-                src="./assets/penguin-tower-brown-khaki.webp"
-                data-hero-img="penguin-tower-brown-khaki.webp"
+                src="./assets/hero2.webp"
+                data-hero-img="hero2.webp"
                 alt=""
               >
             </div>
+            <div class="hero-slide__crimson-aura"></div>
             <div class="hero-slide__overlay"></div>
           </div>
 
-          <div class="hero-slide" data-slide-index="2" data-scene="asfalto">
+          <div class="hero-slide" data-slide-index="2" data-hero-slot="3">
             <div class="hero-slide__backdrop"></div>
-            <div class="hero-slide__texture"></div>
             <div class="hero-slide__stage">
-              <div class="hero-slide__plinth"></div>
-              <div class="hero-slide__ground-shadow"></div>
               <img
                 class="hero-slide__img"
-                src="./assets/penguin-crown-navy-orange.webp"
-                data-hero-img="penguin-crown-navy-orange.webp"
+                src="./assets/hero3.webp"
+                data-hero-img="hero3.webp"
                 alt=""
               >
             </div>
-            <div class="hero-slide__overlay"></div>
-          </div>
-
-          <div class="hero-slide" data-slide-index="3" data-scene="concreto">
-            <div class="hero-slide__backdrop"></div>
-            <div class="hero-slide__texture"></div>
-            <div class="hero-slide__stage">
-              <div class="hero-slide__plinth"></div>
-              <div class="hero-slide__ground-shadow"></div>
-              <img
-                class="hero-slide__img"
-                src="./assets/penguin-glasgow-black-grey.webp"
-                data-hero-img="penguin-glasgow-black-grey.webp"
-                alt=""
-              >
-            </div>
+            <div class="hero-slide__crimson-aura"></div>
             <div class="hero-slide__overlay"></div>
           </div>
         </div>
@@ -1910,8 +1813,8 @@
         </div>
 
         <div class="hero-bottom-bar">
-          <span id="hero-slide-caption" class="hero-slide-caption">01 / 04 — Escena Roca · Penguin Grou Off-White Navy</span>
-          <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Cambiar escena de portada"></div>
+          <span id="hero-slide-caption" class="hero-slide-caption">01 / 03 — Zona Outlet · Selección Sport &amp; Urbana</span>
+          <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Cambiar imagen protagonista del Hero"></div>
           <div class="hero-bottom-right">
             <button
               type="button"
@@ -1997,14 +1900,14 @@
     (() => {
       /**
        * NÚCLEO PARTE 1:
-       * - Rutas directas "./assets/" + item.img (sin /productos/)
-       * - Hero con 4 productos del catálogo + escenas CSS (roca, tierra, asfalto, concreto) sin loading="lazy"
-       * - Manejador onerror con fallback limpio
-       * - Cargador asíncrono de ./data/catalogo.json con fallback al array de 20 productos de la Parte 2
+       * - Hero de 3 slides con ./assets/hero1.webp, ./assets/hero2.webp y ./assets/hero3.webp (sin loading="lazy")
+       * - Rutas directas "./assets/" + item.img para los 20 productos del catálogo
+       * - loading="lazy" en tarjetas del catálogo + fallback onerror limpio
+       * - Carga asíncrona de ./data/catalogo.json con fetch y fallback al array de 20 productos de la Parte 2
        */
       const LOGO_CUSTOM_PATH = './assets/logo-zona-outlet.png';
 
-      /* Respaldos fotográficos limpios si un archivo local ./assets/<img.webp> aún no está disponible */
+      /* Respaldos fotográficos limpios para onerror si falta algún archivo local */
       const FALLBACK_PHOTOS_POOL = [
         'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=82',
         'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=82',
@@ -2017,17 +1920,16 @@
       ];
 
       const HERO_FALLBACK_BY_FILE = {
-        'penguin-grou-off-white-navy.webp': 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1400&q=84',
-        'penguin-tower-brown-khaki.webp': 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=84',
-        'penguin-crown-navy-orange.webp': 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1400&q=84',
-        'penguin-glasgow-black-grey.webp': 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1400&q=84'
+        'hero1.webp': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1920&q=85',
+        'hero2.webp': 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1920&q=85',
+        'hero3.webp': 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1920&q=85'
       };
 
-      /* Normaliza cualquier nombre de archivo para que siempre sea solo el archivo dentro de "./assets/" */
+      /* Garantiza que item.img sea únicamente el nombre del archivo dentro de ./assets/ */
       function normalizeImgFilename(rawImg, fallbackSlug = '') {
         const str = String(rawImg || '').trim();
         if (!str) {
-          return fallbackSlug ? `${fallbackSlug}.webp` : 'penguin-grou-off-white-navy.webp';
+          return fallbackSlug ? `${fallbackSlug}.webp` : 'hero1.webp';
         }
         const fileOnly = str.split('/').pop();
         return /\.(webp|png|jpe?g|avif)$/i.test(fileOnly) ? fileOnly : `${fileOnly}.webp`;
@@ -2075,7 +1977,6 @@
         imgEl.onerror = () => {
           if (imgEl.dataset.fallbackApplied !== '1') {
             imgEl.dataset.fallbackApplied = '1';
-            imgEl.classList.add('is-fallback-photo');
             if (options.maskEl) options.maskEl.classList.remove('is-transparent-asset');
             imgEl.src = fallbackUrl;
           } else {
@@ -2085,21 +1986,20 @@
         };
       }
 
-      /* Carga siempre "./assets/" + item.img con fallback onerror limpio */
+      /* Resuelve "./assets/" + item.img con fallback onerror automático */
       function attachSmartImage(imgEl, itemOrImg, options = {}) {
         if (!imgEl) return;
-        const rawImg = typeof itemOrImg === 'object' && itemOrImg !== null
-          ? (itemOrImg.img || `${itemOrImg.id || itemOrImg.slug || ''}.webp`)
-          : itemOrImg;
-        const cleanFile = normalizeImgFilename(rawImg);
+        const itemObj = typeof itemOrImg === 'object' && itemOrImg !== null
+          ? { ...itemOrImg, img: normalizeImgFilename(itemOrImg.img, itemOrImg.id || itemOrImg.slug || '') }
+          : { img: normalizeImgFilename(itemOrImg) };
 
         delete imgEl.dataset.fallbackApplied;
-        imgEl.classList.remove('is-photo-offline', 'is-fallback-photo');
-        bindAssetErrorFallback(imgEl, cleanFile, options);
-        imgEl.src = './assets/' + cleanFile;
+        imgEl.classList.remove('is-photo-offline');
+        bindAssetErrorFallback(imgEl, itemObj.img, options);
+        imgEl.src = './assets/' + itemObj.img;
       }
 
-      /* Fetch anticipado de ./data/catalogo.json con fallback limpio al array de 20 productos de la Parte 2 */
+      /* Fetch de ./data/catalogo.json con fallback al array de 20 productos de la Parte 2 */
       const catalogJsonPromise = fetch('./data/catalogo.json', { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2110,13 +2010,20 @@
             ? payload
             : (Array.isArray(payload?.productos) ? payload.productos : (Array.isArray(payload?.items) ? payload.items : null));
           if (!list || list.length === 0) throw new Error('Catálogo JSON vacío');
-          return list;
+          return list.map((entry) => ({
+            ...entry,
+            img: normalizeImgFilename(entry.img, entry.id || entry.slug || '')
+          }));
         })
         .catch(() => null);
 
       async function loadCatalogWithFallback(fallbackArray20 = []) {
         const remoteList = await catalogJsonPromise;
-        return Array.isArray(remoteList) && remoteList.length > 0 ? remoteList : fallbackArray20;
+        const activeList = Array.isArray(remoteList) && remoteList.length > 0 ? remoteList : fallbackArray20;
+        return activeList.map((entry) => ({
+          ...entry,
+          img: normalizeImgFilename(entry.img, entry.id || entry.slug || '')
+        }));
       }
 
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2143,31 +2050,22 @@
         probe.src = LOGO_CUSTOM_PATH;
       }
 
-      /* 4 Slides del Hero reutilizando 4 productos del catálogo con data-scene */
+      /* 3 Slides exclusivos del Hero: ./assets/hero1.webp, ./assets/hero2.webp, ./assets/hero3.webp */
       const HERO_SLIDES = [
         {
-          img: 'penguin-grou-off-white-navy.webp',
-          scene: 'roca',
+          img: 'hero1.webp',
           glow: '#E11D2A',
-          caption: '01 / 04 — Escena Roca · Penguin Grou Off-White Navy'
+          caption: '01 / 03 — Zona Outlet · Selección Sport & Urbana'
         },
         {
-          img: 'penguin-tower-brown-khaki.webp',
-          scene: 'tierra',
+          img: 'hero2.webp',
+          glow: '#F42533',
+          caption: '02 / 03 — Zona Outlet · Alto Contraste en Cancha y Calle'
+        },
+        {
+          img: 'hero3.webp',
           glow: '#DC2626',
-          caption: '02 / 04 — Escena Tierra · Penguin Tower Brown Khaki'
-        },
-        {
-          img: 'penguin-crown-navy-orange.webp',
-          scene: 'asfalto',
-          glow: '#F43F5E',
-          caption: '03 / 04 — Escena Asfalto · Penguin Crown Navy Orange'
-        },
-        {
-          img: 'penguin-glasgow-black-grey.webp',
-          scene: 'concreto',
-          glow: '#E11D2A',
-          caption: '04 / 04 — Escena Concreto · Penguin Glasgow Black Grey'
+          caption: '03 / 03 — Zona Outlet · Modelos en Caja de Serie'
         }
       ];
 
@@ -2237,7 +2135,7 @@
         }).join('');
       }
 
-      /* ESTADO COMPARTIDO Y CARRUSEL DEL HERO */
+      /* ESTADO COMPARTIDO Y CARRUSEL DEL HERO (3 SLIDES) */
       const SLIDE_INTERVAL_MS = 5200;
       const rootStyle = document.documentElement.style;
       const headerFloatEl = document.getElementById('zo-header-float');
@@ -2258,7 +2156,7 @@
         currentView: 'portada',
         activeSlide: 0,
         isPaused: false,
-        activeProductId: 'penguin-grou-off-white-navy',
+        activeProductId: null,
         reservations: []
       };
 
@@ -2280,12 +2178,17 @@
       function mountHeroSlideshow() {
         rootStyle.setProperty('--slide-ms', `${SLIDE_INTERVAL_MS}ms`);
 
-        /* Conectar fallback onerror limpio en las 4 imágenes del Hero (sin loading="lazy") */
+        /* Conectar fallback onerror limpio en hero1.webp, hero2.webp y hero3.webp (sin loading="lazy") */
         slideshowEl.querySelectorAll('[data-hero-img]').forEach((img) => {
           const imgFile = img.getAttribute('data-hero-img');
-          bindAssetErrorFallback(img, imgFile);
-          if (img.complete && img.naturalWidth === 0) {
-            img.onerror?.();
+          const stageEl = img.closest('.hero-slide__stage');
+          bindAssetErrorFallback(img, imgFile, { maskEl: stageEl });
+          if (img.complete) {
+            if (img.naturalWidth === 0) {
+              img.onerror?.();
+            } else if (stageEl) {
+              detectAssetTransparency(img, stageEl);
+            }
           }
         });
 
@@ -2295,7 +2198,7 @@
             role="tab"
             id="hero-bg-tab-${idx + 1}"
             aria-selected="${idx === 0}"
-            aria-label="Cambiar a escena ${s.scene} (${idx + 1} de ${HERO_SLIDES.length})"
+            aria-label="Cambiar a imagen protagonista ${idx + 1} de ${HERO_SLIDES.length}"
             class="hero-dot ${idx === 0 ? 'is-active' : ''}"
             data-dot-index="${idx}"
           >
@@ -2370,7 +2273,11 @@
         if (!bestsellersGridEl || !Array.isArray(productsList) || productsList.length === 0) return;
 
         const top5 = productsList.slice(0, 5);
-        bestsellersGridEl.innerHTML = top5.map((item, idx) => {
+        bestsellersGridEl.innerHTML = top5.map((rawItem, idx) => {
+          const item = {
+            ...rawItem,
+            img: normalizeImgFilename(rawItem.img, rawItem.id || rawItem.slug || '')
+          };
           const sizes = Array.isArray(item.sizes) && item.sizes.length ? item.sizes : [39, 40, 41, 42, 43];
           const defaultSz = sizes[Math.floor(sizes.length / 2)];
           const safeNameAttr = `bs_size_${String(item.id).replace(/-/g, '_')}`;
@@ -2438,18 +2345,19 @@
 
         bestsellersGridEl.querySelectorAll('[data-top-add]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const item = top5.find((m) => m.id === btn.dataset.topAdd);
-            if (!item) return;
-            const selectEl = document.getElementById(`bs-size-${item.id}`);
+            const found = top5.find((m) => m.id === btn.dataset.topAdd);
+            if (!found) return;
+            const cleanImg = normalizeImgFilename(found.img, found.id);
+            const selectEl = document.getElementById(`bs-size-${found.id}`);
             const chosenSize = Number(selectEl?.value) || 41;
 
             state.reservations.push({
-              id: item.id,
-              img: item.img,
-              assetSlug: item.id,
-              name: item.name,
-              brand: item.brand,
-              price: item.price,
+              id: found.id,
+              img: cleanImg,
+              assetSlug: found.id,
+              name: found.name,
+              brand: found.brand,
+              price: found.price,
               size: chosenSize,
               qty: 1
             });
@@ -2457,7 +2365,7 @@
             const totalQty = state.reservations.reduce((acc, r) => acc + (Number(r.qty) || 1), 0);
             drawerCountEl.textContent = String(totalQty);
             window.dispatchEvent(new CustomEvent('zo:reserve', {
-              detail: { item, size: chosenSize, reservations: state.reservations }
+              detail: { item: found, size: chosenSize, reservations: state.reservations }
             }));
             toggleDrawer(true);
           });
@@ -2654,7 +2562,7 @@
       syncMotionCapabilities();
       requestAnimationFrame(tickFrame);
 
-      /* Contrato expuesto para la Parte 2 */
+      /* Contrato expuesto para la Mitad 2 */
       window.ZonaOutlet = {
         logoCustomPath: LOGO_CUSTOM_PATH,
         heroSlides: HERO_SLIDES,
@@ -2670,5 +2578,3 @@
       };
     })();
   </script>
-
-<!-- ==================== FIN MITAD 1 — PEGAR MITAD 2 JUSTO DEBAJO ==================== -->
