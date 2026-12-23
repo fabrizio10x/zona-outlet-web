@@ -2578,3 +2578,3714 @@
       };
     })();
   </script>
+<style>
+    /* Control de bloqueo para overlays y resguardo 320px – 2560px sin scroll horizontal */
+    body.is-p2-locked {
+      overflow: hidden;
+    }
+
+    main,
+    .zo-section,
+    .zo-footer {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .p2-inline-link {
+      background: none;
+      border: none;
+      padding: 0 0 2px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      border-bottom: 1.5px solid var(--surface-white);
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .p2-inline-link:hover,
+    .p2-inline-link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .p2-pill-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .p2-pill-nav:hover,
+    .p2-pill-nav:focus-visible {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    /* 1. VISTA CATÁLOGO (#/catalogo -> 20 PARES EN ./assets/*.webp CON OBJECT-FIT: CONTAIN) */
+    .p2-catalog-view {
+      background: var(--bg);
+      padding-top: clamp(108px, 13vh, 136px);
+      padding-bottom: clamp(56px, 7vw, 92px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-view-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .p2-cat-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .p2-cat-head__right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .p2-counter-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-filter-bar {
+      display: grid;
+      grid-template-columns: minmax(190px, 1.5fr) repeat(4, minmax(118px, 1fr)) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: clamp(26px, 3.6vw, 40px);
+    }
+
+    .p2-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .p2-search-box__icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .p2-ctrl {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-pure);
+      outline: none;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .p2-ctrl option {
+      background: #121218;
+      color: #FFFFFF;
+    }
+
+    .p2-ctrl--search {
+      padding-left: 36px;
+    }
+
+    .p2-ctrl::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .p2-ctrl:hover {
+      border-color: var(--line-strong);
+    }
+
+    .p2-ctrl:focus {
+      border-color: var(--surface-white);
+      background: #14141C;
+    }
+
+    .p2-clear-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+
+    .p2-clear-btn:hover,
+    .p2-clear-btn.is-dirty {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    /* Cuadrícula de 20 pares con cajas uniformes e imagen centrada (object-fit: contain) */
+    .p2-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 276px), 1fr));
+      gap: clamp(18px, 2.4vw, 28px) clamp(14px, 1.8vw, 22px);
+    }
+
+    @keyframes p2CardFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .p2-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      animation: p2CardFade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--stagger, 0ms);
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .p2-card:hover,
+    .p2-card:focus-within {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .p2-card__box {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 13px;
+      background: radial-gradient(circle at 50% 50%, #1F212D 0%, #0D0E14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p2-card__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      margin: auto;
+      border-radius: 8px;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .p2-card:hover .p2-card__img {
+      transform: scale(1.06);
+    }
+
+    .p2-card__disc {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .p2-card__swatch {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--swatch, #E11D2A);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .p2-card__stock {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(8, 8, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .p2-card__cta-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 8, 11, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .p2-card:hover .p2-card__cta-tag,
+    .p2-card:focus-within .p2-card__cta-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .p2-card__info {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-inline: 2px;
+      cursor: pointer;
+    }
+
+    .p2-card__brand {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .p2-card__title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink-pure);
+    }
+
+    .p2-card__spec {
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      padding-inline: 2px;
+    }
+
+    .p2-card__prices {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .p2-card__now {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+      white-space: nowrap;
+    }
+
+    .p2-card__old {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    .p2-card__foot {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .p2-card__sz {
+      height: 31px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      outline: none;
+    }
+
+    .p2-card__sz option {
+      background: #121218;
+      color: #FFFFFF;
+    }
+
+    .p2-card__open {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 150ms ease;
+    }
+
+    .p2-card__open:hover {
+      border-color: var(--surface-white);
+      color: var(--ink-pure);
+    }
+
+    .p2-card__add {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-white);
+      border: none;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .p2-card__add:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .p2-empty-box {
+      grid-column: 1 / -1;
+      padding: 52px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 2. VISTA EXCLUSIVA DE PRODUCTO (#/producto/<slug>)
+       - Aro / círculo luminoso grande con la foto dentro + halo interior
+       - Toggle rápido "Encuadre circular / Vista completa"
+       - Fondo teñido suavemente con el color real (hex) asignado a cada modelo */
+    .p2-product-view {
+      --p-bg-deep: #0E0406;
+      --p-bg-tint: #440D17;
+      --p-bg-edge: #1E070C;
+      --p-halo: #FF3B4E;
+      --p-halo-soft: rgba(255, 59, 78, 0.40);
+      min-height: 100svh;
+      padding-top: clamp(104px, 12.5vh, 132px);
+      padding-bottom: clamp(56px, 7vw, 92px);
+      background:
+        radial-gradient(52% 50% at 50% 45%, var(--p-bg-tint) 0%, transparent 74%),
+        radial-gradient(82% 56% at 50% 100%, var(--p-bg-edge) 0%, transparent 78%),
+        linear-gradient(180deg, var(--p-bg-deep) 0%, var(--p-bg-edge) 50%, var(--p-bg-deep) 100%);
+      transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+    }
+
+    .p2-prod-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(16px, 2.2vh, 26px);
+    }
+
+    .p2-prod-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p2-tone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .p2-tone-badge__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--p-halo);
+      box-shadow: 0 0 12px var(--p-halo);
+    }
+
+    .p2-prod-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto clamp(20px, 3vh, 32px);
+    }
+
+    .p2-prod-meta {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--p-halo);
+      text-shadow: 0 0 18px var(--p-halo-soft);
+    }
+
+    .p2-prod-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.25rem, 4.6vw, 4.1rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-top: 6px;
+      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.64);
+    }
+
+    /* Layout de 3 columnas con CÍRCULO CENTRAL GIGANTE */
+    .p2-prod-arena {
+      display: grid;
+      grid-template-columns: minmax(210px, 275px) minmax(380px, 530px) minmax(210px, 275px);
+      justify-content: center;
+      gap: clamp(18px, 2.8vw, 42px);
+      align-items: center;
+      margin-bottom: clamp(26px, 4vh, 40px);
+    }
+
+    .p2-specs-side {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .p2-spec-card {
+      position: relative;
+      padding: 14px 17px;
+      border-radius: 16px;
+      background: rgba(7, 7, 11, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 180ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .p2-spec-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--p-halo);
+      box-shadow: 0 12px 28px -12px var(--p-halo-soft);
+    }
+
+    .p2-specs-side--left .p2-spec-card {
+      text-align: right;
+      border-right: 2.5px solid var(--p-halo);
+    }
+
+    .p2-specs-side--right .p2-spec-card {
+      text-align: left;
+      border-left: 2.5px solid var(--p-halo);
+    }
+
+    .p2-spec-card__k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--p-halo);
+      margin-bottom: 4px;
+    }
+
+    .p2-spec-card__v {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.22;
+      margin-bottom: 3px;
+    }
+
+    .p2-spec-card__d {
+      font-size: 0.79rem;
+      line-height: 1.44;
+      color: #D8D8E2;
+    }
+
+    .p2-portal-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .p2-portal-giant {
+      position: relative;
+      width: 100%;
+      max-width: 530px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .p2-portal-bloom {
+      position: absolute;
+      inset: -9%;
+      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        var(--p-halo-soft) 0%,
+        color-mix(in srgb, var(--p-halo) 16%, transparent) 52%,
+        transparent 75%
+      );
+      filter: blur(28px);
+      animation: p2PortalPulse 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .p2-portal-ticks {
+      position: absolute;
+      inset: -3.2%;
+      z-index: 1;
+      width: 106.4%;
+      height: 106.4%;
+      opacity: 0.42;
+      animation: p2PortalSpinRev 32s linear infinite;
+      pointer-events: none;
+    }
+
+    .p2-portal-disc {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--p-bg-tint) 82%, #1D2030) 0%, var(--p-bg-deep) 88%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 26px var(--p-halo),
+        0 0 64px var(--p-halo-soft),
+        0 26px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .p2-portal-img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 50%;
+      transform: scale(1.02);
+      filter: contrast(1.05) saturate(1.05) brightness(1.03);
+      transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 260ms ease,
+        filter 260ms ease;
+      pointer-events: none;
+    }
+
+    .p2-portal-giant:hover .p2-portal-img {
+      transform: scale(1.06);
+    }
+
+    .p2-portal-giant[data-fit-mode="full"] .p2-portal-img {
+      object-fit: contain;
+      object-position: center center;
+      padding: 10%;
+      transform: scale(1);
+      border-radius: 24px;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.88) 74%, transparent 97%);
+      mask-image: radial-gradient(circle at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.88) 74%, transparent 97%);
+      filter:
+        brightness(1.06)
+        drop-shadow(0 20px 30px rgba(0, 0, 0, 0.75));
+    }
+
+    .p2-portal-giant[data-fit-mode="full"].is-transparent-asset .p2-portal-img {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .p2-portal-inner-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 50%,
+        transparent 53%,
+        color-mix(in srgb, var(--p-bg-deep) 52%, transparent) 78%,
+        color-mix(in srgb, var(--p-halo) 26%, var(--p-bg-deep)) 100%
+      );
+      box-shadow:
+        inset 0 0 0 3px var(--p-halo),
+        inset 0 0 34px var(--p-halo),
+        inset 0 0 74px rgba(5, 5, 8, 0.82);
+    }
+
+    .p2-portal-arc {
+      position: absolute;
+      inset: -3px;
+      z-index: 4;
+      border-radius: 50%;
+      padding: 4.5px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 225deg,
+        var(--p-halo) 308deg,
+        #FFFFFF 350deg,
+        transparent 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      filter: drop-shadow(0 0 12px var(--p-halo));
+      animation: p2PortalSpin 6.2s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes p2PortalSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes p2PortalSpinRev {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes p2PortalPulse {
+      0%, 100% { opacity: 0.75; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .p2-fit-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 100%;
+    }
+
+    .p2-fit-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .p2-fit-btn:hover,
+    .p2-fit-btn:focus-visible {
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .p2-fit-btn.is-active {
+      background: #FFFFFF;
+      color: #08080B;
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.25);
+    }
+
+    .p2-prod-dock {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto auto;
+      gap: 22px;
+      align-items: center;
+      padding: clamp(18px, 2.4vw, 26px);
+      border-radius: 22px;
+      background: rgba(7, 7, 11, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .p2-sizes-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #E4E4EE;
+    }
+
+    .p2-sizes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .p2-sz-btn {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .p2-sz-btn:hover:not(:disabled) {
+      border-color: #FFFFFF;
+    }
+
+    .p2-sz-btn.is-selected {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #08080B;
+      font-weight: 800;
+      box-shadow: 0 0 18px var(--p-halo-soft);
+    }
+
+    .p2-sz-btn:disabled {
+      opacity: 0.24;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .p2-pricebox {
+      text-align: right;
+    }
+
+    .p2-pricebox__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .p2-pricebox__old {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #A4A4B5;
+      text-decoration: line-through;
+    }
+
+    .p2-pricebox__now {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.45rem;
+      line-height: 0.9;
+      color: #FFFFFF;
+    }
+
+    .p2-pricebox__duo {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #08080B;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .p2-prod-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    /* 3. RECOMENDADOR POR GUSTOS (#recomendador) */
+    .p2-rec-section {
+      background: var(--bg-soft);
+      padding-block: clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-rec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(24px, 3.5vw, 38px);
+    }
+
+    .p2-rec-lead {
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+
+    .p2-rec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(20px, 3vw, 36px);
+      align-items: start;
+    }
+
+    .p2-rec-form {
+      padding: clamp(18px, 2.5vw, 28px);
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .p2-rec-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p2-rec-lbl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p2-rec-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .p2-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .p2-chip {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .p2-chip:hover {
+      border-color: var(--line-strong);
+      color: var(--ink-pure);
+    }
+
+    .p2-chip.is-active {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .p2-chip--sz {
+      min-width: 38px;
+      padding: 0 9px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .p2-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .p2-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .p2-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .p2-budget-tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+    }
+
+    .p2-rec-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-top3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .p2-top3-card {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      align-items: center;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .p2-top3-card--winner {
+      border-color: rgba(225, 29, 42, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 42, 0.09) 0%, var(--surface) 54%);
+    }
+
+    .p2-top3-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .p2-top3-card__thumb {
+      position: relative;
+      width: 126px;
+      height: 102px;
+      border-radius: 12px;
+      background: #0D0E14;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p2-top3-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 6px;
+    }
+
+    .p2-top3-card__rank {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .p2-top3-card--winner .p2-top3-card__rank {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .p2-top3-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .p2-top3-card__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p2-top3-card__brand {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .p2-top3-card__name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+      line-height: 1.22;
+    }
+
+    .p2-top3-card__price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.55rem;
+      line-height: 0.95;
+      color: var(--ink-pure);
+      white-space: nowrap;
+    }
+
+    .p2-score-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2-score-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .p2-score-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #FFFFFF);
+      transition: width 300ms ease;
+    }
+
+    .p2-score-txt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .p2-match-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .p2-match-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--ink-secondary);
+    }
+
+    .p2-top3-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .p2-sm-btn {
+      height: 33px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 150ms ease;
+    }
+
+    .p2-sm-btn--red {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .p2-sm-btn--red:hover {
+      background: var(--accent-hover);
+    }
+
+    .p2-sm-btn--outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink-pure);
+    }
+
+    .p2-sm-btn--outline:hover {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    /* 4. DRAWER MI PEDIDO (#drawer), MODAL GUÍA DE TALLAS Y #footer-extra */
+    .p2-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 125;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .zo-drawer {
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zo-drawer[aria-hidden="false"] {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .p2-drw-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p2-drw-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--ink-pure);
+    }
+
+    .p2-x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-pure);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .p2-x-btn:hover {
+      background: var(--surface-white);
+      color: var(--ink-dark);
+    }
+
+    .p2-drw-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .p2-bag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p2-bag-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .p2-bag-item__thumb {
+      width: 64px;
+      height: 52px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .p2-bag-item__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .p2-bag-item__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p2-bag-item__name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+      line-height: 1.22;
+    }
+
+    .p2-bag-item__del {
+      background: none;
+      border: none;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .p2-bag-item__del:hover {
+      color: var(--accent);
+    }
+
+    .p2-bag-item__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .p2-bag-item__sz {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-qty-step {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+
+    .p2-qty-step button {
+      width: 24px;
+      height: 22px;
+      background: transparent;
+      border: none;
+      color: var(--ink-pure);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p2-qty-step span {
+      min-width: 20px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+
+    .p2-bag-empty {
+      padding: 26px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-ship-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .p2-ship-opt {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .p2-ship-opt strong {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--ink-pure);
+    }
+
+    .p2-ship-opt span {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-ship-opt.is-active {
+      background: var(--surface-white);
+      border-color: var(--surface-white);
+    }
+
+    .p2-ship-opt.is-active strong {
+      color: var(--ink-dark);
+    }
+
+    .p2-ship-opt.is-active span {
+      color: #3F3F48;
+    }
+
+    .p2-drw-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .p2-fblock {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .p2-fblock label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .p2-wa-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+      resize: vertical;
+    }
+
+    .p2-drw-foot {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .p2-sum-table {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .p2-sum-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .p2-sum-line--promo {
+      color: #4ADE80;
+      font-weight: 700;
+    }
+
+    .p2-sum-line--total {
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-pure);
+    }
+
+    .p2-drw-btns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    /* Modal Guía de Tallas US / EUR / CM */
+    .p2-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 145;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .p2-modal-card {
+      width: min(680px, 100%);
+      max-height: 88svh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-deep);
+      padding: clamp(18px, 3vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p2-modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p2-cm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .p2-cm-row__left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2-cm-input {
+      width: 92px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-pure);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .p2-tbl-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .p2-sz-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .p2-sz-tbl th {
+      background: var(--bg);
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p2-sz-tbl td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-secondary);
+    }
+
+    .p2-sz-tbl tr:last-child td {
+      border-bottom: none;
+    }
+
+    .p2-sz-tbl tr.is-match {
+      background: var(--surface-white);
+    }
+
+    .p2-sz-tbl tr.is-match td {
+      color: var(--ink-dark);
+      font-weight: 800;
+    }
+
+    /* Sitemap y resumen logístico en #footer-extra */
+    .p2-foot-columns {
+      max-width: 1480px;
+      margin: 0 auto 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .p2-foot-col h3 {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-pure);
+      margin-bottom: 10px;
+    }
+
+    .p2-foot-col p,
+    .p2-foot-col li {
+      font-size: 0.84rem;
+      line-height: 1.54;
+      color: var(--ink-muted);
+    }
+
+    .p2-foot-col ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .p2-foot-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: color 150ms ease;
+    }
+
+    .p2-foot-link:hover,
+    .p2-foot-col a:hover {
+      color: var(--ink-pure);
+    }
+
+    /* ADAPTACIÓN RESPONSIVE 320px -> 2560px SIN SCROLL HORIZONTAL */
+    @media (max-width: 1180px) {
+      .p2-filter-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .p2-search-box {
+        grid-column: 1 / -1;
+      }
+
+      .p2-prod-arena {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .p2-portal-column {
+        grid-column: 1 / -1;
+        order: -1;
+      }
+
+      .p2-portal-giant {
+        width: min(82vw, 460px);
+      }
+
+      .p2-specs-side--left .p2-spec-card,
+      .p2-specs-side--right .p2-spec-card {
+        text-align: left;
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+        border-left: 2.5px solid var(--p-halo);
+      }
+
+      .p2-prod-dock {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .p2-pricebox {
+        text-align: left;
+      }
+
+      .p2-pricebox__row {
+        justify-content: flex-start;
+      }
+
+      .p2-rec-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .p2-catalog-view,
+      .p2-product-view {
+        padding-top: 142px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .p2-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .p2-prod-arena,
+      .p2-foot-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .zo-wrap {
+        padding-inline: 14px;
+      }
+
+      .p2-filter-bar,
+      .p2-ship-switch,
+      .p2-drw-grid2,
+      .p2-drw-btns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .p2-card__cta-tag {
+        opacity: 1;
+        transform: none;
+      }
+
+      .p2-portal-giant {
+        width: min(84vw, 350px);
+      }
+
+      .p2-fit-btn {
+        padding: 0 11px;
+        font-size: 0.66rem;
+      }
+
+      .p2-prod-ctas .zo-btn {
+        width: 100%;
+      }
+
+      .p2-top3-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .p2-top3-card__thumb {
+        width: 100%;
+        height: 148px;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .p2-card__foot {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .p2-card__open {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .p2-card,
+      .p2-portal-bloom,
+      .p2-portal-ticks,
+      .p2-portal-arc {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <div id="p2-overlay-backdrop" class="p2-backdrop" hidden></div>
+
+  <!-- Modal Guía de Tallas (US / EUR / CM) -->
+  <div id="p2-size-modal" class="p2-modal" role="dialog" aria-modal="true" aria-labelledby="p2-szm-title" hidden>
+    <div class="p2-modal-card">
+      <div class="p2-modal-top">
+        <div>
+          <span class="zo-kicker">Conversión Referencial</span>
+          <h2 id="p2-szm-title" class="zo-section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">
+            Guía de Tallas <span>US / EUR / CM</span>
+          </h2>
+        </div>
+        <button type="button" id="p2-szm-close" class="p2-x-btn" aria-label="Cerrar guía de tallas">✕</button>
+      </div>
+
+      <div class="p2-cm-row">
+        <div class="p2-cm-row__left">
+          <label for="p2-szm-cm" style="font-size:0.82rem;font-weight:700;color:var(--ink-pure);">
+            Largo de tu pie (cm):
+          </label>
+          <input
+            type="number"
+            id="p2-szm-cm"
+            name="p2_szm_cm"
+            class="p2-cm-input"
+            min="22"
+            max="30"
+            step="0.1"
+            placeholder="26.5"
+          >
+        </div>
+        <span id="p2-szm-status" style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:var(--ink-pure);">
+          Ingresa tus cm para resaltar tu talla EUR sugerida
+        </span>
+      </div>
+
+      <div class="p2-tbl-scroll">
+        <table class="p2-sz-tbl">
+          <thead>
+            <tr>
+              <th>EUR / Perú</th>
+              <th>US Hombre</th>
+              <th>US Mujer</th>
+              <th>Medida (CM)</th>
+              <th>Ajuste Típico</th>
+            </tr>
+          </thead>
+          <tbody id="p2-szm-tbody">
+            <tr data-cm="22.8"><td>36</td><td>4.5</td><td>6.0</td><td>22.5 – 23.0</td><td>Estándar</td></tr>
+            <tr data-cm="23.5"><td>37</td><td>5.0</td><td>6.5</td><td>23.1 – 23.6</td><td>Estándar</td></tr>
+            <tr data-cm="24.1"><td>38</td><td>6.0</td><td>7.5</td><td>23.7 – 24.3</td><td>Estándar</td></tr>
+            <tr data-cm="24.8"><td>39</td><td>6.5</td><td>8.0</td><td>24.4 – 25.0</td><td>Estándar</td></tr>
+            <tr data-cm="25.5"><td>40</td><td>7.5</td><td>9.0</td><td>25.1 – 25.7</td><td>Runner / Urbano</td></tr>
+            <tr data-cm="26.2"><td>41</td><td>8.0</td><td>9.5</td><td>25.8 – 26.4</td><td>Calle / Casual</td></tr>
+            <tr data-cm="27.0"><td>42</td><td>9.0</td><td>10.5</td><td>26.5 – 27.1</td><td>Calle / Casual</td></tr>
+            <tr data-cm="27.7"><td>43</td><td>10.0</td><td>11.5</td><td>27.2 – 27.9</td><td>Runner / Amplio</td></tr>
+            <tr data-cm="28.5"><td>44</td><td>10.5</td><td>12.0</td><td>28.0 – 28.7</td><td>Horma Amplia</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--ink-muted);line-height:1.5;">
+        Las equivalencias son referenciales según la horma del fabricante. Si te encuentras entre dos números, suele resultar más cómodo optar por la talla superior.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const ZO = window.ZonaOutlet || {};
+      const state = ZO.state || { currentView: 'portada', activeSlide: 0, isPaused: false, reservations: [] };
+
+      const portadaEl = document.getElementById('vista-portada');
+      const catalogoEl = document.getElementById('catalogo');
+      const detalleEl = document.getElementById('detalle-producto');
+      const recomendadorEl = document.getElementById('recomendador');
+      const drawerEl = document.getElementById('drawer');
+      const backdropEl = document.getElementById('p2-overlay-backdrop');
+      const drawerCountEl = document.getElementById('drawer-count');
+      const footerExtraEl = document.getElementById('footer-extra');
+      const sizeModalEl = document.getElementById('p2-size-modal');
+      const metaThemeEl = document.getElementById('meta-theme-color');
+
+      const ALL_SIZES = [36, 37, 38, 39, 40, 41, 42, 43, 44];
+      const REC_SIZES = [39, 40, 41, 42, 43, 44];
+
+      /* ARRAY EXACTO DE RESPALDO CON LOS 20 PRODUCTOS EN ./assets/*.webp (TALLAS TEMPORALES) */
+      const FALLBACK_CATALOG_20 = [
+        {"slug":"penguin-grou-off-white-navy","img":"penguin-grou-off-white-navy.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"GROU OFF WHITE NAVY 06161000-1","precio":199,"antes":350,"disponible":12,"color":"Blanco hueso","hex":"#EAE4D7","tallas":["40","41","42","43"],"uso":"Calle","spec":"Runner hueso con detalles camel y marino"},
+        {"slug":"penguin-grou-black","img":"penguin-grou-black.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"GROU BLACK 06161000-2","precio":199,"antes":350,"disponible":7,"color":"Negro","hex":"#161616","tallas":["39","40","42","43"],"uso":"Calle","spec":"Runner negra con entresuela gris"},
+        {"slug":"penguin-terband-navy","img":"penguin-terband-navy.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"TERBAND NAVY 06161001-2","precio":199,"antes":350,"disponible":7,"color":"Azul marino","hex":"#1F324D","tallas":["40","41","42","44"],"uso":"Calle","spec":"Runner marino y negro con suela moteada"},
+        {"slug":"penguin-terband-beige-black","img":"penguin-terband-beige-black.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"TERBAND BEIGE BLACK 06161001-4","precio":199,"antes":350,"disponible":5,"color":"Beige","hex":"#E6DFD1","tallas":["39","41","42"],"uso":"Calle","spec":"Runner beige con talón marino"},
+        {"slug":"penguin-tower-brown-khaki","img":"penguin-tower-brown-khaki.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"TOWER BROWN KHAKI 06691002-2","precio":199,"antes":350,"disponible":12,"color":"Marrón","hex":"#8B5A36","tallas":["40","41","42","43","44"],"uso":"Calle","spec":"Runner marrón y camel con suela naranja"},
+        {"slug":"penguin-crown-black-red","img":"penguin-crown-black-red.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"CROWN BLACK RED 06691003-1","precio":199,"antes":350,"disponible":9,"color":"Negro","hex":"#141414","tallas":["39","40","41","43"],"uso":"Calle","spec":"Runner negra con bloque rojo en suela"},
+        {"slug":"penguin-crown-navy-orange","img":"penguin-crown-navy-orange.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"CROWN NAVY ORANGE 06691003-3","precio":199,"antes":350,"disponible":4,"color":"Azul marino","hex":"#2A4A6B","tallas":["40","42","43"],"uso":"Calle","spec":"Runner azul pizarra/marino con suela naranja"},
+        {"slug":"penguin-lido-khaki-orange","img":"penguin-lido-khaki-orange.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"LIDO KHAKI ORANGE 06691003-4","precio":199,"antes":350,"disponible":5,"color":"Gris","hex":"#A6A8A9","tallas":["39","41","42"],"uso":"Calle","spec":"Runner gris y oliva con detalle naranja"},
+        {"slug":"penguin-maules-black","img":"penguin-maules-black.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"MAULES BLACK 06161005-1","precio":199,"antes":350,"disponible":8,"color":"Negro","hex":"#141414","tallas":["40","41","42","43"],"uso":"Calle","spec":"Deportiva negra con suela gris carbón"},
+        {"slug":"penguin-maules-beige","img":"penguin-maules-beige.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"MAULES BEIGE 06161005-2","precio":199,"antes":350,"disponible":8,"color":"Beige","hex":"#E2DDD3","tallas":["39","40","42","44"],"uso":"Calle","spec":"Deportiva beige monocromática"},
+        {"slug":"penguin-maules-olive-orange","img":"penguin-maules-olive-orange.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"MAULES OLIVE ORANGE 06161005-3","precio":199,"antes":350,"disponible":11,"color":"Verde oliva","hex":"#4B5335","tallas":["40","41","42","43","44"],"uso":"Calle","spec":"Deportiva verde oliva con acento naranja"},
+        {"slug":"penguin-whale-black-red","img":"penguin-whale-black-red.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"WHALE BLACK RED 06691006-2","precio":199,"antes":350,"disponible":8,"color":"Negro","hex":"#18181B","tallas":["39","41","42","43"],"uso":"Calle","spec":"Runner negra y gris con franja roja"},
+        {"slug":"penguin-whale-grey-blck","img":"penguin-whale-grey-blck.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"WHALE GREY BLCK 06691006-3","precio":199,"antes":350,"disponible":8,"color":"Gris","hex":"#8E9296","tallas":["40","41","42","43"],"uso":"Calle","spec":"Runner gris y carbón con detalle ámbar"},
+        {"slug":"penguin-debum-black","img":"penguin-debum-black.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"DEBUM BLACK 06161009-2","precio":199,"antes":350,"disponible":8,"color":"Negro","hex":"#121212","tallas":["39","40","42","43"],"uso":"Calle","spec":"Silueta estilizada negra integral"},
+        {"slug":"penguin-bedum-navy-beige","img":"penguin-bedum-navy-beige.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"BEDUM NAVY BEIGE 06161009-3","precio":199,"antes":350,"disponible":7,"color":"Azul marino","hex":"#1F324D","tallas":["40","41","43"],"uso":"Calle","spec":"Silueta marino con suela beige"},
+        {"slug":"penguin-wells-black-navy","img":"penguin-wells-black-navy.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"WELLS BLACK NAVY 06161011-2","precio":199,"antes":350,"disponible":8,"color":"Negro","hex":"#151515","tallas":["39","40","41","42"],"uso":"Calle","spec":"Deportiva negra con suela blanca"},
+        {"slug":"penguin-valom-beige-olive","img":"penguin-valom-beige-olive.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"VALOM BEIGE OLIVE 06161012-3","precio":199,"antes":350,"disponible":10,"color":"Verde oliva","hex":"#586349","tallas":["40","41","42","43","44"],"uso":"Calle","spec":"Runner oliva y arena con suela caramelo"},
+        {"slug":"penguin-glasgow-white-red","img":"penguin-glasgow-white-red.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"GLASGOW WHITE RED 06161014-1","precio":199,"antes":350,"disponible":8,"color":"Blanco","hex":"#EAEAE8","tallas":["39","40","42","43"],"uso":"Calle","spec":"Runner blanca con detalle rojo en talón"},
+        {"slug":"penguin-glasgow-beige-camel","img":"penguin-glasgow-beige-camel.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"GLASGOW BEIGE CAMEL 06161014-2","precio":199,"antes":350,"disponible":8,"color":"Camel","hex":"#B79558","tallas":["40","41","42","43"],"uso":"Calle","spec":"Runner camel y crema con suela caramelo"},
+        {"slug":"penguin-glasgow-black-grey","img":"penguin-glasgow-black-grey.webp","marca":"PENGUIN","genero":"HOMBRE","tipo":"zapatilla","nombre":"GLASGOW BLACK GREY 06161014-3","precio":199,"antes":350,"disponible":10,"color":"Negro","hex":"#18181B","tallas":["39","40","41","42","43"],"uso":"Calle","spec":"Runner negra y gris con suela caramelo"}
+      ];
+
+      /* Helpers de rutas directas "./assets/" + item.img y conversión de color */
+      function cleanAssetFilename(rawImg, fallbackSlug = '') {
+        if (typeof ZO.normalizeImgFilename === 'function') {
+          return ZO.normalizeImgFilename(rawImg, fallbackSlug);
+        }
+        const str = String(rawImg || '').trim();
+        if (!str) return fallbackSlug ? `${fallbackSlug}.webp` : 'hero1.webp';
+        const fileOnly = str.split('/').pop();
+        return /\.(webp|png|jpe?g|avif)$/i.test(fileOnly) ? fileOnly : `${fileOnly}.webp`;
+      }
+
+      function attachImageFallback(imgEl, imgFile, maskEl = null) {
+        if (!imgEl) return;
+        if (typeof ZO.bindAssetErrorFallback === 'function') {
+          ZO.bindAssetErrorFallback(imgEl, imgFile, { maskEl });
+          if (imgEl.complete && imgEl.naturalWidth === 0) {
+            imgEl.onerror?.();
+          }
+        }
+      }
+
+      function loadAssetIntoImg(imgEl, itemOrFile, maskEl = null) {
+        if (!imgEl) return;
+        if (typeof ZO.attachSmartImage === 'function') {
+          ZO.attachSmartImage(imgEl, itemOrFile, { maskEl });
+        } else {
+          const file = typeof itemOrFile === 'object' ? cleanAssetFilename(itemOrFile.img, itemOrFile.slug) : cleanAssetFilename(itemOrFile);
+          imgEl.src = './assets/' + file;
+        }
+      }
+
+      function hexToRgb(hex) {
+        const clean = String(hex || '#18181B').replace('#', '').trim();
+        const full = clean.length === 3
+          ? clean.split('').map((ch) => ch + ch).join('')
+          : clean.padEnd(6, '0').slice(0, 6);
+        const num = parseInt(full, 16);
+        if (Number.isNaN(num)) return [24, 24, 27];
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rgbToHsl(r, g, b) {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        let h = 0;
+        let s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+            case gn: h = (bn - rn) / d + 2; break;
+            default: h = (rn - gn) / d + 4; break;
+          }
+          h *= 60;
+        }
+        return [h, s, l, max - min];
+      }
+
+      /* Genera la atmósfera oscura legible de la vista de producto a partir del hex/color real del calzado */
+      function buildShoeAtmosphere(hex, colorLabel, specText = '') {
+        const [r, g, b] = hexToRgb(hex);
+        const [h, s, l, delta] = rgbToHsl(r, g, b);
+        const hasRedAccent = /\b(red|rojo|roja)\b/i.test(specText);
+
+        /* Tonos claros: Blanco, Blanco hueso, Beige */
+        if (l >= 0.76) {
+          if (delta >= 0.04) {
+            return {
+              label: colorLabel || 'Marfil & Beige',
+              swatch: hex,
+              bgDeep: '#0B0907',
+              bgTint: '#2E261C',
+              bgEdge: '#18140F',
+              halo: hex,
+              haloSoft: 'rgba(234, 228, 215, 0.36)'
+            };
+          }
+          return {
+            label: colorLabel || 'Blanco & Acero',
+            swatch: hex,
+            bgDeep: '#080A0F',
+            bgTint: hasRedAccent ? '#34161D' : '#232B3B',
+            bgEdge: '#131720',
+            halo: hasRedAccent ? '#FF4D5E' : '#F1F5F9',
+            haloSoft: hasRedAccent ? 'rgba(255, 77, 94, 0.36)' : 'rgba(241, 245, 249, 0.34)'
+          };
+        }
+
+        /* Negro / Carbón profundo */
+        if (s < 0.18 && l < 0.24) {
+          return {
+            label: colorLabel || 'Negro Carbón',
+            swatch: hex,
+            bgDeep: '#050507',
+            bgTint: hasRedAccent ? '#2D0D14' : '#1C1E28',
+            bgEdge: '#0E1016',
+            halo: hasRedAccent ? '#FF3B4E' : '#F4F4F8',
+            haloSoft: hasRedAccent ? 'rgba(255, 59, 78, 0.36)' : 'rgba(244, 244, 248, 0.30)'
+          };
+        }
+
+        /* Gris neutro */
+        if (s < 0.14) {
+          return {
+            label: colorLabel || 'Gris Acero',
+            swatch: hex,
+            bgDeep: '#07080B',
+            bgTint: '#232730',
+            bgEdge: '#12151B',
+            halo: '#CBD5E1',
+            haloSoft: 'rgba(203, 213, 225, 0.34)'
+          };
+        }
+
+        /* Colores cromáticos: Azul marino, Verde oliva, Marrón, Camel */
+        const hRound = Math.round(h);
+        const sBg = Math.round(Math.min(68, Math.max(32, s * 86)));
+        const sHalo = Math.round(Math.min(90, Math.max(54, s * 115)));
+        const lHalo = Math.round(Math.min(72, Math.max(55, l * 100 + 20)));
+
+        return {
+          label: colorLabel || 'Edición Color',
+          swatch: hex,
+          bgDeep: `hsl(${hRound} ${Math.round(sBg * 0.72)}% 6%)`,
+          bgTint: `hsl(${hRound} ${sBg}% 19%)`,
+          bgEdge: `hsl(${hRound} ${Math.round(sBg * 0.82)}% 10%)`,
+          halo: `hsl(${hRound} ${sHalo}% ${lHalo}%)`,
+          haloSoft: `hsla(${hRound}, ${sHalo}%, ${lHalo}%, 0.38)`
+        };
+      }
+
+      function classifyColorFamily(colorName = '', hex = '') {
+        const c = colorName.toLowerCase();
+        if (c.includes('negro') || c.includes('gris')) return 'oscuro';
+        if (c.includes('blanco') || c.includes('beige') || c.includes('hueso')) return 'claro';
+        if (c.includes('azul') || c.includes('marino')) return 'marino';
+        if (c.includes('oliva') || c.includes('verde') || c.includes('marrón') || c.includes('marron') || c.includes('camel')) return 'tierra';
+        const [, s, l] = rgbToHsl(...hexToRgb(hex));
+        if (l >= 0.72) return 'claro';
+        if (l < 0.25 && s < 0.2) return 'oscuro';
+        return 'tierra';
+      }
+
+      function classifySilhouetteStyle(spec = '', uso = '') {
+        const txt = `${spec} ${uso}`.toLowerCase();
+        if (txt.includes('deportiva')) return 'deportiva';
+        if (txt.includes('silueta')) return 'casual';
+        return 'runner';
+      }
+
+      /* Normalizador unificado para que JSON externo y Fallback funcionen en Top 5, Catálogo, Ficha y Carrito */
+      function normalizeCatalogEntry(raw, idx = 0) {
+        const slug = String(raw.slug || raw.id || `modelo-${idx + 1}`).trim();
+        const img = cleanAssetFilename(raw.img, slug);
+        const marca = String(raw.marca || raw.brand || 'PENGUIN').trim();
+        const genero = String(raw.genero || 'HOMBRE').trim();
+        const tipo = String(raw.tipo || 'zapatilla').trim();
+        const nombre = String(raw.nombre || raw.name || slug).trim();
+        const precio = Number(raw.precio ?? raw.price ?? 199);
+        const antes = Number(raw.antes ?? raw.oldPrice ?? 350);
+        const disponible = Number(raw.disponible ?? 8);
+        const color = String(raw.color || 'Negro').trim();
+        const hex = String(raw.hex || '#18181B').trim();
+        const tallasRaw = Array.isArray(raw.tallas) ? raw.tallas : (Array.isArray(raw.sizes) ? raw.sizes : ['40', '41', '42', '43']);
+        const tallas = tallasRaw.map((t) => String(t).trim()).filter(Boolean);
+        const sizes = tallas.map((t) => Number(t)).filter((n) => !Number.isNaN(n));
+        const uso = String(raw.uso || 'Calle').trim();
+        const spec = String(raw.spec || `${marca} ${nombre}`).trim();
+
+        const skuMatch = nombre.match(/\b\d{6,8}-\d+\b/);
+        const skuCode = skuMatch ? skuMatch[0] : `ZO-${String(idx + 1).padStart(2, '0')}`;
+
+        return {
+          /* Propiedades originales del JSON */
+          slug,
+          img,
+          marca,
+          genero,
+          tipo,
+          nombre,
+          precio,
+          antes,
+          disponible,
+          color,
+          hex,
+          tallas,
+          uso,
+          spec,
+          /* Alias compatibles con Mitad 1 (renderTop5Bestsellers y carrito) */
+          id: slug,
+          brand: marca,
+          name: nombre,
+          price: precio,
+          oldPrice: antes,
+          sizes: sizes.length ? sizes : [40, 41, 42, 43],
+          sku: skuCode,
+          colorFamily: classifyColorFamily(color, hex),
+          styleKey: classifySilhouetteStyle(spec, uso),
+          atmosphere: buildShoeAtmosphere(hex, color, `${nombre} ${spec}`)
+        };
+      }
+
+      let CATALOG_DATA = FALLBACK_CATALOG_20.map(normalizeCatalogEntry);
+
+      /* Fetch a ./data/catalogo.json con fallback automático al array exacto de 20 productos */
+      async function resolveCatalogFromJsonOrFallback() {
+        try {
+          if (typeof ZO.loadCatalogWithFallback === 'function') {
+            const loaded = await ZO.loadCatalogWithFallback(FALLBACK_CATALOG_20);
+            if (Array.isArray(loaded) && loaded.length > 0) {
+              return loaded.map(normalizeCatalogEntry);
+            }
+          }
+          const response = await fetch('./data/catalogo.json', { cache: 'no-cache' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const payload = await response.json();
+          const list = Array.isArray(payload)
+            ? payload
+            : (Array.isArray(payload?.productos) ? payload.productos : (Array.isArray(payload?.items) ? payload.items : null));
+          if (!list || list.length === 0) throw new Error('JSON sin productos');
+          return list.map(normalizeCatalogEntry);
+        } catch {
+          return FALLBACK_CATALOG_20.map(normalizeCatalogEntry);
+        }
+      }
+
+      /* Teclado opcional (Izquierda/Derecha) para el carrusel de 3 slides del Hero sin alterar sus controles */
+      window.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'portada') return;
+        const activeTag = document.activeElement?.tagName || '';
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(activeTag)) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const dots = Array.from(document.querySelectorAll('#hero-dots .hero-dot'));
+        if (dots.length !== 3) return;
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const nextIdx = ((state.activeSlide || 0) + dir + dots.length) % dots.length;
+        dots[nextIdx]?.click();
+      });
+
+      /* 1. MONTAR VISTA CATÁLOGO (#catalogo -> 20 PARES) */
+      catalogoEl.classList.add('p2-catalog-view');
+      catalogoEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-view-top">
+            <button type="button" class="p2-pill-nav" data-go-route="#/">← Volver a Portada</button>
+            <button type="button" class="p2-pill-nav" data-go-route="#/recomendador">Ir al Recomendador Top 3 ↓</button>
+          </div>
+
+          <div class="p2-cat-head">
+            <div>
+              <span class="zo-kicker">Colección en Stock · Rutas ./assets/*.webp</span>
+              <h2 class="zo-section-title">Catálogo <span>Zona Outlet</span></h2>
+            </div>
+            <div class="p2-cat-head__right">
+              <span id="p2-cat-counter" class="p2-counter-badge" aria-live="polite">Mostrando 20 de 20 pares</span>
+              <button type="button" class="p2-inline-link js-open-szm">Guía de Tallas (US/EUR/CM)</button>
+            </div>
+          </div>
+
+          <div class="p2-filter-bar" role="region" aria-label="Filtros del catálogo">
+            <div class="p2-search-box">
+              <label for="p2-cat-q" class="sr-only">Buscar zapatilla por nombre, código o detalle</label>
+              <svg class="p2-search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.5 16.5"></path>
+              </svg>
+              <input
+                type="search"
+                id="p2-cat-q"
+                name="p2_cat_q"
+                class="p2-ctrl p2-ctrl--search"
+                placeholder="Buscar modelo, código, runner, color..."
+              >
+            </div>
+
+            <div>
+              <label for="p2-cat-brand" class="sr-only">Filtrar por marca</label>
+              <select id="p2-cat-brand" name="p2_cat_brand" class="p2-ctrl"></select>
+            </div>
+
+            <div>
+              <label for="p2-cat-color" class="sr-only">Filtrar por color</label>
+              <select id="p2-cat-color" name="p2_cat_color" class="p2-ctrl"></select>
+            </div>
+
+            <div>
+              <label for="p2-cat-size" class="sr-only">Filtrar por talla EUR</label>
+              <select id="p2-cat-size" name="p2_cat_size" class="p2-ctrl">
+                <option value="ALL">Talla: Todas</option>
+                ${ALL_SIZES.map((sz) => `<option value="${sz}">Talla EUR ${sz}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="p2-cat-sort" class="sr-only">Ordenar catálogo</label>
+              <select id="p2-cat-sort" name="p2_cat_sort" class="p2-ctrl">
+                <option value="featured">Orden: Destacados</option>
+                <option value="stock-desc">Mayor disponibilidad</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="name-asc">Nombre A–Z</option>
+              </select>
+            </div>
+
+            <button type="button" id="p2-cat-clear" class="p2-clear-btn">Limpiar</button>
+          </div>
+
+          <div id="p2-cat-grid" class="p2-cat-grid"></div>
+        </div>
+      `;
+
+      /* 2. MONTAR VISTA DE PRODUCTO (#detalle-producto -> #/producto/<slug>) */
+      detalleEl.classList.add('p2-product-view');
+      detalleEl.hidden = true;
+      detalleEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-prod-topbar">
+            <div class="p2-prod-nav">
+              <button type="button" id="p2-prod-back" class="p2-pill-nav">← Volver</button>
+              <button type="button" class="p2-pill-nav" data-go-route="#/catalogo">Catálogo Completo</button>
+              <button type="button" id="p2-prod-prev" class="p2-pill-nav" aria-label="Modelo anterior">←</button>
+              <button type="button" id="p2-prod-next" class="p2-pill-nav" aria-label="Siguiente modelo">→</button>
+            </div>
+
+            <div class="p2-tone-badge" aria-live="polite">
+              <span class="p2-tone-badge__dot" aria-hidden="true"></span>
+              <span id="p2-prod-tone-lbl">Color del par · Blanco hueso</span>
+            </div>
+          </div>
+
+          <div class="p2-prod-header">
+            <span id="p2-prod-meta" class="p2-prod-meta">PENGUIN · HOMBRE · CALLE</span>
+            <h2 id="p2-prod-title" class="p2-prod-title">GROU OFF WHITE NAVY 06161000-1</h2>
+          </div>
+
+          <div class="p2-prod-arena">
+            <div id="p2-specs-left" class="p2-specs-side p2-specs-side--left" aria-label="Especificaciones del modelo"></div>
+
+            <div class="p2-portal-column">
+              <div id="p2-portal-circle" class="p2-portal-giant" data-fit-mode="full">
+                <div class="p2-portal-bloom" aria-hidden="true"></div>
+                <svg class="p2-portal-ticks" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                  <circle cx="110" cy="110" r="107" stroke="rgba(255,255,255,0.26)" stroke-width="1.2" stroke-dasharray="3 9" />
+                </svg>
+
+                <div class="p2-portal-disc">
+                  <img id="p2-prod-img" class="p2-portal-img" alt="Zapatilla seleccionada Zona Outlet">
+                  <div class="p2-portal-inner-glow" aria-hidden="true"></div>
+                </div>
+
+                <div class="p2-portal-arc" aria-hidden="true"></div>
+              </div>
+
+              <div class="p2-fit-toggle" role="group" aria-label="Modo de encuadre de la fotografía">
+                <button
+                  type="button"
+                  id="p2-frame-cover-btn"
+                  class="p2-fit-btn"
+                  data-fit-set="cover"
+                  aria-pressed="false"
+                >
+                  Encuadre circular
+                </button>
+                <button
+                  type="button"
+                  id="p2-frame-full-btn"
+                  class="p2-fit-btn is-active"
+                  data-fit-set="full"
+                  aria-pressed="true"
+                >
+                  Vista completa
+                </button>
+              </div>
+            </div>
+
+            <div id="p2-specs-right" class="p2-specs-side p2-specs-side--right" aria-label="Disponibilidad y detalles comerciales"></div>
+          </div>
+
+          <div class="p2-prod-dock">
+            <div>
+              <div class="p2-sizes-head">
+                <span>Selecciona tu talla EUR disponible:</span>
+                <button type="button" class="p2-inline-link js-open-szm" style="font-size:0.78rem;">Ver Guía US / EUR / CM</button>
+              </div>
+              <div id="p2-prod-sizes" class="p2-sizes-row" role="group" aria-label="Tallas disponibles"></div>
+            </div>
+
+            <div class="p2-pricebox">
+              <div class="p2-pricebox__row">
+                <span id="p2-prod-old" class="p2-pricebox__old">S/ 350</span>
+                <strong id="p2-prod-now" class="p2-pricebox__now">S/ 199</strong>
+              </div>
+              <span id="p2-prod-duo" class="p2-pricebox__duo">Promo 2+ pares: S/ 189 c/u</span>
+            </div>
+
+            <div class="p2-prod-ctas">
+              <button type="button" id="p2-prod-add" class="zo-btn zo-btn--primary">
+                Agregar a Mi Pedido
+              </button>
+              <a
+                id="p2-prod-wa"
+                href="https://api.whatsapp.com/send?text="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="zo-btn zo-btn--ghost"
+              >
+                WhatsApp ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      /* 3. MONTAR RECOMENDADOR POR GUSTOS (#recomendador) */
+      recomendadorEl.classList.add('p2-rec-section');
+      recomendadorEl.hidden = true;
+      recomendadorEl.innerHTML = `
+        <div class="zo-wrap">
+          <div class="p2-rec-head">
+            <div>
+              <span class="zo-kicker">Selección Inteligente por Afinidad</span>
+              <h2 class="zo-section-title">Recomendador <span>Top 3</span></h2>
+            </div>
+            <p class="p2-rec-lead">
+              Filtra por marca, estilo de silueta, gama de color, talla EUR y presupuesto máximo en soles para encontrar tus 3 mejores pares con stock disponible.
+            </p>
+          </div>
+
+          <div class="p2-rec-grid">
+            <div class="p2-rec-form" role="region" aria-label="Preferencias de búsqueda personalizada">
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">1. Marca preferida</span>
+                <div id="p2-rec-brands" class="p2-chips" role="radiogroup" aria-label="Marca preferida" data-rec-group="brand"></div>
+              </div>
+
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">2. Uso y silueta</span>
+                <div class="p2-chips" role="radiogroup" aria-label="Uso y silueta" data-rec-group="style">
+                  <button type="button" role="radio" aria-checked="true" class="p2-chip is-active" data-rec-val="ALL">Calle (Todos)</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="runner">Runner Urbano</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="deportiva">Deportiva</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="casual">Silueta Casual</button>
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <span class="p2-rec-lbl">3. Gama de color</span>
+                <div class="p2-chips" role="radiogroup" aria-label="Gama de color" data-rec-group="colorFamily">
+                  <button type="button" role="radio" aria-checked="true" class="p2-chip is-active" data-rec-val="ALL">Cualquiera</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="oscuro">Negro / Gris</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="claro">Blanco / Beige</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="marino">Azul Marino</button>
+                  <button type="button" role="radio" aria-checked="false" class="p2-chip" data-rec-val="tierra">Oliva / Marrón / Camel</button>
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <div class="p2-rec-lbl-row">
+                  <span class="p2-rec-lbl">4. Tu talla EUR</span>
+                  <button type="button" class="p2-inline-link js-open-szm" style="font-size:0.75rem;">Tabla CM</button>
+                </div>
+                <div class="p2-chips" role="radiogroup" aria-label="Talla EUR" data-rec-group="size">
+                  ${REC_SIZES.map((sz) => `
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="${sz === 41}"
+                      class="p2-chip p2-chip--sz ${sz === 41 ? 'is-active' : ''}"
+                      data-rec-val="${sz}"
+                    >${sz}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="p2-rec-group">
+                <div class="p2-rec-lbl-row">
+                  <label for="p2-rec-budget" class="p2-rec-lbl">5. Presupuesto máximo</label>
+                  <output id="p2-rec-budget-out" for="p2-rec-budget" class="p2-budget-tag">Hasta S/ 220</output>
+                </div>
+                <input
+                  type="range"
+                  id="p2-rec-budget"
+                  name="p2_rec_budget"
+                  class="p2-slider"
+                  min="150"
+                  max="320"
+                  step="10"
+                  value="220"
+                >
+              </div>
+
+              <div class="p2-rec-foot">
+                <span id="p2-rec-count-note">Evaluando los 20 modelos del catálogo</span>
+                <button type="button" id="p2-rec-reset" class="p2-inline-link" style="font-size:0.76rem;">Restablecer</button>
+              </div>
+            </div>
+
+            <div id="p2-rec-list" class="p2-top3-list" aria-live="polite"></div>
+          </div>
+        </div>
+      `;
+
+      /* 4. MONTAR DRAWER DE MI PEDIDO (#drawer) Y #footer-extra */
+      drawerEl.innerHTML = `
+        <div class="p2-drw-head">
+          <div class="p2-drw-title">
+            <span>Mi Pedido</span>
+            <span id="p2-drw-qty" class="zo-count-badge">0</span>
+          </div>
+          <button type="button" id="p2-drw-close" class="p2-x-btn" aria-label="Cerrar Mi Pedido">✕</button>
+        </div>
+
+        <div class="p2-drw-body">
+          <div id="p2-drw-list" class="p2-bag-list"></div>
+
+          <div>
+            <span style="display:block;font-size:0.73rem;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">
+              Modalidad de entrega
+            </span>
+            <div class="p2-ship-switch" role="radiogroup" aria-label="Modalidad de entrega">
+              <button type="button" class="p2-ship-opt is-active" data-ship-mode="lima" role="radio" aria-checked="true">
+                <strong>Delivery Lima</strong>
+                <span>S/ 12.00 ref. · 24–48 h</span>
+              </button>
+              <button type="button" class="p2-ship-opt" data-ship-mode="provincia" role="radio" aria-checked="false">
+                <strong>Envío a Provincia</strong>
+                <span>S/ 18.00 ref. · Shalom / Olva</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p2-drw-grid2">
+            <div class="p2-fblock">
+              <label for="p2-drw-name">Tu nombre (opcional)</label>
+              <input type="text" id="p2-drw-name" name="p2_drw_name" class="p2-ctrl" placeholder="Ej. Rodrigo" autocomplete="name">
+            </div>
+            <div class="p2-fblock">
+              <label for="p2-drw-city">Distrito o Ciudad</label>
+              <input type="text" id="p2-drw-city" name="p2_drw_city" class="p2-ctrl" placeholder="Ej. Miraflores / Arequipa" autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="p2-fblock">
+            <label for="p2-drw-msg">Mensaje listo para WhatsApp</label>
+            <textarea id="p2-drw-msg" name="p2_drw_msg" class="p2-wa-box" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="p2-drw-foot">
+          <div class="p2-sum-table">
+            <div class="p2-sum-line">
+              <span>Subtotal calzado</span>
+              <span id="p2-sum-sub">S/ 0.00</span>
+            </div>
+            <div id="p2-sum-disc-row" class="p2-sum-line p2-sum-line--promo" hidden>
+              <span>Promo Dúo (-S/ 10 c/u)</span>
+              <span id="p2-sum-disc">-S/ 0.00</span>
+            </div>
+            <div class="p2-sum-line">
+              <span id="p2-sum-ship-lbl">Delivery Lima (ref.)</span>
+              <span id="p2-sum-ship">S/ 12.00</span>
+            </div>
+            <div class="p2-sum-line p2-sum-line--total">
+              <span>Total estimado</span>
+              <strong id="p2-sum-total">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <div class="p2-drw-btns">
+            <a
+              id="p2-drw-wa"
+              href="https://api.whatsapp.com/send?text="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="zo-btn zo-btn--primary"
+            >
+              Pedir por WhatsApp ↗
+            </a>
+            <button type="button" id="p2-drw-copy" class="zo-btn zo-btn--ghost">Copiar</button>
+          </div>
+        </div>
+      `;
+
+      footerExtraEl.innerHTML = `
+        <div class="p2-foot-columns">
+          <div class="p2-foot-col">
+            <h3>Zona Outlet · Perú</h3>
+            <p>Calzado deportivo y urbano original en caja de serie con Promo Dúo (-S/ 10 c/u llevando 2 o más pares) y despachos a Lima y provincias.</p>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Colecciones</h3>
+            <ul id="p2-foot-brands"></ul>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Explorar</h3>
+            <ul>
+              <li><button type="button" class="p2-foot-link" data-go-route="#/">Portada (5 más vendidas)</button></li>
+              <li><button type="button" class="p2-foot-link" data-go-route="#/catalogo">Catálogo completo</button></li>
+              <li><button type="button" class="p2-foot-link" id="p2-foot-rec" data-go-route="#/recomendador">Recomendador por gustos</button></li>
+              <li><button type="button" class="p2-foot-link js-open-szm">Guía de Tallas US / EUR / CM</button></li>
+              <li><button type="button" class="p2-foot-link" id="p2-foot-bag">Abrir Mi Pedido</button></li>
+            </ul>
+          </div>
+          <div class="p2-foot-col">
+            <h3>Logística</h3>
+            <ul>
+              <li>Delivery Lima: S/ 12 ref. (24–48 h)</li>
+              <li>Provincias: S/ 18 ref. (Shalom / Olva)</li>
+              <li><a href="https://www.facebook.com/people/Zona-Outlet/61553299020498/" target="_blank" rel="noopener noreferrer">Lotes en Facebook Oficial ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      `;
+
+      /* ESTADO Y RENDERIZADO DEL CATÁLOGO */
+      const catFilters = {
+        q: '',
+        brand: 'ALL',
+        color: 'ALL',
+        size: 'ALL',
+        sort: 'featured'
+      };
+
+      const quickSizesMap = new Map();
+      let currentProduct = CATALOG_DATA[0];
+      let currentProductSize = CATALOG_DATA[0].sizes[0] || 41;
+      let currentFitMode = 'full';
+      let previousListRoute = '#/';
+
+      const elQ = document.getElementById('p2-cat-q');
+      const elBrand = document.getElementById('p2-cat-brand');
+      const elColor = document.getElementById('p2-cat-color');
+      const elSize = document.getElementById('p2-cat-size');
+      const elSort = document.getElementById('p2-cat-sort');
+      const elClear = document.getElementById('p2-cat-clear');
+      const elCounter = document.getElementById('p2-cat-counter');
+      const elGrid = document.getElementById('p2-cat-grid');
+      const recBrandsWrap = document.getElementById('p2-rec-brands');
+      const footBrandsWrap = document.getElementById('p2-foot-brands');
+
+      const recPrefs = {
+        brand: 'ALL',
+        style: 'ALL',
+        colorFamily: 'ALL',
+        size: 41,
+        budget: 220
+      };
+
+      function seedDefaultQuickSizes() {
+        CATALOG_DATA.forEach((item) => {
+          if (!quickSizesMap.has(item.slug)) {
+            quickSizesMap.set(item.slug, item.sizes[Math.floor(item.sizes.length / 2)] || 41);
+          }
+        });
+      }
+
+      function populateDynamicSelectors() {
+        const uniqueBrands = [...new Set(CATALOG_DATA.map((m) => m.marca))];
+        const uniqueColors = [...new Set(CATALOG_DATA.map((m) => m.color))];
+
+        elBrand.innerHTML = `<option value="ALL">Marca: Todas (${uniqueBrands.length})</option>` +
+          uniqueBrands.map((b) => `<option value="${b}">${b}</option>`).join('');
+        if (!uniqueBrands.includes(catFilters.brand)) catFilters.brand = 'ALL';
+        elBrand.value = catFilters.brand;
+
+        elColor.innerHTML = `<option value="ALL">Color: Todos (${uniqueColors.length})</option>` +
+          uniqueColors.map((c) => `<option value="${c}">${c}</option>`).join('');
+        if (!uniqueColors.includes(catFilters.color)) catFilters.color = 'ALL';
+        elColor.value = catFilters.color;
+
+        recBrandsWrap.innerHTML = [
+          `<button type="button" role="radio" aria-checked="${recPrefs.brand === 'ALL'}" class="p2-chip ${recPrefs.brand === 'ALL' ? 'is-active' : ''}" data-rec-val="ALL">Cualquiera</button>`,
+          ...uniqueBrands.map((b) => `
+            <button type="button" role="radio" aria-checked="${recPrefs.brand === b}" class="p2-chip ${recPrefs.brand === b ? 'is-active' : ''}" data-rec-val="${b}">${b}</button>
+          `)
+        ].join('');
+
+        recBrandsWrap.querySelectorAll('.p2-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            recPrefs.brand = chip.dataset.recVal;
+            recBrandsWrap.querySelectorAll('.p2-chip').forEach((c) => {
+              const active = c === chip;
+              c.classList.toggle('is-active', active);
+              c.setAttribute('aria-checked', String(active));
+            });
+            renderRecommenderTop3();
+          });
+        });
+
+        const colorLinks = uniqueColors.slice(0, 4);
+        footBrandsWrap.innerHTML = [
+          ...uniqueBrands.map((b) => `<li><button type="button" class="p2-foot-link" data-foot-brand="${b}">Colección ${b}</button></li>`),
+          ...colorLinks.map((c) => `<li><button type="button" class="p2-foot-link" data-foot-color="${c}">Tono ${c}</button></li>`)
+        ].join('');
+
+        footBrandsWrap.querySelectorAll('[data-foot-brand]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            resetCatalogFilters();
+            catFilters.brand = btn.dataset.footBrand;
+            elBrand.value = catFilters.brand;
+            renderCatalog();
+            goToRoute('#/catalogo');
+          });
+        });
+
+        footBrandsWrap.querySelectorAll('[data-foot-color]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            resetCatalogFilters();
+            catFilters.color = btn.dataset.footColor;
+            elColor.value = catFilters.color;
+            renderCatalog();
+            goToRoute('#/catalogo');
+          });
+        });
+
+        const recNoteEl = document.getElementById('p2-rec-count-note');
+        if (recNoteEl) {
+          recNoteEl.textContent = `Evaluando los ${CATALOG_DATA.length} modelos del catálogo`;
+        }
+      }
+
+      function getFilteredShoes() {
+        const query = catFilters.q.trim().toLowerCase();
+        const items = CATALOG_DATA.filter((item) => {
+          if (catFilters.brand !== 'ALL' && item.marca !== catFilters.brand) return false;
+          if (catFilters.color !== 'ALL' && item.color !== catFilters.color) return false;
+          if (catFilters.size !== 'ALL' && !item.sizes.includes(Number(catFilters.size))) return false;
+          if (query) {
+            const hay = `${item.nombre} ${item.marca} ${item.color} ${item.spec} ${item.uso} ${item.genero} ${item.slug}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (catFilters.sort === 'stock-desc') {
+          items.sort((a, b) => b.disponible - a.disponible);
+        } else if (catFilters.sort === 'price-asc') {
+          items.sort((a, b) => a.precio - b.precio);
+        } else if (catFilters.sort === 'price-desc') {
+          items.sort((a, b) => b.precio - a.precio);
+        } else if (catFilters.sort === 'name-asc') {
+          items.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+        }
+        return items;
+      }
+
+      function renderCatalog() {
+        const list = getFilteredShoes();
+        const totalCount = CATALOG_DATA.length;
+        elCounter.textContent = `Mostrando ${list.length} de ${totalCount} pares`;
+
+        const dirty =
+          catFilters.q !== '' ||
+          catFilters.brand !== 'ALL' ||
+          catFilters.color !== 'ALL' ||
+          catFilters.size !== 'ALL' ||
+          catFilters.sort !== 'featured';
+        elClear.classList.toggle('is-dirty', dirty);
+
+        if (list.length === 0) {
+          elGrid.innerHTML = `
+            <div class="p2-empty-box">
+              <strong style="font-size:1.1rem;color:var(--ink-pure);">No encontramos zapatillas con esos filtros</strong>
+              <p style="font-size:0.86rem;color:var(--ink-muted);">Prueba seleccionando otra talla o restablece el catálogo completo.</p>
+              <button type="button" id="p2-empty-restore" class="zo-btn zo-btn--ghost" style="margin-top:4px;">Ver los ${totalCount} pares</button>
+            </div>
+          `;
+          document.getElementById('p2-empty-restore')?.addEventListener('click', resetCatalogFilters);
+          return;
+        }
+
+        elGrid.innerHTML = list.map((item, idx) => {
+          const pct = item.antes > item.precio
+            ? Math.round(((item.antes - item.precio) / item.antes) * 100)
+            : 0;
+          if (catFilters.size !== 'ALL' && item.sizes.includes(Number(catFilters.size))) {
+            quickSizesMap.set(item.slug, Number(catFilters.size));
+          }
+          const pickedSz = quickSizesMap.get(item.slug) || item.sizes[0];
+          const delay = Math.min(idx * 24, 220);
+          const safeName = `p2_qsz_${item.slug.replace(/-/g, '_')}`;
+          const imgSrc = './assets/' + item.img;
+
+          return `
+            <article class="p2-card" style="--stagger:${delay}ms;">
+              <div
+                class="p2-card__box"
+                role="button"
+                tabindex="0"
+                data-open-prod="${item.slug}"
+                aria-label="Abrir ficha de ${item.nombre}"
+              >
+                ${pct > 0 ? `<span class="p2-card__disc">-${pct}%</span>` : ''}
+                <span class="p2-card__swatch" style="--swatch:${item.hex};" title="Color: ${item.color}"></span>
+                <img
+                  class="p2-card__img"
+                  src="${imgSrc}"
+                  data-cat-file="${item.img}"
+                  alt="${item.nombre}"
+                  loading="lazy"
+                >
+                <span class="p2-card__stock">${item.disponible} disp.</span>
+                <span class="p2-card__cta-tag">Ver ficha →</span>
+              </div>
+
+              <div class="p2-card__info" data-open-prod="${item.slug}">
+                <div>
+                  <p class="p2-card__brand">${item.marca} · ${item.color}</p>
+                  <h3 class="p2-card__title">${item.nombre}</h3>
+                </div>
+                <div class="p2-card__prices">
+                  <strong class="p2-card__now">S/ ${item.precio}</strong>
+                  <span class="p2-card__old">S/ ${item.antes}</span>
+                </div>
+              </div>
+
+              <p class="p2-card__spec">${item.spec}</p>
+
+              <div class="p2-card__foot">
+                <label for="p2-qsz-${item.slug}" class="sr-only">Seleccionar talla EUR para ${item.nombre}</label>
+                <select id="p2-qsz-${item.slug}" name="${safeName}" class="p2-card__sz" data-qsz-item="${item.slug}">
+                  ${item.sizes.map((sz) => `<option value="${sz}" ${sz === pickedSz ? 'selected' : ''}>EUR ${sz}</option>`).join('')}
+                </select>
+                <button type="button" class="p2-card__open" data-open-prod="${item.slug}">Especificaciones</button>
+                <button type="button" class="p2-card__add" data-qadd-item="${item.slug}">+ Pedido</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        elGrid.querySelectorAll('[data-cat-file]').forEach((img) => {
+          attachImageFallback(img, img.getAttribute('data-cat-file'));
+        });
+
+        elGrid.querySelectorAll('[data-open-prod]').forEach((node) => {
+          const slug = node.dataset.openProd;
+          const openFn = () => goToRoute(`#/producto/${slug}`);
+          node.addEventListener('click', openFn);
+          if (node.hasAttribute('tabindex')) {
+            node.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openFn();
+              }
+            });
+          }
+        });
+
+        elGrid.querySelectorAll('[data-qsz-item]').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            quickSizesMap.set(sel.dataset.qszItem, Number(sel.value));
+          });
+        });
+
+        elGrid.querySelectorAll('[data-qadd-item]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CATALOG_DATA.find((m) => m.slug === btn.dataset.qaddItem);
+            if (!item) return;
+            const sz = quickSizesMap.get(item.slug) || item.sizes[0];
+            pushToBag(item, sz);
+          });
+        });
+      }
+
+      function resetCatalogFilters() {
+        catFilters.q = '';
+        catFilters.brand = 'ALL';
+        catFilters.color = 'ALL';
+        catFilters.size = 'ALL';
+        catFilters.sort = 'featured';
+        elQ.value = '';
+        elBrand.value = 'ALL';
+        elColor.value = 'ALL';
+        elSize.value = 'ALL';
+        elSort.value = 'featured';
+        renderCatalog();
+      }
+
+      elQ.addEventListener('input', () => { catFilters.q = elQ.value; renderCatalog(); });
+      elBrand.addEventListener('change', () => { catFilters.brand = elBrand.value; renderCatalog(); });
+      elColor.addEventListener('change', () => { catFilters.color = elColor.value; renderCatalog(); });
+      elSize.addEventListener('change', () => { catFilters.size = elSize.value; renderCatalog(); });
+      elSort.addEventListener('change', () => { catFilters.sort = elSort.value; renderCatalog(); });
+      elClear.addEventListener('click', resetCatalogFilters);
+
+      /* LÓGICA DE LA VISTA DE PRODUCTO (#/producto/<slug>) */
+      const portalCircleEl = document.getElementById('p2-portal-circle');
+      const prodImgEl = document.getElementById('p2-prod-img');
+      const prodToneLbl = document.getElementById('p2-prod-tone-lbl');
+      const prodMetaEl = document.getElementById('p2-prod-meta');
+      const prodTitleEl = document.getElementById('p2-prod-title');
+      const specsLeftEl = document.getElementById('p2-specs-left');
+      const specsRightEl = document.getElementById('p2-specs-right');
+      const prodSizesEl = document.getElementById('p2-prod-sizes');
+      const prodOldEl = document.getElementById('p2-prod-old');
+      const prodNowEl = document.getElementById('p2-prod-now');
+      const prodDuoEl = document.getElementById('p2-prod-duo');
+      const prodWaEl = document.getElementById('p2-prod-wa');
+      const btnFitCover = document.getElementById('p2-frame-cover-btn');
+      const btnFitFull = document.getElementById('p2-frame-full-btn');
+
+      function setPortalFitMode(mode) {
+        currentFitMode = mode === 'cover' ? 'cover' : 'full';
+        portalCircleEl.setAttribute('data-fit-mode', currentFitMode);
+        const isCover = currentFitMode === 'cover';
+        btnFitCover.classList.toggle('is-active', isCover);
+        btnFitCover.setAttribute('aria-pressed', String(isCover));
+        btnFitFull.classList.toggle('is-active', !isCover);
+        btnFitFull.setAttribute('aria-pressed', String(!isCover));
+      }
+
+      btnFitCover.addEventListener('click', () => setPortalFitMode('cover'));
+      btnFitFull.addEventListener('click', () => setPortalFitMode('full'));
+
+      function applyShoePalette(theme) {
+        detalleEl.style.setProperty('--p-bg-deep', theme.bgDeep);
+        detalleEl.style.setProperty('--p-bg-tint', theme.bgTint);
+        detalleEl.style.setProperty('--p-bg-edge', theme.bgEdge);
+        detalleEl.style.setProperty('--p-halo', theme.halo);
+        detalleEl.style.setProperty('--p-halo-soft', theme.haloSoft);
+        prodToneLbl.textContent = `Color · ${theme.label}`;
+        if (metaThemeEl) {
+          metaThemeEl.setAttribute('content', theme.bgDeep);
+        }
+      }
+
+      function updateDirectProductWhatsApp() {
+        const msg = `Hola *Zona Outlet*, deseo consultar stock del modelo *${currentProduct.nombre}* (${currentProduct.marca} · ${currentProduct.color}) en *Talla EUR ${currentProductSize}* (S/ ${currentProduct.precio}).`;
+        prodWaEl.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderProductSizes(item) {
+        const pref = quickSizesMap.get(item.slug);
+        if (!item.sizes.includes(currentProductSize)) {
+          currentProductSize = item.sizes.includes(pref) ? pref : item.sizes[0];
+        }
+
+        prodSizesEl.innerHTML = ALL_SIZES.map((sz) => {
+          const ok = item.sizes.includes(sz);
+          const sel = ok && sz === currentProductSize;
+          return `
+            <button
+              type="button"
+              class="p2-sz-btn ${sel ? 'is-selected' : ''}"
+              data-prod-sz="${sz}"
+              ${ok ? '' : 'disabled'}
+              aria-pressed="${sel}"
+            >${sz}</button>
+          `;
+        }).join('');
+
+        prodSizesEl.querySelectorAll('.p2-sz-btn:not(:disabled)').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentProductSize = Number(btn.dataset.prodSz);
+            quickSizesMap.set(item.slug, currentProductSize);
+            renderProductSizes(item);
+            updateDirectProductWhatsApp();
+          });
+        });
+      }
+
+      function paintProductSheet(slug, preferredSize = null) {
+        const item = CATALOG_DATA.find((m) => m.slug === slug || m.id === slug) || CATALOG_DATA[0];
+        currentProduct = item;
+        state.activeProductId = item.slug;
+
+        if (preferredSize && item.sizes.includes(preferredSize)) {
+          currentProductSize = preferredSize;
+          quickSizesMap.set(item.slug, preferredSize);
+        } else if (quickSizesMap.has(item.slug)) {
+          currentProductSize = quickSizesMap.get(item.slug);
+        }
+
+        applyShoePalette(item.atmosphere);
+
+        prodMetaEl.textContent = `${item.marca} · ${item.genero} · SKU ${item.sku} · ${item.uso.toUpperCase()}`;
+        prodTitleEl.textContent = item.nombre;
+        prodOldEl.textContent = `S/ ${item.antes}`;
+        prodNowEl.textContent = `S/ ${item.precio}`;
+        prodDuoEl.textContent = `Promo 2+ pares: S/ ${Math.max(0, item.precio - 10)} c/u`;
+
+        prodImgEl.alt = `${item.nombre} — Zona Outlet`;
+        loadAssetIntoImg(prodImgEl, item, portalCircleEl);
+
+        const ahorroSoles = Math.max(0, item.antes - item.precio);
+
+        specsLeftEl.innerHTML = `
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">01 · Diseño &amp; Silueta</span>
+            <strong class="p2-spec-card__v">${item.spec}</strong>
+            <p class="p2-spec-card__d">Colección ${item.marca} (${item.genero}) en categoría ${item.tipo}.</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">02 · Color Original</span>
+            <strong class="p2-spec-card__v">${item.color} (${item.hex.toUpperCase()})</strong>
+            <p class="p2-spec-card__d">Acabado de fábrica verificado con código de referencia ${item.sku}.</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">03 · Tallas Disponibles</span>
+            <strong class="p2-spec-card__v">EUR ${item.tallas.join(' · ')}</strong>
+            <p class="p2-spec-card__d">Revisa la equivalencia exacta en centímetros en la Guía de Tallas.</p>
+          </div>
+        `;
+
+        specsRightEl.innerHTML = `
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">04 · Uso Recomendado</span>
+            <strong class="p2-spec-card__v">${item.uso} &amp; Rutina Diaria</strong>
+            <p class="p2-spec-card__d">Pisada estable y confortable pensada para desplazamientos urbanos.</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">05 · Stock Disponible</span>
+            <strong class="p2-spec-card__v">${item.disponible} ${item.disponible === 1 ? 'par disponible' : 'pares disponibles'}</strong>
+            <p class="p2-spec-card__d">Se entrega en caja de serie lista para envío a Lima y provincias.</p>
+          </div>
+          <div class="p2-spec-card">
+            <span class="p2-spec-card__k">06 · Beneficio Outlet</span>
+            <strong class="p2-spec-card__v">Ahorras S/ ${ahorroSoles}</strong>
+            <p class="p2-spec-card__d">Precio regular S/ ${item.antes}. Llevando 2+ pares queda en S/ ${Math.max(0, item.precio - 10)} c/u.</p>
+          </div>
+        `;
+
+        renderProductSizes(item);
+        updateDirectProductWhatsApp();
+      }
+
+      document.getElementById('p2-prod-back').addEventListener('click', () => {
+        goToRoute(previousListRoute);
+      });
+
+      document.getElementById('p2-prod-prev').addEventListener('click', () => {
+        const idx = CATALOG_DATA.findIndex((m) => m.slug === currentProduct.slug);
+        const prev = CATALOG_DATA[(idx - 1 + CATALOG_DATA.length) % CATALOG_DATA.length];
+        goToRoute(`#/producto/${prev.slug}`, { scrollTop: false });
+      });
+
+      document.getElementById('p2-prod-next').addEventListener('click', () => {
+        const idx = CATALOG_DATA.findIndex((m) => m.slug === currentProduct.slug);
+        const next = CATALOG_DATA[(idx + 1) % CATALOG_DATA.length];
+        goToRoute(`#/producto/${next.slug}`, { scrollTop: false });
+      });
+
+      document.getElementById('p2-prod-add').addEventListener('click', () => {
+        pushToBag(currentProduct, currentProductSize);
+      });
+
+      /* ENRUTADOR SPA UNIFICADO (#/, #/catalogo, #/recomendador, #/producto/<slug>) */
+      function parseBrowserRoute() {
+        const hash = (window.location.hash || '').trim();
+        const params = new URLSearchParams(window.location.search);
+
+        if (hash.startsWith('#/producto/')) {
+          const slug = decodeURIComponent(hash.slice('#/producto/'.length)).split('?')[0].trim();
+          return { view: 'producto', slug };
+        }
+        if (hash.startsWith('#producto-')) {
+          const slug = decodeURIComponent(hash.slice('#producto-'.length)).trim();
+          return { view: 'producto', slug };
+        }
+        if (params.get('producto')) {
+          return { view: 'producto', slug: params.get('producto').trim() };
+        }
+        if (hash === '#/recomendador' || hash === '#recomendador' || params.get('vista') === 'recomendador') {
+          return { view: 'catalogo', focusRec: true };
+        }
+        if (
+          hash === '#/catalogo' ||
+          hash.startsWith('#/catalogo?') ||
+          hash === '#catalogo' ||
+          params.get('vista') === 'catalogo'
+        ) {
+          return { view: 'catalogo', focusRec: false };
+        }
+        return { view: 'portada' };
+      }
+
+      function syncNavbarActiveState(activeKey) {
+        document.querySelectorAll('.zo-nav-pills .zo-nav-pill').forEach((pill) => {
+          const v = pill.getAttribute('data-nav-view');
+          const s = pill.getAttribute('data-nav-scroll');
+          const isMatch =
+            (activeKey === 'portada' && v === 'portada') ||
+            (activeKey === 'catalogo' && v === 'catalogo') ||
+            (activeKey === 'recomendador' && s === 'recomendador');
+          pill.classList.toggle('is-active', isMatch);
+        });
+      }
+
+      function applyRoute(routeObj, options = {}) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (routeObj.view === 'producto') {
+          const targetItem = CATALOG_DATA.find((m) => m.slug === routeObj.slug || m.id === routeObj.slug) || CATALOG_DATA[0];
+          state.currentView = 'producto';
+          portadaEl.hidden = true;
+          catalogoEl.hidden = true;
+          recomendadorEl.hidden = true;
+          detalleEl.hidden = false;
+
+          syncNavbarActiveState('catalogo');
+          paintProductSheet(targetItem.slug, options.preferredSize || null);
+
+          if (options.scrollTop !== false) {
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }
+          return;
+        }
+
+        if (metaThemeEl) {
+          metaThemeEl.setAttribute('content', '#08080B');
+        }
+
+        if (routeObj.view === 'catalogo') {
+          state.currentView = 'catalogo';
+          previousListRoute = routeObj.focusRec ? '#/recomendador' : '#/catalogo';
+          portadaEl.hidden = true;
+          detalleEl.hidden = true;
+          catalogoEl.hidden = false;
+          recomendadorEl.hidden = false;
+
+          if (routeObj.focusRec || options.focusRec) {
+            syncNavbarActiveState('recomendador');
+            requestAnimationFrame(() => {
+              recomendadorEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+            });
+          } else {
+            syncNavbarActiveState('catalogo');
+            if (options.scrollTop !== false) {
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            }
+          }
+          return;
+        }
+
+        /* Vista Portada (#/) — mantiene activo el carrusel de 3 slides */
+        state.currentView = 'portada';
+        previousListRoute = '#/';
+        catalogoEl.hidden = true;
+        recomendadorEl.hidden = true;
+        detalleEl.hidden = true;
+        portadaEl.hidden = false;
+
+        syncNavbarActiveState('portada');
+        if (options.scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      }
+
+      function goToRoute(targetHash, options = {}) {
+        let nextHash = '#/';
+        let routeObj = { view: 'portada' };
+
+        if (targetHash.startsWith('#/producto/')) {
+          const slug = targetHash.slice('#/producto/'.length).trim();
+          nextHash = `#/producto/${slug}`;
+          routeObj = { view: 'producto', slug };
+        } else if (targetHash === '#/recomendador' || targetHash === 'recomendador') {
+          nextHash = '#/recomendador';
+          routeObj = { view: 'catalogo', focusRec: true };
+        } else if (targetHash === '#/catalogo' || targetHash === 'catalogo') {
+          nextHash = '#/catalogo';
+          routeObj = { view: 'catalogo', focusRec: false };
+        } else {
+          nextHash = window.location.pathname || './';
+          routeObj = { view: 'portada' };
+        }
+
+        if (options.pushHistory !== false) {
+          try {
+            history.pushState(routeObj, '', nextHash);
+          } catch {
+            window.location.hash = nextHash.startsWith('#') ? nextHash : '';
+          }
+        }
+
+        applyRoute(routeObj, options);
+      }
+
+      /* Intercepta solo enlaces de navegación SPA sin tocar los controles del Hero (#hero-dots / #hero-autoplay-btn) */
+      window.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        const navViewEl = e.target.closest('[data-nav-view]');
+        if (navViewEl) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const v = navViewEl.getAttribute('data-nav-view');
+          goToRoute(v === 'catalogo' ? '#/catalogo' : '#/');
+          return;
+        }
+
+        const navRecEl = e.target.closest('[data-nav-scroll="recomendador"]');
+        if (navRecEl) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          goToRoute('#/recomendador');
+          return;
+        }
+
+        const goRouteEl = e.target.closest('[data-go-route]');
+        if (goRouteEl) {
+          e.preventDefault();
+          goToRoute(goRouteEl.getAttribute('data-go-route'));
+        }
+      }, true);
+
+      window.addEventListener('zo:opendetail', (e) => {
+        const id = e.detail?.productId;
+        if (id) goToRoute(`#/producto/${id}`);
+      });
+
+      ZO.navigateView = (viewName) => {
+        if (viewName === 'recomendador') goToRoute('#/recomendador');
+        else if (viewName === 'catalogo') goToRoute('#/catalogo');
+        else goToRoute('#/');
+      };
+      ZO.openProductDetail = (productId) => goToRoute(`#/producto/${productId}`);
+
+      const handleHistorySync = () => {
+        applyRoute(parseBrowserRoute(), { scrollTop: false });
+      };
+      window.addEventListener('popstate', handleHistorySync);
+      window.addEventListener('hashchange', handleHistorySync);
+
+      /* LÓGICA DEL RECOMENDADOR POR GUSTOS -> TOP 3 */
+      const recSliderEl = document.getElementById('p2-rec-budget');
+      const recOutEl = document.getElementById('p2-rec-budget-out');
+      const recListEl = document.getElementById('p2-rec-list');
+      const recResetEl = document.getElementById('p2-rec-reset');
+
+      const STYLE_NAMES = {
+        runner: 'Runner Urbano',
+        deportiva: 'Deportiva',
+        casual: 'Silueta Casual'
+      };
+
+      function computeRecommendedTop3() {
+        const scored = CATALOG_DATA.map((item) => {
+          let score = 0;
+          let matched = 0;
+          const tags = [];
+
+          const hasSize = item.sizes.includes(recPrefs.size);
+          if (hasSize) {
+            score += 32;
+            matched += 1;
+            tags.push(`EUR ${recPrefs.size}`);
+          } else {
+            const near = item.sizes.reduce((a, b) =>
+              Math.abs(b - recPrefs.size) < Math.abs(a - recPrefs.size) ? b : a
+            );
+            if (Math.abs(near - recPrefs.size) === 1) score += 10;
+          }
+
+          if (recPrefs.style === 'ALL') {
+            score += 18;
+            matched += 1;
+            tags.push(item.uso);
+          } else if (item.styleKey === recPrefs.style) {
+            score += 24;
+            matched += 1;
+            tags.push(STYLE_NAMES[item.styleKey]);
+          }
+
+          if (item.precio <= recPrefs.budget) {
+            score += 20;
+            matched += 1;
+            tags.push(`S/ ${item.precio}`);
+          } else if (item.precio - recPrefs.budget <= 20) {
+            score += 8;
+          }
+
+          if (recPrefs.brand === 'ALL') {
+            score += 12;
+            matched += 1;
+          } else if (item.marca === recPrefs.brand) {
+            score += 16;
+            matched += 1;
+            tags.push(item.marca);
+          }
+
+          if (recPrefs.colorFamily === 'ALL') {
+            score += 12;
+            matched += 1;
+            tags.push(item.color);
+          } else if (item.colorFamily === recPrefs.colorFamily) {
+            score += 18;
+            matched += 1;
+            tags.push(item.color);
+          }
+
+          const bestSize = hasSize
+            ? recPrefs.size
+            : item.sizes.reduce((a, b) =>
+                Math.abs(b - recPrefs.size) < Math.abs(a - recPrefs.size) ? b : a
+              );
+
+          return {
+            item,
+            score,
+            matched,
+            bar: Math.min(100, Math.max(36, score)),
+            tags: tags.slice(0, 3),
+            hasSize,
+            bestSize
+          };
+        });
+
+        scored.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          if (b.item.disponible !== a.item.disponible) return b.item.disponible - a.item.disponible;
+          return a.item.precio - b.item.precio;
+        });
+
+        return scored.slice(0, 3);
+      }
+
+      function renderRecommenderTop3() {
+        const top3 = computeRecommendedTop3();
+        const ranks = ['TOP 1 · MAYOR AFINIDAD', 'TOP 2 · RECOMENDADO', 'TOP 3 · ALTERNATIVA'];
+
+        recListEl.innerHTML = top3.map((entry, idx) => {
+          const { item, matched, bar, tags, hasSize, bestSize } = entry;
+          const szLabel = hasSize ? `EUR ${bestSize}` : `EUR ${bestSize} (cercana)`;
+          const imgSrc = './assets/' + item.img;
+
+          return `
+            <article class="p2-top3-card ${idx === 0 ? 'p2-top3-card--winner' : ''}">
+              <div class="p2-top3-card__thumb" data-rec-open="${item.slug}" data-rec-sz="${bestSize}">
+                <span class="p2-top3-card__rank">#${idx + 1}</span>
+                <img src="${imgSrc}" data-rec-file="${item.img}" alt="${item.nombre}" loading="lazy">
+              </div>
+
+              <div class="p2-top3-card__body">
+                <div class="p2-top3-card__head">
+                  <div>
+                    <span class="p2-top3-card__brand">${ranks[idx]} · ${item.marca}</span>
+                    <h3 class="p2-top3-card__name">${item.nombre}</h3>
+                  </div>
+                  <strong class="p2-top3-card__price">S/ ${item.precio}</strong>
+                </div>
+
+                <div class="p2-score-bar">
+                  <div class="p2-score-track" aria-hidden="true">
+                    <div class="p2-score-fill" style="width:${bar}%;"></div>
+                  </div>
+                  <span class="p2-score-txt">${matched}/5 criterios</span>
+                </div>
+
+                <div class="p2-match-pills">
+                  ${tags.map((t) => `<span class="p2-match-pill">✓ ${t}</span>`).join('')}
+                </div>
+
+                <div class="p2-top3-card__actions">
+                  <button
+                    type="button"
+                    class="p2-sm-btn p2-sm-btn--red"
+                    data-rec-add="${item.slug}"
+                    data-rec-sz="${bestSize}"
+                  >
+                    Agregar ${szLabel}
+                  </button>
+                  <button
+                    type="button"
+                    class="p2-sm-btn p2-sm-btn--outline"
+                    data-rec-open="${item.slug}"
+                    data-rec-sz="${bestSize}"
+                  >
+                    Abrir ficha
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        recListEl.querySelectorAll('[data-rec-file]').forEach((img) => {
+          attachImageFallback(img, img.getAttribute('data-rec-file'));
+        });
+
+        recListEl.querySelectorAll('[data-rec-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = CATALOG_DATA.find((m) => m.slug === btn.dataset.recAdd);
+            if (item) pushToBag(item, Number(btn.dataset.recSz));
+          });
+        });
+
+        recListEl.querySelectorAll('[data-rec-open]').forEach((node) => {
+          node.addEventListener('click', () => {
+            const slug = node.dataset.recOpen;
+            const sz = Number(node.dataset.recSz);
+            goToRoute(`#/producto/${slug}`, { preferredSize: sz });
+          });
+        });
+      }
+
+      recomendadorEl.querySelectorAll('[data-rec-group]').forEach((group) => {
+        const key = group.dataset.recGroup;
+        if (key === 'brand') return;
+        group.querySelectorAll('.p2-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const raw = chip.dataset.recVal;
+            recPrefs[key] = key === 'size' ? Number(raw) : raw;
+            group.querySelectorAll('.p2-chip').forEach((c) => {
+              const active = c === chip;
+              c.classList.toggle('is-active', active);
+              c.setAttribute('aria-checked', String(active));
+            });
+            renderRecommenderTop3();
+          });
+        });
+      });
+
+      recSliderEl.addEventListener('input', () => {
+        recPrefs.budget = Number(recSliderEl.value);
+        recOutEl.textContent = `Hasta S/ ${recPrefs.budget}`;
+        renderRecommenderTop3();
+      });
+
+      recResetEl.addEventListener('click', () => {
+        recPrefs.brand = 'ALL';
+        recPrefs.style = 'ALL';
+        recPrefs.colorFamily = 'ALL';
+        recPrefs.size = 41;
+        recPrefs.budget = 220;
+        recSliderEl.value = '220';
+        recOutEl.textContent = 'Hasta S/ 220';
+
+        recomendadorEl.querySelectorAll('[data-rec-group]').forEach((group) => {
+          const key = group.dataset.recGroup;
+          group.querySelectorAll('.p2-chip').forEach((chip) => {
+            const match = String(recPrefs[key]) === chip.dataset.recVal;
+            chip.classList.toggle('is-active', match);
+            chip.setAttribute('aria-checked', String(match));
+          });
+        });
+        renderRecommenderTop3();
+      });
+
+      /* DRAWER DE MI PEDIDO (#drawer) + WHATSAPP */
+      let shipMode = 'lima';
+      const SHIPPING_CONFIG = {
+        lima: { label: 'Delivery Lima (ref.)', cost: 12 },
+        provincia: { label: 'Envío a Provincia (ref.)', cost: 18 }
+      };
+
+      function normalizeBagItems() {
+        const map = new Map();
+        (state.reservations || []).forEach((raw) => {
+          const idKey = raw.id || raw.slug;
+          const found = CATALOG_DATA.find((m) => m.slug === idKey || m.id === idKey);
+          const sz = Number(raw.size) || 41;
+          const key = `${idKey}__${sz}`;
+          const qty = Number(raw.qty) || 1;
+          const imgFile = cleanAssetFilename(raw.img || found?.img, idKey);
+
+          if (map.has(key)) {
+            map.get(key).qty += qty;
+          } else {
+            map.set(key, {
+              id: idKey,
+              img: imgFile,
+              name: raw.name || found?.nombre || 'Calzado Zona Outlet',
+              brand: raw.brand || found?.marca || 'PENGUIN',
+              price: Number(raw.price ?? found?.precio ?? 199),
+              size: sz,
+              qty
+            });
+          }
+        });
+        state.reservations.length = 0;
+        map.forEach((v) => state.reservations.push(v));
+      }
+
+      function pushToBag(item, size) {
+        state.reservations.push({
+          id: item.slug,
+          img: item.img,
+          name: item.nombre,
+          brand: item.marca,
+          price: item.precio,
+          size: Number(size),
+          qty: 1
+        });
+        renderBagDrawer();
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(true);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'false');
+          syncOverlayLock();
+        }
+      }
+
+      function renderBagDrawer() {
+        normalizeBagItems();
+        const items = state.reservations;
+        const totalPairs = items.reduce((acc, it) => acc + it.qty, 0);
+        const subtotal = items.reduce((acc, it) => acc + it.price * it.qty, 0);
+        const promoDisc = totalPairs >= 2 ? totalPairs * 10 : 0;
+        const ship = SHIPPING_CONFIG[shipMode];
+        const shipFee = totalPairs > 0 ? ship.cost : 0;
+        const total = Math.max(0, subtotal - promoDisc + shipFee);
+
+        if (drawerCountEl) drawerCountEl.textContent = String(totalPairs);
+        document.getElementById('p2-drw-qty').textContent = String(totalPairs);
+
+        const listEl = document.getElementById('p2-drw-list');
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="p2-bag-empty">
+              Tu pedido aún está vacío. Agrega tus pares favoritos desde las 5 más vendidas, el catálogo o su ficha.
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = items.map((it, idx) => `
+            <div class="p2-bag-item">
+              <div class="p2-bag-item__thumb">
+                <img src="./assets/${it.img}" data-bag-file="${it.img}" alt="${it.name}" loading="lazy">
+              </div>
+              <div>
+                <div class="p2-bag-item__top">
+                  <strong class="p2-bag-item__name">${it.name}</strong>
+                  <button type="button" class="p2-bag-item__del" data-bag-del="${idx}">Quitar</button>
+                </div>
+                <div class="p2-bag-item__meta">
+                  <span class="p2-bag-item__sz">EUR ${it.size}</span>
+                  <div class="p2-qty-step">
+                    <button type="button" data-bag-idx="${idx}" data-bag-step="-1" aria-label="Restar unidad">−</button>
+                    <span>${it.qty}</span>
+                    <button type="button" data-bag-idx="${idx}" data-bag-step="1" aria-label="Sumar unidad">+</button>
+                  </div>
+                  <strong style="font-size:0.82rem;color:var(--ink-pure);">S/ ${(it.price * it.qty).toFixed(2)}</strong>
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+          listEl.querySelectorAll('[data-bag-file]').forEach((img) => {
+            attachImageFallback(img, img.getAttribute('data-bag-file'));
+          });
+
+          listEl.querySelectorAll('[data-bag-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.reservations.splice(Number(btn.dataset.bagDel), 1);
+              renderBagDrawer();
+            });
+          });
+
+          listEl.querySelectorAll('[data-bag-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.bagIdx);
+              const step = Number(btn.dataset.bagStep);
+              if (!state.reservations[i]) return;
+              state.reservations[i].qty += step;
+              if (state.reservations[i].qty <= 0) state.reservations.splice(i, 1);
+              renderBagDrawer();
+            });
+          });
+        }
+
+        document.getElementById('p2-sum-sub').textContent = `S/ ${subtotal.toFixed(2)}`;
+        const discRow = document.getElementById('p2-sum-disc-row');
+        discRow.hidden = promoDisc === 0;
+        document.getElementById('p2-sum-disc').textContent = `-S/ ${promoDisc.toFixed(2)}`;
+        document.getElementById('p2-sum-ship-lbl').textContent = ship.label;
+        document.getElementById('p2-sum-ship').textContent = `S/ ${shipFee.toFixed(2)}`;
+        document.getElementById('p2-sum-total').textContent = `S/ ${total.toFixed(2)}`;
+
+        const clientName = document.getElementById('p2-drw-name').value.trim();
+        const clientCity = document.getElementById('p2-drw-city').value.trim();
+        const shipTitle = shipMode === 'lima' ? 'Delivery Lima' : 'Envío a Provincia';
+
+        const lines = ['Hola *Zona Outlet*, deseo confirmar este pedido:'];
+        if (items.length === 0) {
+          lines.push('• Consulta de tallas disponibles en catálogo web');
+        } else {
+          items.forEach((it) => {
+            lines.push(`• ${it.qty}x ${it.name} (${it.brand}) — Talla EUR ${it.size} — S/ ${(it.price * it.qty).toFixed(2)}`);
+          });
+          lines.push(`Subtotal: S/ ${subtotal.toFixed(2)}`);
+          if (promoDisc > 0) lines.push(`Promo Dúo (-S/ 10 c/u): -S/ ${promoDisc.toFixed(2)}`);
+          lines.push(`${shipTitle}: S/ ${shipFee.toFixed(2)} (ref.)`);
+          lines.push(`*Total estimado: S/ ${total.toFixed(2)}*`);
+        }
+        if (clientName) lines.push(`Cliente: ${clientName}`);
+        if (clientCity) lines.push(`Destino: ${clientCity}`);
+
+        const message = lines.join('\n');
+        document.getElementById('p2-drw-msg').value = message;
+        document.getElementById('p2-drw-wa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      }
+
+      drawerEl.querySelectorAll('.p2-ship-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shipMode = btn.dataset.shipMode;
+          drawerEl.querySelectorAll('.p2-ship-opt').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          renderBagDrawer();
+        });
+      });
+
+      document.getElementById('p2-drw-name').addEventListener('input', renderBagDrawer);
+      document.getElementById('p2-drw-city').addEventListener('input', renderBagDrawer);
+
+      document.getElementById('p2-drw-copy').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const txt = document.getElementById('p2-drw-msg').value;
+        try {
+          await navigator.clipboard.writeText(txt);
+          btn.textContent = 'Copiado';
+          setTimeout(() => { btn.textContent = 'Copiar'; }, 1500);
+        } catch {
+          document.getElementById('p2-drw-msg').select();
+        }
+      });
+
+      function syncOverlayLock() {
+        const drawerOpen = drawerEl.getAttribute('aria-hidden') === 'false';
+        const modalOpen = !sizeModalEl.hidden;
+        backdropEl.hidden = !drawerOpen;
+        document.body.classList.toggle('is-p2-locked', drawerOpen || modalOpen);
+      }
+
+      function closeBagDrawer() {
+        if (typeof ZO.toggleDrawer === 'function') {
+          ZO.toggleDrawer(false);
+        } else {
+          drawerEl.setAttribute('aria-hidden', 'true');
+        }
+        syncOverlayLock();
+      }
+
+      document.getElementById('p2-drw-close').addEventListener('click', closeBagDrawer);
+      backdropEl.addEventListener('click', closeBagDrawer);
+      document.getElementById('p2-foot-bag').addEventListener('click', () => {
+        if (typeof ZO.toggleDrawer === 'function') ZO.toggleDrawer(true);
+      });
+
+      window.addEventListener('zo:reserve', renderBagDrawer);
+      window.addEventListener('zo:drawer', syncOverlayLock);
+
+      /* MODAL GUÍA DE TALLAS (US / EUR / CM) */
+      function openSizeModal() {
+        sizeModalEl.hidden = false;
+        syncOverlayLock();
+        document.getElementById('p2-szm-cm').focus();
+      }
+
+      function closeSizeModal() {
+        sizeModalEl.hidden = true;
+        syncOverlayLock();
+      }
+
+      document.querySelectorAll('.js-open-szm').forEach((btn) => {
+        btn.addEventListener('click', openSizeModal);
+      });
+
+      document.getElementById('p2-szm-close').addEventListener('click', closeSizeModal);
+      sizeModalEl.addEventListener('click', (e) => {
+        if (e.target === sizeModalEl) closeSizeModal();
+      });
+
+      document.getElementById('p2-szm-cm').addEventListener('input', (e) => {
+        const cm = parseFloat(e.target.value);
+        const rows = Array.from(document.querySelectorAll('#p2-szm-tbody tr'));
+        const statusEl = document.getElementById('p2-szm-status');
+        rows.forEach((r) => r.classList.remove('is-match'));
+
+        if (Number.isNaN(cm) || cm < 21.5 || cm > 30) {
+          statusEl.textContent = 'Ingresa una medida entre 22.0 y 29.0 cm';
+          return;
+        }
+
+        let best = rows[0];
+        let minDiff = Infinity;
+        rows.forEach((r) => {
+          const diff = Math.abs(cm - parseFloat(r.dataset.cm));
+          if (diff < minDiff) {
+            minDiff = diff;
+            best = r;
+          }
+        });
+
+        best.classList.add('is-match');
+        const tds = best.querySelectorAll('td');
+        statusEl.textContent = `Sugerida: EUR ${tds[0].textContent} (US H ${tds[1].textContent} · US M ${tds[2].textContent})`;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!sizeModalEl.hidden) closeSizeModal();
+          else if (drawerEl.getAttribute('aria-hidden') === 'false') closeBagDrawer();
+        }
+      });
+
+      /* Hidratación inicial inmediata con fallback + actualización asíncrona desde ./data/catalogo.json */
+      function hydrateAllViews() {
+        seedDefaultQuickSizes();
+        populateDynamicSelectors();
+        if (typeof ZO.renderTop5Bestsellers === 'function') {
+          ZO.renderTop5Bestsellers(CATALOG_DATA);
+        }
+        renderCatalog();
+        renderRecommenderTop3();
+        paintProductSheet(currentProduct?.slug || CATALOG_DATA[0].slug);
+        renderBagDrawer();
+        applyRoute(parseBrowserRoute(), { scrollTop: false });
+      }
+
+      hydrateAllViews();
+
+      resolveCatalogFromJsonOrFallback().then((resolvedList) => {
+        if (Array.isArray(resolvedList) && resolvedList.length > 0) {
+          CATALOG_DATA = resolvedList;
+          hydrateAllViews();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
